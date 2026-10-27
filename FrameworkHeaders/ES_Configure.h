@@ -264,8 +264,10 @@ typedef enum
   ES_UNLOCK,
   ES_ENTRY,                 /* used as example in HSMTemplate, adding here for successful CMake */
   ES_ENTRY_HISTORY,         /* example in HSMTemplate */
-  ES_EXIT                   /* example in HSMTemplate */
-}ES_EventType_t;
+  ES_EXIT,                   /* example in HSMTemplate */
+  ES_KEY_A,
+  ES_KEY_B
+} ES_EventType_t;
 
 /****************************************************************************/
 // These are the definitions for the Distribution lists. Each definition

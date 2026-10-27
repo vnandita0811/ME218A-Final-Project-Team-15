@@ -1,0 +1,118 @@
+
+/*----------------------------- Include Files -----------------------------*/
+// This module
+#include "../ProjectHeaders/keyService.h"
+
+// debugging printf()
+
+// Hardware
+#include <xc.h>
+//#include <proc/p32mx170f256b.h>
+
+// Event & Services Framework
+#include "ES_Configure.h"
+#include "ES_Framework.h"
+#include "ES_DeferRecall.h"
+#include "ES_Port.h"
+#include "terminal.h"
+#include "dbprintf.h"
+
+/*----------------------------- Module Defines ----------------------------*/
+// these times assume a 10.000mS/tick timing
+#define ONE_SEC 1000
+#define HALF_SEC (ONE_SEC / 2)
+#define TWO_SEC (ONE_SEC * 2)
+#define FIVE_SEC (ONE_SEC * 5)
+
+#define ENTER_POST     ((MyPriority<<3)|0)
+#define ENTER_RUN      ((MyPriority<<3)|1)
+#define ENTER_TIMEOUT  ((MyPriority<<3)|2)
+
+//#define TEST_INT_POST
+//#define BLINK LED
+/*---------------------------- Module Functions ---------------------------*/
+/* prototypes for private functions for this service.They should be functions
+   relevant to the behavior of this service
+*/
+#ifdef BLINK_LED
+static void InitLED(void);
+static void BlinkLED(void);
+#endif
+
+#ifdef TEST_INT_POST
+static void InitTMR2(void);
+static void StartTMR2(void);
+#endif
+/*---------------------------- Module Variables ---------------------------*/
+// with the introduction of Gen2, we need a module level Priority variable
+static uint8_t MyPriority;
+// add a deferral queue for up to 3 pending deferrals +1 to allow for overhead
+static ES_Event_t DeferralQueue[3 + 1];
+
+/*------------------------------ Module Code ------------------------------*/
+
+bool InitKeyService ( uint8_t Priority )
+{
+ES_Event_t ThisEvent;
+MyPriority = Priority;
+ThisEvent.EventType = ES_INIT;
+ThisEvent.EventParam = 0;
+
+if (ES_PostToService(MyPriority, ThisEvent) == true)
+  {
+    return true;
+  }
+  else
+  {
+    return false;
+  }
+}
+//********************************************************************** */
+bool PostKeyService(ES_Event_t ThisEvent )
+{
+return ES_PostToService( MyPriority, ThisEvent);
+}
+//******************************************************************* */
+
+ES_Event_t RunKeyService(ES_Event_t ThisEvent )
+{
+ES_Event_t ReturnEvent;
+ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
+ReturnEvent.EventParam = 0;
+
+switch(ThisEvent.EventType)
+{
+    case(ES_NEW_KEY):
+    {
+        DB_printf("Key received: %c\r\n", (char)ThisEvent.EventParam);
+        ES_Event_t NewEvent;
+
+       if(ThisEvent.EventParam == 'A')
+       {
+            NewEvent.EventType = ES_KEY_A;
+            NewEvent.EventParam = 0;
+            ES_PostToService(MyPriority, NewEvent);
+       }
+       else if (ThisEvent.EventParam =='B')
+        {
+            NewEvent.EventType = ES_KEY_B;
+            NewEvent.EventParam = 0;
+            ES_PostToService(MyPriority, NewEvent);
+        }
+        break;
+    }
+    case (ES_KEY_A):
+    {
+        printf("A was pressed!");
+        break;
+    }
+
+    case (ES_KEY_B):
+    {
+        printf("B was pressed!");
+        break;
+    }
+}
+
+return ReturnEvent;
+}
