@@ -44,8 +44,19 @@ cmake_ninja_workdir = C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/_b
 
 build cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile: phony || .
 
+build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/CharacterService.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/CharacterService.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
+  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\CharacterService.c.o.d
+  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
+  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
+  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3
+  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
+  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_CheckEvents.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_CheckEvents.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_CheckEvents.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -56,7 +67,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_DeferRecall.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_DeferRecall.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_DeferRecall.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -67,7 +78,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Framework.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_Framework.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_Framework.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -78,7 +89,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_LookupTables.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_LookupTables.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_LookupTables.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -89,7 +100,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Port.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_Port.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_Port.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -100,7 +111,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_PostList.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_PostList.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_PostList.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -111,7 +122,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Queue.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_Queue.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_Queue.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -122,7 +133,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Timers.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/ES_Timers.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\ES_Timers.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -133,7 +144,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde9809e8e5bd1f8e2a690827e5b8/circular_buffer_no_modulo_threadsafe.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/circular_buffer_no_modulo_threadsafe.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\042cde9809e8e5bd1f8e2a690827e5b8\circular_buffer_no_modulo_threadsafe.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -144,7 +155,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde980
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/dbprintf.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/dbprintf.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\dbprintf.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -155,7 +166,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/terminal.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource/terminal.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\FrameworkSource\terminal.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -165,8 +176,30 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_PDB = ""
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
+build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/NewService.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/NewService.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
+  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\NewService.c.o.d
+  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
+  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
+  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3
+  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
+  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+
+build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/DM_Display_Starter.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/DM_Display_Starter.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
+  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource\DM_Display_Starter.c.o.d
+  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
+  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
+  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource
+  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
+  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/EventCheckers.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/EventCheckers.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource\EventCheckers.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -176,8 +209,30 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_PDB = ""
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
+build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/FontStuff.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/FontStuff.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
+  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource\FontStuff.c.o.d
+  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
+  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
+  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource
+  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
+  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+
+build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/PIC32_SPI_HAL_Starter.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/PIC32_SPI_HAL_Starter.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
+  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource\PIC32_SPI_HAL_Starter.c.o.d
+  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
+  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
+  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource
+  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
+  TARGET_PDB = ""
+  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
+
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/TestHarnessService0.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/TestHarnessService0.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\053856c8f7765ba2d3649513de05676f\ProjectSource\TestHarnessService0.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -188,7 +243,7 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
 build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
+  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1
   DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\ProjectSource\main.c.o.d
   FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
@@ -198,23 +253,12 @@ build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/
   TARGET_PDB = ""
   TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
 
-build CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/keyService.c.o: C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_ C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/keyService.c || cmake_object_order_depends_target_Framework4PIC32_2026_default_default_XC32_compile
-  DEFINES = -DXPRJ_default=default -D__MPLAB_DEBUGGER_SIMULATOR=1
-  DEP_FILE = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\keyService.c.o.d
-  FLAGS = -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
-  INCLUDES = -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkSource -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource
-  OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
-  OBJECT_FILE_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\C_\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3
-  TARGET_COMPILE_PDB = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir\
-  TARGET_PDB = ""
-  TARGET_SUPPORT_DIR = CMakeFiles\Framework4PIC32_2026_default_default_XC32_compile.dir
-
 
 
 #############################################
 # Object library Framework4PIC32_2026_default_default_XC32_compile
 
-build Framework4PIC32_2026_default_default_XC32_compile: phony CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_CheckEvents.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_DeferRecall.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Framework.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_LookupTables.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Port.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_PostList.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Queue.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Timers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde9809e8e5bd1f8e2a690827e5b8/circular_buffer_no_modulo_threadsafe.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/dbprintf.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/terminal.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/EventCheckers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/TestHarnessService0.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/keyService.c.o
+build Framework4PIC32_2026_default_default_XC32_compile: phony CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/CharacterService.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_CheckEvents.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_DeferRecall.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Framework.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_LookupTables.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Port.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_PostList.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Queue.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Timers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde9809e8e5bd1f8e2a690827e5b8/circular_buffer_no_modulo_threadsafe.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/dbprintf.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/terminal.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/NewService.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/DM_Display_Starter.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/EventCheckers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/FontStuff.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/PIC32_SPI_HAL_Starter.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/TestHarnessService0.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c.o
 
 # =============================================================================
 # Object build statements for EXECUTABLE target Framework4PIC32_2026_default_image_3oM4st38
@@ -233,7 +277,7 @@ build cmake_object_order_depends_target_Framework4PIC32_2026_default_image_3oM4s
 #############################################
 # Link the executable C:\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\out\Framework4PIC32_2026\production\default-production.elf
 
-build C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/out/Framework4PIC32_2026/production/default-production.elf: C_EXECUTABLE_LINKER__Framework4PIC32_2026_default_image_3oM4st38_ CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_CheckEvents.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_DeferRecall.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Framework.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_LookupTables.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Port.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_PostList.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Queue.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Timers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde9809e8e5bd1f8e2a690827e5b8/circular_buffer_no_modulo_threadsafe.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/dbprintf.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/terminal.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/EventCheckers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/TestHarnessService0.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/keyService.c.o || Framework4PIC32_2026_default_default_XC32_compile
+build C$:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/out/Framework4PIC32_2026/production/default-production.elf: C_EXECUTABLE_LINKER__Framework4PIC32_2026_default_image_3oM4st38_ CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/CharacterService.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_CheckEvents.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_DeferRecall.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Framework.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_LookupTables.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Port.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_PostList.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Queue.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/ES_Timers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/042cde9809e8e5bd1f8e2a690827e5b8/circular_buffer_no_modulo_threadsafe.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/dbprintf.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/FrameworkSource/terminal.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/NewService.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/DM_Display_Starter.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/EventCheckers.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/FontStuff.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/PIC32_SPI_HAL_Starter.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/053856c8f7765ba2d3649513de05676f/ProjectSource/TestHarnessService0.c.o CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/ProjectSource/main.c.o || Framework4PIC32_2026_default_default_XC32_compile
   LINK_FLAGS = -g -mprocessor=32MX170F256B -Wl,--defsym=__MPLAB_BUILD=1,--no-code-in-dinit,--no-dinit-in-serial-mem,-Map=mem.map,--report-mem,--memorysummary,memoryfile.xml -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380
   OBJECT_DIR = CMakeFiles\Framework4PIC32_2026_default_image_3oM4st38.dir
   POST_BUILD = cd .

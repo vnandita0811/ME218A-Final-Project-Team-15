@@ -7,7 +7,7 @@ function(Framework4PIC32_2026_default_default_XC32_assemble_rule target)
         "-g"
         "${ASSEMBLER_PRE}"
         "-mprocessor=32MX170F256B"
-        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUGGER_SIMULATOR=1,-Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders"
+        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUGGER_SNAP=1,-Ic:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders"
         "-mdfp=${PACK_REPO_PATH}/Microchip/PIC32MX_DFP/1.7.380")
     list(REMOVE_ITEM options "")
     target_compile_options(${target} PRIVATE "${options}")
@@ -41,7 +41,7 @@ function(Framework4PIC32_2026_default_default_XC32_compile_rule target)
     list(REMOVE_ITEM options "")
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1"
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
     target_include_directories(${target}
         PRIVATE "c:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/FrameworkHeaders"
