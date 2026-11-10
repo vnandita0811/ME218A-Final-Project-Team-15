@@ -181,7 +181,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        C:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/_build/Framework4PIC32_2026/default.production/CMakeFiles/4.4.3/CompilerIdC/a.out
+        C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/4.4.3/CompilerIdC/a.out
       
   -
     kind: "find-v1"
@@ -2495,7 +2495,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        C:/Users/vnand/MPLABProjects/Framework4PIC32_2026_Lab3/_build/Framework4PIC32_2026/default.production/CMakeFiles/4.4.3/CompilerIdCXX/a.out
+        C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/4.4.3/CompilerIdCXX/a.out
       
   -
     kind: "find-v1"

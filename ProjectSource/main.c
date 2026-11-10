@@ -28,6 +28,11 @@ void main(void)
   // Initialize display and SPI
     SPI1CON = 0;
     SPI1CON2 = 0;
+    TRISAbits.TRISA3 = 1; // Configure RA3 as input
+    
+    // LED output
+    LATBbits.LATB4 = 0;    // Initially OFF
+    TRISBbits.TRISB4 = 0;  // Configure as output
 
     while (SPI1STATbits.SPIRBF)
     {

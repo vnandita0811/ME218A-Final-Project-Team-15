@@ -21,6 +21,8 @@
 
 // this will pull in the symbolic definitions for events, which we will want
 // to post in response to detecting events
+#include <xc.h>
+#include <stdbool.h>
 #include "ES_Configure.h"
 // This gets us the prototype for ES_PostAll
 #include "ES_Framework.h"
@@ -119,3 +121,25 @@ bool Check4Keystroke(void)
   return false;
 }
 
+/****************************************************************************
+ Function
+   CheckLimitSwitch
+ Parameters
+   None
+ Returns
+   bool: true if limit switch state changed. Returns false if not
+****************************************************************************/
+bool CheckLimitSwitch(void)
+{
+    bool SwitchPressed = !PORTAbits.RA3;
+    if (SwitchPressed) // Limit switch pressed
+    {
+      LATBbits.LATB4 = 1;  // LED ON
+    }
+    else // Limit switch released
+    {
+      LATBbits.LATB4 = 0;  // LED OFF
+    }
+
+  return false;
+}

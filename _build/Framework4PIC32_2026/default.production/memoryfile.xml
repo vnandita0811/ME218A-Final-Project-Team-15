@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <project>                                  
-  <executable name="C:\Users\vnand\MPLABProjects\Framework4PIC32_2026_Lab3\out\Framework4PIC32_2026\production\default-production.elf">                 
+  <executable name="C:\Users\vnand\MPLABProjects\ME218A_Final_Project\out\Framework4PIC32_2026\production\default-production.elf">                 
     <memory name="program">                 
       <units>bytes</units>                 
       <length>263312</length>                 
-      <used>42394</used>                     
-      <free>220918</free>                     
+      <used>42582</used>                     
+      <free>220730</free>                     
     </memory>                              
     <memory name="data">              
       <units>bytes</units>                 

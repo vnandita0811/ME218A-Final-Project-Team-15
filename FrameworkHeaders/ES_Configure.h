@@ -266,7 +266,9 @@ typedef enum
   ES_ENTRY_HISTORY,         /* example in HSMTemplate */
   ES_EXIT,                   /* example in HSMTemplate */
   ES_WAITING,
-  ES_UPDATING
+  ES_UPDATING,
+  ES_LIMIT_RELEASED,
+  ES_LIMIT_PRESSED
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -301,7 +303,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke
+#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the

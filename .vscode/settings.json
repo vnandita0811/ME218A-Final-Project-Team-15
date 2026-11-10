@@ -1,6 +1,6 @@
 {
     "cmake.sourceDirectory": "${workspaceFolder}/cmake/Framework4PIC32_2026/default",
-    "mplab.clangd.compileCommandsDir": "${workspaceFolder}\\_build\\Framework4PIC32_2026\\default",
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/Framework4PIC32_2026/default",
     "mplab.clangd.arguments": [
         "--header-insertion=never"
     ],
