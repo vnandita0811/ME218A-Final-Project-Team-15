@@ -78,6 +78,8 @@ bool PostCharacterService( ES_Event_t ThisEvent )
 
 ES_Event_t RunCharacterService( ES_Event_t ThisEvent )
 {
+    static bool CarrotDisplayed = false;
+    static int CarrotShifts = 0;
     ES_Event_t ReturnEvent;
     ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
     ReturnEvent.EventParam = 0;
@@ -88,15 +90,36 @@ switch(ThisEvent.EventType)
         break;
 
     case ES_WAITING:
-        DM_ScrollDisplayBuffer(4);
-        DM_AddChar2DisplayBuffer(ThisEvent.EventParam);
+{
+    if (ThisEvent.EventParam == 'c')
+    {
+        if (CarrotDisplayed == false)
+        {
+            // Insert the first carrot
+            DM_AddChar2DisplayBuffer('c');
+            CarrotDisplayed = true;
+        }
+        else
+        {
+            // Move existing carrot left by 1 columns
+            DM_ScrollDisplayBuffer(1);
+            CarrotShifts++;
 
-            ES_Event_t UpdateEvent;
-            UpdateEvent.EventType = ES_UPDATING;
-            UpdateEvent.EventParam = 0;
+            if (CarrotShifts >= NumModules*8)
+            {
+                CarrotDisplayed=false;
+                CarrotShifts =0;
+            }
+        }
+
+        ES_Event_t UpdateEvent;
+        UpdateEvent.EventType = ES_UPDATING;
+        UpdateEvent.EventParam = 0;
 
         PostCharacterService(UpdateEvent);
-        break;
+    }
+    break;
+}
 
     case ES_UPDATING:
         if (DM_TakeDisplayUpdateStep()==false)

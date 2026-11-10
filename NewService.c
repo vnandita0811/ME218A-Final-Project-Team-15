@@ -52,7 +52,7 @@ static uint8_t MyPriority;
 // add a deferral queue for up to 3 pending deferrals +1 to allow for overhead
 static ES_Event_t DeferralQueue[3 + 1];
 static uint8_t CharacterIndex = 0;
-static const char Message[] = "THIS IS A LONG MESSAGE THAT IS MORE THAN 50 CHARACTERS";
+static const char Message[] = "c";
 
 /*------------------------------ Module Code ------------------------------*/
 
@@ -92,7 +92,7 @@ switch(ThisEvent.EventType)
     case ES_INIT:
     {
         //start 1s timer
-        ES_Timer_InitTimer(NEW_SERVICE_TIMER, 1000);
+        ES_Timer_InitTimer(NEW_SERVICE_TIMER, 250);
         break;
     }
 
@@ -113,7 +113,7 @@ switch(ThisEvent.EventType)
                         CharacterIndex = 0;
                     }
                 }
-            ES_Timer_InitTimer(NEW_SERVICE_TIMER, 1000);  
+            ES_Timer_InitTimer(NEW_SERVICE_TIMER, 250);  
         }
         break;
     }

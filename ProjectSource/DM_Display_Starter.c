@@ -142,14 +142,36 @@ void DM_ScrollDisplayBuffer(uint8_t NumCols2Scroll)
   Copies the bitmap data from the font file into the rows of the frame buffer
   at the right-most character position in the buffer  
 ****************************************************************************/
-void DM_AddChar2DisplayBuffer( unsigned char Char2Display)
+void DM_AddChar2DisplayBuffer(unsigned char Char2Display)
 {
     uint8_t WhichRow;
-    for (WhichRow=0; WhichRow<NUM_ROWS_IN_FONT; WhichRow++)
+
+    if (Char2Display == 'c')
     {
-        DM_Display[WhichRow].ByBytes[0]  |= getFontLine(Char2Display, WhichRow);
+        static const uint8_t carrot[8] = {
+            0b01001000,
+            0b00111000,
+            0b00010000,
+            0b00111000,
+            0b01111100,
+            0b00111000,
+            0b00010000,
+            0b00010000
+        };
+
+        for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+        {
+            DM_Display[WhichRow].ByBytes[0] |= carrot[WhichRow];
+        }
     }
-    
+    else
+    {
+        for (WhichRow = 0; WhichRow < NUM_ROWS_IN_FONT; WhichRow++)
+        {
+            DM_Display[WhichRow].ByBytes[0] |=
+                getFontLine(Char2Display, WhichRow);
+        }
+    }
 }
 
 /****************************************************************************
