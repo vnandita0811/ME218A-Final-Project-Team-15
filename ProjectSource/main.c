@@ -34,6 +34,10 @@ void main(void)
     LATBbits.LATB4 = 0;    // Initially OFF
     TRISBbits.TRISB4 = 0;  // Configure as output
 
+    //Buzzer output
+    LATBbits.LATB11 = 0;
+    TRISBbits.TRISB11 = 0;
+
     while (SPI1STATbits.SPIRBF)
     {
         volatile unsigned int dummy = SPI1BUF;
@@ -53,7 +57,7 @@ void main(void)
     SPISetup_EnableSPI(SPI_SPI1);
   
     while(DM_TakeInitDisplayStep()==false) {}
-
+  
   // now initialize the Events and Services Framework and start it running
   ErrorType = ES_Initialize(ES_Timer_RATE_1mS);
   if (ErrorType == Success)

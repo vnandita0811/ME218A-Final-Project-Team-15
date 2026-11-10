@@ -34,7 +34,8 @@ set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/FontStuff.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/PIC32_SPI_HAL_Starter.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/TestHarnessService0.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/main.c")
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/main.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../buzzerService.c")
 set_source_files_properties(${Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile} PROPERTIES LANGUAGE C)
 set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile_cpp)
 set_source_files_properties(${Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile_cpp} PROPERTIES LANGUAGE CXX)

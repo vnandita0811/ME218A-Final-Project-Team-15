@@ -131,15 +131,19 @@ bool Check4Keystroke(void)
 ****************************************************************************/
 bool CheckLimitSwitch(void)
 {
+    static bool LastState = false;
     bool SwitchPressed = !PORTAbits.RA3;
-    if (SwitchPressed) // Limit switch pressed
+
+    LATBbits.LATB4 = SwitchPressed;  // Control LED
+
+    if (SwitchPressed != LastState)
     {
-      LATBbits.LATB4 = 1;  // LED ON
-    }
-    else // Limit switch released
-    {
-      LATBbits.LATB4 = 0;  // LED OFF
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_LIMIT_SWITCH;
+        ThisEvent.EventParam = SwitchPressed;
+        PostBuzzerService(ThisEvent);
     }
 
-  return false;
+    LastState = SwitchPressed;
+    return false;
 }
