@@ -23,5 +23,6 @@
 
 bool Check4Keystroke(void);
 bool CheckLimitSwitch(void);
+bool CheckIRSensor(void);
 
 #endif /* EventCheckers_H */

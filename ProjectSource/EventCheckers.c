@@ -147,3 +147,21 @@ bool CheckLimitSwitch(void)
     LastState = SwitchPressed;
     return false;
 }
+
+/****************************************************************************
+ Function
+   CheckLimitSwitch
+ Parameters
+   None
+ Returns
+   bool: true if limit switch state changed. Returns false if not
+****************************************************************************/
+bool CheckIRSensor(void)
+{
+
+    bool ObjectDetected = !PORTAbits.RA4;
+
+    LATBbits.LATB4 = ObjectDetected;
+
+    return false;
+}

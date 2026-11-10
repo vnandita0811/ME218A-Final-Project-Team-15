@@ -219,4 +219,3 @@ Example
 bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue);
 
 #endif	/* DM_DISPLAY_H */
-

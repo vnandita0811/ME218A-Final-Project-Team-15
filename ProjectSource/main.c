@@ -38,6 +38,10 @@ void main(void)
     LATBbits.LATB11 = 0;
     TRISBbits.TRISB11 = 0;
 
+    //IR Input
+    TRISAbits.TRISA4 = 1;
+
+
     while (SPI1STATbits.SPIRBF)
     {
         volatile unsigned int dummy = SPI1BUF;
