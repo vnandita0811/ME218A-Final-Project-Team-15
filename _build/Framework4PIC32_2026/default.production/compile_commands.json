@@ -55,6 +55,18 @@
 },
 {
   "directory": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\C_\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\FrameworkSource\\PIC32_AD_Lib.c.o -c C:\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\FrameworkSource\\PIC32_AD_Lib.c",
+  "file": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource/PIC32_AD_Lib.c",
+  "output": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource/PIC32_AD_Lib.c.o"
+},
+{
+  "directory": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\C_\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\FrameworkSource\\PWM_PIC32.c.o -c C:\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\FrameworkSource\\PWM_PIC32.c",
+  "file": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource/PWM_PIC32.c",
+  "output": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource/PWM_PIC32.c.o"
+},
+{
+  "directory": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production",
   "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\ec17f446ae8574c95899404e1941d0db\\circular_buffer_no_modulo_threadsafe.c.o -c C:\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\FrameworkSource\\circular_buffer_no_modulo_threadsafe.c",
   "file": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource/circular_buffer_no_modulo_threadsafe.c",
   "output": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/ec17f446ae8574c95899404e1941d0db/circular_buffer_no_modulo_threadsafe.c.o"
@@ -112,6 +124,12 @@
   "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\C_\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\ProjectSource\\main.c.o -c C:\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\ProjectSource\\main.c",
   "file": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource/main.c",
   "output": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource/main.c.o"
+},
+{
+  "directory": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders -Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/vnand/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\C_\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\RabbitMotorService.c.o -c C:\\Users\\vnand\\MPLABProjects\\ME218A_Final_Project\\RabbitMotorService.c",
+  "file": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/RabbitMotorService.c",
+  "output": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/vnand/MPLABProjects/ME218A_Final_Project/RabbitMotorService.c.o"
 },
 {
   "directory": "C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default.production",

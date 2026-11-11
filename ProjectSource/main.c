@@ -16,6 +16,7 @@
 #include "ES_Port.h"
 #include "PIC32_SPI_HAL.h"
 #include "DM_Display.h"
+#include "PIC32_AD_Lib.h"
 
 
 void main(void)
@@ -37,6 +38,21 @@ void main(void)
     //Buzzer output
     LATBbits.LATB11 = 0;
     TRISBbits.TRISB11 = 0;
+
+    //IR Input
+    TRISAbits.TRISA4 = 1;
+
+    //Joystick Movement
+    TRISBbits.TRISB12 = 1;  // RB12 input
+    ANSELBbits.ANSB12 = 1;  // Enable analog input
+    ADC_ConfigAutoScan(1 << 12);  // Enable AN12
+
+    //STOP DISPENSER MOTOR, REMOVE WHEN DONE TESTING
+    TRISBbits.TRISB4 = 0;
+    TRISBbits.TRISB5 = 0;
+
+    LATBCLR = (1 << 4) | (1 << 5);
+
 
     while (SPI1STATbits.SPIRBF)
     {
@@ -101,4 +117,3 @@ void main(void)
     ;
   }
 }
-

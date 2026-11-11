@@ -169,7 +169,7 @@ void DM_AddChar2DisplayBuffer(unsigned char Char2Display)
         for (WhichRow = 0; WhichRow < NUM_ROWS_IN_FONT; WhichRow++)
         {
             DM_Display[WhichRow].ByBytes[0] |=
-                getFontLine(Char2Display, WhichRow);
+            getFontLine(Char2Display, WhichRow);
         }
     }
 }

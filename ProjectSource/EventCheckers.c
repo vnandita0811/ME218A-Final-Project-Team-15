@@ -147,3 +147,84 @@ bool CheckLimitSwitch(void)
     LastState = SwitchPressed;
     return false;
 }
+
+/****************************************************************************
+ Function
+   CheckLimitSwitch
+ Parameters
+   None
+ Returns
+   bool: true if limit switch state changed. Returns false if not
+****************************************************************************/
+bool CheckIRSensor(void)
+{
+
+    bool ObjectDetected = !PORTAbits.RA4;
+
+    LATBbits.LATB4 = ObjectDetected;
+
+    return false;
+}
+
+/****************************************************************************
+ Function
+   CheckJoyMove
+ Parameters
+   None
+ Description
+   Defines threshold to move motor left and right. Posts new event to motor service when direction
+   changes.
+****************************************************************************/
+#include "PIC32_AD_Lib.h"
+#include "dbprintf.h"
+
+#define JOYSTICK_LOW  400
+#define JOYSTICK_HIGH 600
+
+bool CheckJoyMove(void)
+{
+    static uint8_t LastDirection = 0;
+    uint32_t ADCResults[1];
+
+    ADC_MultiRead(ADCResults);
+
+    uint16_t XValue = ADCResults[0];
+    uint8_t Direction = 0;
+    static uint32_t Counter = 0;
+    if (Counter ==100000)
+    {
+      DB_printf("%d\n", XValue);
+      Counter = 0;
+    }
+    Counter++;
+    
+
+    if (XValue < JOYSTICK_LOW)
+    {
+        Direction = 1;  // Left
+    }
+    else if (XValue > JOYSTICK_HIGH)
+    {
+        Direction = 2;  // Right
+    }
+    else
+    {
+        Direction = 0; //stop
+    }
+
+    if (Direction != LastDirection)
+    {
+      DB_printf("Changing! New Direction: %d\n", Direction);
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_JOY_MOVE;
+        ThisEvent.EventParam = Direction;
+
+        if (PostRabbitMotorService(ThisEvent))
+        {
+            LastDirection = Direction;
+            return true;
+        }
+    }
+
+    return false;
+}
