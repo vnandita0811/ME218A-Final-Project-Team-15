@@ -47,6 +47,10 @@ void main(void)
     ANSELBbits.ANSB12 = 1;  // Enable analog input
     ADC_ConfigAutoScan(1 << 12);  // Enable AN12
 
+    //Stop Rabbit Motor
+    TRISBbits.TRISB2 = 0;
+    TRISBbits.TRISB3 = 0;
+
     //STOP DISPENSER MOTOR, REMOVE WHEN DONE TESTING
     TRISBbits.TRISB4 = 0;
     TRISBbits.TRISB5 = 0;

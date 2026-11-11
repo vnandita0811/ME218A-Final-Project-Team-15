@@ -134,7 +134,7 @@ bool CheckLimitSwitch(void)
     static bool LastState = false;
     bool SwitchPressed = !PORTAbits.RA3;
 
-    LATBbits.LATB4 = SwitchPressed;  // Control LED
+    //LATBbits.LATB4 = SwitchPressed;  // Control LED
 
     if (SwitchPressed != LastState)
     {
@@ -161,7 +161,7 @@ bool CheckIRSensor(void)
 
     bool ObjectDetected = !PORTAbits.RA4;
 
-    LATBbits.LATB4 = ObjectDetected;
+    //LATBbits.LATB4 = ObjectDetected;
 
     return false;
 }

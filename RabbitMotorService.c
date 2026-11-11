@@ -85,7 +85,7 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
     {
         case ES_INIT:
         {
-            DB_printf("%d\n", "INIT");
+            DB_printf("INIT");
             TRISBbits.TRISB2 = 0;
             TRISBbits.TRISB3 = 0;
 
