@@ -1,0 +1,110 @@
+[
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_CheckEvents.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_CheckEvents.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_CheckEvents.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_CheckEvents.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_DeferRecall.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_DeferRecall.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_DeferRecall.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_DeferRecall.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Framework.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Framework.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Framework.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Framework.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_LookupTables.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_LookupTables.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_LookupTables.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_LookupTables.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Port.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Port.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Port.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Port.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_PostList.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_PostList.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_PostList.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_PostList.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Queue.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Queue.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Queue.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Queue.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Timers.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\ES_Timers.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Timers.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/ES_Timers.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\9955dd597f8b155d4532cc1b095842dd\\FrameworkSource\\circular_buffer_no_modulo_threadsafe.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\circular_buffer_no_modulo_threadsafe.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/circular_buffer_no_modulo_threadsafe.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/9955dd597f8b155d4532cc1b095842dd/FrameworkSource/circular_buffer_no_modulo_threadsafe.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\dbprintf.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\dbprintf.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/dbprintf.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/dbprintf.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\terminal.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\FrameworkSource\\terminal.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource/terminal.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/FrameworkSource/terminal.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\DM_Display_HAL.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\DM_Display_HAL.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/DM_Display_HAL.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/DM_Display_HAL.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\EventCheckers.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\EventCheckers.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/EventCheckers.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/EventCheckers.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\FontStuff.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\FontStuff.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/FontStuff.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/FontStuff.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\GameFSM.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\GameFSM.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/GameFSM.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/GameFSM.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\LEDDisplayService.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\LEDDisplayService.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/LEDDisplayService.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/LEDDisplayService.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\PIC32_SPI_HAL.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\PIC32_SPI_HAL.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/PIC32_SPI_HAL.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/PIC32_SPI_HAL.c.o"
+},
+{
+  "directory": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1 -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders\" -I\"d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource\" -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B \"-mdfp=C:/Users/Maosheng Wu/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380\" -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\D_\\OneDrive\\ME218_Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\main.c.o -c \"D:\\OneDrive\\ME218 Lab\\Project_Carrot_Chaos_V2\\ProjectSource\\main.c\"",
+  "file": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource/main.c",
+  "output": "D:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/D_/OneDrive/ME218_Lab/Project_Carrot_Chaos_V2/ProjectSource/main.c.o"
+}
+]

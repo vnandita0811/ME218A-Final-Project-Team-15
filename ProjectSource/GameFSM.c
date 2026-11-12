@@ -1,0 +1,334 @@
+/****************************************************************************
+ Module
+   GameFSM.c
+
+ Description
+   State machine for Carrot Chaos.
+
+/*----------------------------- Include Files -----------------------------*/
+/* include header files for this state machine as well as any machines at the
+   next lower level in the hierarchy that are sub-machines to this machine
+*/
+#include "ES_Configure.h"
+#include "ES_Framework.h"
+#include "GameFSM.h"
+#include "dbprintf.h"
+#include "LEDDisplayService.h"
+
+/*----------------------------- Module Defines ----------------------------*/
+
+/*---------------------------- Module Functions ---------------------------*/
+/* prototypes for private functions for this machine.They should be functions
+   relevant to the behavior of this state machine
+*/
+
+/*---------------------------- Module Variables ---------------------------*/
+// everybody needs a state variable, you may need others as well.
+// type of state variable should match htat of enum in header file
+static GameState_t CurrentState;
+
+// with the introduction of Gen2, we need a module level Priority var as well
+static uint8_t MyPriority;
+
+// Define the duration of each timer in milliseconds
+#define GAME_DURATION       30000 // 30s
+#define INACTIVITY_DURATION 20000 // 20s
+
+/*------------------------------ Module Code ------------------------------*/
+/****************************************************************************
+ Function
+     InitGameFSM
+
+ Parameters
+     uint8_t : the priorty of this service
+
+ Returns
+     bool, false if error in initialization, true otherwise
+
+ Description
+     Saves away the priority, sets up the initial transition and does any
+     other required initialization for this state machine
+ Notes
+
+ Author
+     J. Edward Carryer, 10/23/11, 18:55
+****************************************************************************/
+bool InitGameFSM(uint8_t Priority)
+{
+    ES_Event_t ThisEvent;          // Create an event variable
+
+    MyPriority = Priority;         // Save the priority assigned by the framework
+
+    CurrentState = Idle;           // Set the initial state to Idle
+
+    ThisEvent.EventType = ES_INIT; // Generate an initialization event
+
+    if (ES_PostToService(MyPriority, ThisEvent) == true) // Post ES_INIT to our own queue
+    {
+        return true;               // Return true if posting was successful
+    }
+    else
+    {
+        return false;              // Return false if posting failed
+    }
+}
+
+/****************************************************************************
+ Function
+     PostGameFSM
+
+ Parameters
+     ES_Event_t ThisEvent , the event to post to the queue
+
+ Returns
+     boolean False if the Enqueue operation failed, True otherwise
+
+ Description
+     Posts an event to this state machine's queue
+ Notes
+
+ Author
+     J. Edward Carryer, 10/23/11, 19:25
+****************************************************************************/
+bool PostGameFSM(ES_Event_t ThisEvent)
+{
+    return ES_PostToService(MyPriority, ThisEvent); 
+}
+
+/****************************************************************************
+ Function
+    RunGameFSM
+
+ Parameters
+   ES_Event_t : the event to process
+
+ Returns
+   ES_Event_t, ES_NO_EVENT if no error ES_ERROR otherwise
+
+ Description
+   add your description here
+ Notes
+   uses nested switch/case to implement the machine.
+ Author
+   J. Edward Carryer, 01/15/12, 15:23
+****************************************************************************/
+
+ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
+{
+  ES_Event_t ReturnEvent;                // Create an event variable to return to the framework
+  ReturnEvent.EventType = ES_NO_EVENT;   // Assume no outgoing event needs to be generated
+
+  switch (CurrentState)                  // Check the current state of the FSM
+  {
+
+    /*********************** IDLE STATE ************************/
+
+    case Idle:                           // If the current state is Idle
+    {
+      switch (ThisEvent.EventType)       // Check which event
+      {
+
+        case ES_INIT:                    // Initialization event is received
+        {
+          DB_printf("ES_INIT received in Idle State: Welcome to Carrot Chaos!\r\n"); // Print welcome message to Tera Term
+        }
+        break;                           // Exit switch statement
+
+        case ES_NEW_KEY:                 // A new keyboard character is received
+        {
+          if (ThisEvent.EventParam == 'a') // Check whether the pressed key is 'a', ignore everything else
+          {
+            DB_printf("ES_NEW_KEY a received in Idle State: Starting GameOne!\r\n"); // Print confirmation message
+
+            CurrentState = GameOne; // Transition to GameOne
+
+            // Generate welcome message event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_WELCOME;
+            PostLEDDisplayService(DisplayEvent);
+
+            // Start both timers
+            ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
+          }
+        }
+        break;                           // Exit switch statement
+
+        default:                         // If an irrelevant event is received
+          break;                         // Exit, nothing happened
+      }
+    }
+    break;                               // Exit the Idle state
+
+
+    /*********************** GAME ONE STATE ************************/
+
+    case GameOne:                        // If the current state is GameOne
+    {
+      switch (ThisEvent.EventType)       // Check which event
+      {
+
+        case ES_NEW_KEY:                 // If a new keyboard character is received
+        {
+          if (ThisEvent.EventParam == 'b') // Check whether the pressed key is 'b', ignore everything else
+          {
+            DB_printf("ES_NEW_KEY b received in GameOne State: Valid input!\r\n");   // Print confirmation message
+
+            // Generate valid B input event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_B_PRESSED;
+            PostLEDDisplayService(DisplayEvent);
+
+            // Restart inactivity timer
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
+          }
+        }
+        break;                           // Exit switch statement
+
+        case ES_TIMEOUT:                 // If a timer timeout event is received
+        {
+          // Check whether the inactivity timer expired
+          if (ThisEvent.EventParam == INACTIVITY_TIMER)
+          {
+            DB_printf("Inactivity timeout in GameOne State: Swipe to Restart!\r\n"); // Print error message
+
+            CurrentState = Idle;        // Transition back to Idle
+
+            // Generate inactivity timeout event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_INACTIVITY;
+            PostLEDDisplayService(DisplayEvent);
+
+            ES_Timer_StopTimer(GAME_TIMER); // Stop the game timer, so it doesn't expire and get added to queue
+          }
+
+          // Check whether the game timer expired
+          else if (ThisEvent.EventParam == GAME_TIMER)
+          {
+            DB_printf("Game timeout in GameOne State: Starting GameTwo!\r\n"); // Print GameOne completion message
+
+            CurrentState = GameTwo;     // Transition to GameTwo
+
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_GAME_NEXT; // Display message for GameTwo
+            PostLEDDisplayService(DisplayEvent);
+
+            ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Restart game timer for GameTwo
+          }
+        }
+        break;                           // Exit switch statement
+
+        default:                         // If an irrelevant event is received
+          break;                         // Exit,
+      }
+    }
+    break;                               // Exit the GameOne state
+
+
+    /*********************** GAME TWO STATE ************************/
+
+    case GameTwo:                        // If the current state is GameTwo
+    {
+      switch (ThisEvent.EventType)       // Check which event
+      {
+
+        case ES_NEW_KEY:                 // If a new keyboard character is received
+        {
+          if (ThisEvent.EventParam == 'c') // Check whether the pressed key is 'c'
+          {
+            DB_printf("ES_NEW_KEY c received in GameTwo State: Valid input!\r\n");   // Print confirmation message
+          
+            // Generate valid C input event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_C_PRESSED;
+            PostLEDDisplayService(DisplayEvent);
+
+            // Restart inactivity timer after valid input
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION); // Restart inactivity countdown
+          
+          
+          }
+        }
+        break;                           // Exit switch statement
+
+        case ES_TIMEOUT:                 // If a timer timeout event is received
+        {
+          // Check whether the inactivity timer expired
+          if (ThisEvent.EventParam == INACTIVITY_TIMER)
+          {
+            DB_printf("Inactivity timeout in GameTwo State: Swipe to Restart!\r\n"); // Print error message
+
+            CurrentState = Idle;        // Transition back to Idle
+
+            // Generate inactivity timeout event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_INACTIVITY;
+            PostLEDDisplayService(DisplayEvent);
+
+            ES_Timer_StopTimer(GAME_TIMER); // Stop the game timer
+          }
+
+          // Check whether the game timer expired
+          else if (ThisEvent.EventParam == GAME_TIMER)
+          {
+            DB_printf("Game timeout in GameTwo State: Game Over, Back to Idle!\r\n");   // Print game completion message
+
+            CurrentState = Idle;        // Transition back to Idle
+
+            // Generate Game Over event for LED display
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_GAME_OVER;
+            PostLEDDisplayService(DisplayEvent);
+
+            ES_Timer_StopTimer(INACTIVITY_TIMER); // Stop the inactivity timer
+          }
+        }
+        break;                           // Exit switch statement
+
+        default:                         // If an irrelevant event is received
+          break;                         // Exit, nothing happened
+      }
+    }
+    break;                               // Exit the GameTwo state
+
+
+    default:                             // If CurrentState does not match any defined state
+      break;                             // Do nothing
+  }
+
+  return ReturnEvent;                    // Return ES_NO_EVENT to the framework
+}
+
+
+/****************************************************************************
+ Function
+     QueryGameFSM
+
+ Parameters
+     None
+
+ Returns
+     GameState_t The current state of the Game state machine
+
+ Description
+     returns the current state of the Game state machine
+ Notes
+
+ Author
+     J. Edward Carryer, 10/23/11, 19:21
+****************************************************************************/
+GameState_t QueryGameFSM(void)
+{
+    return CurrentState;              
+}
+/***************************************************************************
+ private functions
+ ***************************************************************************/
+
