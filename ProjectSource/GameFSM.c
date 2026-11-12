@@ -14,6 +14,8 @@
 #include "GameFSM.h"
 #include "dbprintf.h"
 #include "LEDDisplayService.h"
+#include "CarrotScrollService.h"
+#include <stdint.h>
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -33,6 +35,9 @@ static uint8_t MyPriority;
 // Define the duration of each timer in milliseconds
 #define GAME_DURATION       30000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
+#define WELCOME_DURATION    3000 // 3s
+
+static uint16_t Score = 0; // game score
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -138,19 +143,50 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
           if (ThisEvent.EventParam == 'a') // Check whether the pressed key is 'a', ignore everything else
           {
-            DB_printf("ES_NEW_KEY a received in Idle State: Starting GameOne!\r\n"); // Print confirmation message
+            DB_printf("ES_NEW_KEY a received in Idle State: Starting Welcome Timer!\r\n"); // Print confirmation message
 
-            CurrentState = GameOne; // Transition to GameOne
 
-            // Generate welcome message event for LED display
+            // Send welcome message event to CarrotScrollService.
+            ES_Event_t CarrotEvent;
+            CarrotEvent.EventType = ES_SHOW_WELCOME;
+            CarrotEvent.EventParam = 0;
+            PostCarrotScrollService(CarrotEvent);
+
+            // Start welcome timer
+            ES_Timer_InitTimer(WELCOME_TIMER, WELCOME_DURATION); // Start the welcome timer
+          }
+        }
+        break;                           // Exit switch statement
+
+        case ES_TIMEOUT:                 // Welcome timer timeout
+        {
+          // Check whether the inactivity timer expired
+          if (ThisEvent.EventParam == WELCOME_TIMER)
+          {
+            DB_printf("Welcome timer expired: Entering GameOne!\r\n");
+
+            // Transition from Idle to GameOne.
+            CurrentState = GameOne;
+
+            // Initialize game timer.
+            ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION);
+
+            // Initialize inactivity timer.
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
+
+            // Send event to CarrotScrollService to start carrot animation.
+            ES_Event_t CarrotEvent;
+            CarrotEvent.EventType = ES_START_CARROT_SCROLL;
+            CarrotEvent.EventParam = 0;
+            PostCarrotScrollService(CarrotEvent);
+
+
+
             ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_WELCOME;
+            DisplayEvent.EventType = ES_UPDATE_SCORE;
+            DisplayEvent.EventParam = Score;
             PostLEDDisplayService(DisplayEvent);
 
-            // Start both timers
-            ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
-            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
           }
         }
         break;                           // Exit switch statement
@@ -175,20 +211,31 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           {
             DB_printf("ES_NEW_KEY b received in GameOne State: Valid input!\r\n");   // Print confirmation message
 
-            // Generate valid B input event for LED display
+            // Increment score.
+            Score++;
+
+            // Send updated score to LEDDisplayService.
             ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_B_PRESSED;
+            DisplayEvent.EventType = ES_UPDATE_SCORE;
+            DisplayEvent.EventParam = Score;
+
             PostLEDDisplayService(DisplayEvent);
 
-            // Restart inactivity timer
+            // Restart inactivity timer.
             ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
+
+
           }
         }
         break;                           // Exit switch statement
 
         case ES_TIMEOUT:                 // If a timer timeout event is received
         {
+          //either game or inactivity timer, carrot scroll tops
+          ES_Event_t CarrotEvent;
+          CarrotEvent.EventType = ES_STOP_CARROT_SCROLL;
+          CarrotEvent.EventParam = 0;
+          PostCarrotScrollService(CarrotEvent);
           // Check whether the inactivity timer expired
           if (ThisEvent.EventParam == INACTIVITY_TIMER)
           {
@@ -242,15 +289,15 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           {
             DB_printf("ES_NEW_KEY c received in GameTwo State: Valid input!\r\n");   // Print confirmation message
           
-            // Generate valid C input event for LED display
+            Score++;
+
             ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_C_PRESSED;
+            DisplayEvent.EventType = ES_UPDATE_SCORE;
+            DisplayEvent.EventParam = Score;
             PostLEDDisplayService(DisplayEvent);
 
             // Restart inactivity timer after valid input
-            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION); // Restart inactivity countdown
-          
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION); // Restart inactivity countdown   
           
           }
         }
@@ -259,6 +306,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         case ES_TIMEOUT:                 // If a timer timeout event is received
         {
           // Check whether the inactivity timer expired
+          Score = 0; // Reset score to 0 when game ends
           if (ThisEvent.EventParam == INACTIVITY_TIMER)
           {
             DB_printf("Inactivity timeout in GameTwo State: Swipe to Restart!\r\n"); // Print error message

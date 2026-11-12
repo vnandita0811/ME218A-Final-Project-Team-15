@@ -7,14 +7,14 @@ function(Framework4PIC32_2026_default_default_XC32_assemble_rule target)
         "-g"
         "${ASSEMBLER_PRE}"
         "-mprocessor=32MX170F256B"
-        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUGGER_SNAP=1,-Id:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders"
+        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUGGER_SNAP=1,-Id:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkHeaders"
         "-mdfp=${PACK_REPO_PATH}/Microchip/PIC32MX_DFP/1.7.380")
     list(REMOVE_ITEM options "")
     target_compile_options(${target} PRIVATE "${options}")
     target_include_directories(${target}
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource")
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkSource"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectHeaders"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_default_XC32_assembleWithPreprocess_rule target)
     set(options
@@ -44,10 +44,10 @@ function(Framework4PIC32_2026_default_default_XC32_compile_rule target)
         PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
     target_include_directories(${target}
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource")
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkHeaders"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkSource"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectHeaders"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_default_XC32_compile_cpp_rule target)
     set(options
@@ -64,10 +64,10 @@ function(Framework4PIC32_2026_default_default_XC32_compile_cpp_rule target)
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target} PRIVATE "XPRJ_default=default")
     target_include_directories(${target}
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkHeaders"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/FrameworkSource"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectHeaders"
-        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V2/ProjectSource")
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkHeaders"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/FrameworkSource"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectHeaders"
+        PRIVATE "d:/OneDrive/ME218 Lab/Project_Carrot_Chaos_V3/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_dependentObject_rule target)
     set(options

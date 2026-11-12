@@ -8,6 +8,8 @@
 
 #ifndef DM_DISPLAY_H
 #define	DM_DISPLAY_H
+#include <stdint.h>
+#include <stdbool.h>
 
 /****************************************************************************
  Function
@@ -154,5 +156,36 @@ Example
 ****************************************************************************/
 bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue);
 
-#endif	/* DM_DISPLAY_H */
+
+
+
+/****************************************************************************
+ Carrot Chaos specific display functions
+****************************************************************************/
+
+// Insert an 8x8 carrot bitmap into module 1.
+void DM_AddCarrotToDisplayBuffer(void);
+
+// Scroll only the carrot while preserving the static line and score.
+void DM_ScrollCarrotBuffer(uint8_t NumCols2Scroll);
+
+// Display score in module 4.
+void DM_SetScore(uint16_t Score);
+
+// Return the horizontal bit position of the carrot's vertical centerline.
+// Returns -1 if the centerline has left the gameplay region.
+int8_t DM_GetCarrotCenterColumn(void);
+
+// Add stationary vertical line at the specified column.
+void DM_AddStaticLine(uint8_t Column);
+
+// Clear carrot without affecting static line or score.
+void DM_ClearCarrotBuffer(void);
+
+void DM_DisplayWelcome(void);
+
+// Clear carrot and static line while preserving score.
+void DM_ClearGameDisplay(void);
+
+#endif /* DM_DISPLAY_H */
 

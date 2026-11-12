@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 2  
+#define NUM_SERVICES 3  
 // Service 0: State Machine
 // Service 1: LED Display Service
 
@@ -72,13 +72,13 @@
 // These are the definitions for Service 2
 #if NUM_SERVICES > 2
 // the header file with the public function prototypes
-#define SERV_2_HEADER "MessageService.h"
+#define SERV_2_HEADER "CarrotScrollService.h"
 // the name of the Init function
-#define SERV_2_INIT InitMessageService
+#define SERV_2_INIT InitCarrotScrollService
 // the name of the run function
-#define SERV_2_RUN RunMessageService
+#define SERV_2_RUN RunCarrotScrollService
 // How big should this services Queue be?
-#define SERV_2_QUEUE_SIZE 3
+#define SERV_2_QUEUE_SIZE 5
 #endif
 
 /****************************************************************************/
@@ -255,19 +255,38 @@
 // Universal events occupy the lowest entries, followed by user-defined events
 typedef enum
 {
-  ES_NO_EVENT = 0,
-  ES_ERROR,                 /* used to indicate an error from the service */
-  ES_INIT,                  /* used to transition from initial pseudo-state */
-  ES_TIMEOUT,               /* signals that the timer has expired */
-  ES_SHORT_TIMEOUT,         /* signals that a short timer has expired */
- 
-  /* User-defined events start here */
-  ES_NEW_KEY,               /* signals a new key received from terminal */
-  ES_NEW_CHAR,             // New character arrived for the LED display
-  ES_DISPLAY_INIT_STEP,    // Continue the next display initialization step
-  ES_DISPLAY_UPDATE_STEP,  // Continue the next display row update
-  ES_DISPLAY_MESSAGE      // Display a message on the LED matrix
-}ES_EventType_t;
+    ES_NO_EVENT = 0,
+    ES_ERROR,                 /* Used to indicate an error from the service */
+    ES_INIT,                  /* Transition from initial pseudo-state */
+    ES_TIMEOUT,               /* Signals that a timer has expired */
+    ES_SHORT_TIMEOUT,         /* Signals that a short timer has expired */
+
+    /* User-defined events */
+    ES_NEW_KEY,               /* New key received from terminal */
+    ES_NEW_CHAR,              /* New character arrived for LED display */
+
+    /* LEDDisplayService internal events */
+    ES_DISPLAY_INIT_STEP,     /* Continue display initialization */
+    ES_DISPLAY_UPDATE_STEP,   /* Continue next display row update */
+
+    /* Original display events */
+    ES_DISPLAY_MESSAGE,       /* Display a message on LED matrix */
+
+    /* CarrotScrollService events from GameFSM */
+    ES_SHOW_WELCOME,          /* Request welcome message */
+    ES_START_CARROT_SCROLL,   /* Start carrot insertion and scrolling */
+    ES_STOP_CARROT_SCROLL,    /* Stop carrot scrolling */
+
+    /* LEDDisplayService events from CarrotScrollService */
+    ES_DISPLAY_WELCOME,       /* Display stationary welcome message */
+    ES_CARROT_INSERT,         /* Insert a carrot */
+    ES_CARROT_SCROLL,         /* Scroll carrot */
+    ES_CLEAR_GAME_DISPLAY,    /* Clear carrot and static line while preserving score */
+
+    /* Score event */
+    ES_UPDATE_SCORE           /* Update displayed score */
+
+} ES_EventType_t;
 
 /****************************************************************************/
 // These are the definitions for the Distribution lists. Each definition
@@ -312,9 +331,9 @@ typedef enum
 #define TIMER_UNUSED ((pPostFunc)0)
 #define TIMER0_RESP_FUNC PostGameFSM  // Game Timer
 #define TIMER1_RESP_FUNC PostGameFSM  // Inactivity Timer
-#define TIMER2_RESP_FUNC PostLEDDisplayService // Scroll timer
-#define TIMER3_RESP_FUNC TIMER_UNUSED
-#define TIMER4_RESP_FUNC TIMER_UNUSED
+#define TIMER2_RESP_FUNC PostCarrotScrollService // carrot timer
+#define TIMER3_RESP_FUNC PostLEDDisplayService
+#define TIMER4_RESP_FUNC PostGameFSM
 #define TIMER5_RESP_FUNC TIMER_UNUSED
 #define TIMER6_RESP_FUNC TIMER_UNUSED
 #define TIMER7_RESP_FUNC TIMER_UNUSED
@@ -336,5 +355,7 @@ typedef enum
 
 #define GAME_TIMER       0  // Timer 0: Game Timer
 #define INACTIVITY_TIMER 1  // Timer 1: Inactivity Timer
-#define SCROLL_TIMER     2  // Timer 2: LED message scrolling
+#define CARROT_TIMER     2  // Timer 2: Carrot scrolling
+#define SCROLL_TIMER     3
+#define WELCOME_TIMER    4 // Timer 4: Welcome message timer
 #endif /* ES_CONFIGURE_H */

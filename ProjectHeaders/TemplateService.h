@@ -7,7 +7,6 @@
 
 #ifndef ServTemplate_H
 #define ServTemplate_H
-
 #include "ES_Types.h"
 
 // Public Function Prototypes

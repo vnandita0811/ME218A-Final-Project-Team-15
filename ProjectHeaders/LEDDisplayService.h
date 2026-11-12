@@ -4,9 +4,10 @@
   based on the Gen 2 Events and Services Framework
 
  ****************************************************************************/
-
+#include "ES_Types.h"
 #ifndef LEDDisplayService_H
 #define LEDDisplayService_H
+
 
 typedef enum
 {
@@ -19,7 +20,6 @@ typedef enum
 } DisplayMessage_t; //these are defined event parameters enums, accessed by both GameFSM and this file
 
 
-#include "ES_Types.h"
 
 // Public Function Prototypes
 

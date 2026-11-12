@@ -29,6 +29,21 @@
 #define DM_ENABLE_SCAN    0x0B07
 #define DM_SET_BRIGHT     0x0A00
 
+// Modules 1-3 occupy the lower 24 bits.
+#define CARROT_MASK 0x00FFFFFFUL // only enables the lower 24 bits for carrot display (exclude module 4) 
+
+// Module 4 occupies the upper 8 bits.
+#define SCORE_MASK  0xFF000000UL // only enables the upper 8 bits for score display (exclude modules 1-3)
+
+#define CARROT_WIDTH 24
+#define SCORE_MODULE 3
+
+// bit position of the carrot's vertical centerline.
+#define CARROT_CENTER_BIT 4 //starting bit position when carrot is first inserted
+
+// continuous tracking of vertical centerline position
+static int8_t CarrotCenterColumn = -1; // -1 indicates that no centerline is currently being tracked.
+
 /*------------------------------ Module Types -----------------------------*/
 // this union definition assumes that the display is made up of 4 modules
 // 4 modules x 8 bits/module = 32 bits total
@@ -47,11 +62,16 @@ typedef enum { DM_StepStartShutdown = 0, DM_StepFillBufferZeros,
 /*---------------------------- Module Functions ---------------------------*/
 static void sendCmd( uint16_t Cmd2Send );
 static void sendRow( uint8_t RowNum, DM_Row_t RowData );
+static void DM_CombineBuffers(uint8_t WhichRow); // added this combine buffer function
 
 /*---------------------------- Module Variables ---------------------------*/
 // We make the display buffer from an array of these unions, one for each 
 // row in the display
-static DM_Row_t DM_Display[NUM_ROWS];
+
+//use 3 buffer approach to keep features separate, or else scrolling one would affect the other
+static uint32_t CarrotBuffer[NUM_ROWS]; //for carrot control
+static uint32_t StaticLineBuffer[NUM_ROWS]; //for cut line control
+static DM_Row_t DM_Display[NUM_ROWS]; //combines carrot & cut line + score update into the final bit pattern sent to display
 
 // this is the state variable for tracking init steps
 static InitStep_t CurrentInitStep =  DM_StepStartShutdown;
@@ -259,6 +279,218 @@ void DM_AddChar2DisplayBuffer( unsigned char Char2Display)
     }
     
 }
+/***************************Carrot Chaos specific display functions***********************************/
+
+
+/****************************************************************************
+ Function
+  DM_AddCarrotToDisplayBuffer
+
+ Description
+  Inserts an 8x8 carrot bitmap into module 1.
+  Does not modify modules 2, 3, or 4.
+****************************************************************************/
+
+void DM_AddCarrotToDisplayBuffer(void)
+{
+  uint8_t WhichRow;
+
+  // Predefined 8x8 carrot bitmap.
+  static const uint8_t CarrotBitmap[NUM_ROWS] =
+  {
+    0b01001000,
+    0b00111000,
+    0b00010000,
+    0b00111000,
+    0b01111100,
+    0b00111000,
+    0b00010000,
+    0b00010000
+  };
+
+  // Insert one row of the carrot into each display row.
+  for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+  {
+    // Store the new carrot in its own buffer.
+    CarrotBuffer[WhichRow] = CarrotBitmap[WhichRow];
+
+    // Combine carrot, static line, and score.
+    DM_CombineBuffers(WhichRow);
+  }
+
+  // Set the hroizontal bit position of the vertical centerline.
+  CarrotCenterColumn = CARROT_CENTER_BIT;
+
+}
+
+
+/****************************************************************************
+ Function
+  DM_ScrollCarrotBuffer
+
+ Description
+  Scrolls the carrot region (modules 1-3) only.
+  Preserves module 4, which contains the score.
+****************************************************************************/
+
+//ensures teh carrot scrolls independently of the static line and score
+void DM_ScrollCarrotBuffer(uint8_t NumCols2Scroll)
+{
+    uint8_t WhichRow;
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        if (NumCols2Scroll >= CARROT_WIDTH) // beyond the screen
+        {
+            CarrotBuffer[WhichRow] = 0; //do nothing
+        }
+        else
+        {
+            CarrotBuffer[WhichRow] <<= NumCols2Scroll; // Scroll only the carrot buffer.
+
+            // Remove pixels that move beyond module 3.
+            CarrotBuffer[WhichRow] &= CARROT_MASK;
+        }
+
+        // Recombine the carrot, static line, and score.
+        DM_CombineBuffers(WhichRow);
+    }
+
+    // Update the carrot centerline position.
+    if (CarrotCenterColumn >= 0) //check if a carrot is inserted (=-1 if not)
+    {
+        int16_t NewPosition =
+            CarrotCenterColumn + NumCols2Scroll; //update position
+
+        if (NewPosition < CARROT_WIDTH) //check if the new position is within the display
+        {
+            CarrotCenterColumn = (int8_t)NewPosition; //formally set center column position
+        }
+        else
+        {
+            // Centerline has moved beyond bit 23.
+            CarrotCenterColumn = -1; //indicate no carrot is on screen
+        }
+    }
+}
+
+
+/****************************************************************************
+ Function
+  DM_AddStaticLine
+
+ Description
+  Add vertical line at specified column location
+****************************************************************************/
+void DM_AddStaticLine(uint8_t Column) //column input is where to add this vertical line
+{
+    uint8_t WhichRow;
+    uint32_t LineMask;
+
+    if (Column >= CARROT_WIDTH) // Check if the column is outside the display width
+    {
+        return;
+    }
+
+    LineMask = ((uint32_t)1 << Column); // create a mask that start with all 32 bit = 0
+    // shift 1 by # of column, so every bit but that column = 0
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++) //loop through all rows to add the vertical line
+    {
+        StaticLineBuffer[WhichRow] = LineMask;
+
+        DM_CombineBuffers(WhichRow);
+    }
+}
+
+/****************************************************************************
+ Function
+ DM_GetCarrotCenterColumn(
+
+ Description
+  Return CarrotCenterColumn, which is the bit position of the carrot's vertical centerline.
+****************************************************************************/
+int8_t DM_GetCarrotCenterColumn(void)
+{
+    return CarrotCenterColumn;
+}
+
+/****************************************************************************
+ Function
+  DM_SetScore
+
+ Description
+  Displays the score (0-9) in module 4.
+  Uses the existing FontStuff character library.
+  Modules 1-3 are not modified.
+****************************************************************************/
+
+void DM_SetScore(uint16_t Score)
+{
+    uint8_t WhichRow;
+
+    // Only one digit can be displayed using the existing font.
+    Score = Score % 10;
+
+    // Update the 8 rows of module 4 only.
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        if (WhichRow < NUM_ROWS_IN_FONT)
+        {
+            // Convert numerical score to ASCII character.
+            DM_Display[WhichRow].ByBytes[3] =
+                getFontLine('0' + Score, WhichRow);
+        }
+        else
+        {
+            // Clear the unused rows in module 4.
+            DM_Display[WhichRow].ByBytes[3] = 0;
+        }
+    }
+}
+
+
+
+//function for welcome message
+void DM_DisplayWelcome(void)
+{
+    // Clear the entire display buffer.
+    DM_ClearDisplayBuffer();
+
+    // Insert welcome message.
+    DM_AddChar2DisplayBuffer('H');
+    DM_ScrollDisplayBuffer(6);
+
+    DM_AddChar2DisplayBuffer('E');
+    DM_ScrollDisplayBuffer(6);
+
+    DM_AddChar2DisplayBuffer('L');
+    DM_ScrollDisplayBuffer(6);
+
+    DM_AddChar2DisplayBuffer('L');
+    DM_ScrollDisplayBuffer(6);
+
+    DM_AddChar2DisplayBuffer('O');
+}
+
+//function for clearing carrot and static line while preserving score
+void DM_ClearGameDisplay(void)
+{
+    uint8_t WhichRow;
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        // Clear carrot buffer.
+        CarrotBuffer[WhichRow] = 0;
+
+        // Clear static vertical line buffer.
+        StaticLineBuffer[WhichRow] = 0;
+
+        // Recombine buffers.
+        // Score must be preserved by DM_CombineBuffers().
+        DM_CombineBuffers(WhichRow);
+    }
+}
 
 /****************************************************************************
  Function
@@ -269,15 +501,19 @@ void DM_AddChar2DisplayBuffer( unsigned char Char2Display)
 ****************************************************************************/
 void DM_ClearDisplayBuffer( void )
 {
-  uint8_t rowIndex;
-  // Now fill the display RAM with Zeros to insure blanked
+ uint8_t WhichRow;
 
-  // Visit rows 0 through 7 in the in-memory frame buffer.
-  for (rowIndex = 0; rowIndex < NUM_ROWS; rowIndex++) // Clear all eight logical rows
-  {
-      // Clear all four bytes at once using the FullRow union member.
-      DM_Display[rowIndex].FullRow = 0; // Clear all 32 columns of this row
-  }
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++) //clear all buffers
+    {
+        DM_Display[WhichRow].FullRow = 0;
+
+        CarrotBuffer[WhichRow] = 0;
+
+        StaticLineBuffer[WhichRow] = 0;
+    }
+
+    CarrotCenterColumn = -1;
+
 }
 
 /****************************************************************************
@@ -334,6 +570,32 @@ bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue)
 //*********************************
 // private functions
 //*********************************
+
+
+/****************************************************************************
+ Function
+     DM_CombineBuffers
+
+ Description
+     Helpder function. Combines the carrot, static line, and score into DM_Display.
+****************************************************************************/
+
+static void DM_CombineBuffers(uint8_t WhichRow)
+{
+    uint32_t ScoreRegion;
+
+    // Preserve the score already stored in module 4.
+    ScoreRegion =
+        DM_Display[WhichRow].FullRow & SCORE_MASK; //score mask keeps only module 4
+
+    // Combine the carrot and static line with the score.
+    // carrot mask keeps only modules 1-3
+    //bit wise or combines both
+    DM_Display[WhichRow].FullRow =
+        (CarrotBuffer[WhichRow] & CARROT_MASK) |
+        (StaticLineBuffer[WhichRow] & CARROT_MASK) |
+        ScoreRegion;
+}
 
 /****************************************************************************
  Function

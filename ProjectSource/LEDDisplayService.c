@@ -1,287 +1,315 @@
+
 /****************************************************************************
  Module
    LEDDisplayService.c
 
- Revision
-   1.0.1
-
  Description
-   This is a template file for implementing a simple service under the
-   Gen2 Events and Services Framework.
+   Receives display commands from CarrotScrollService.
 
- Notes
+   ES_DISPLAY_WELCOME:
+       Displays stationary welcome message.
 
- History
- When           Who     What/Why
- -------------- ---     --------
- 01/16/12 09:58 jec      began conversion from TemplateFSM.c
+   ES_CARROT_INSERT:
+       Inserts a new carrot into the display buffer.
+
+   ES_CARROT_SCROLL:
+       Scrolls the carrot by the requested number of columns.
+
+   ES_DISPLAY_UPDATE_STEP:
+       Updates one row at a time until all eight rows are transmitted.
 ****************************************************************************/
+
 /*----------------------------- Include Files -----------------------------*/
-/* include header files for this state machine as well as any machines at the
-   next lower level in the hierarchy that are sub-machines to this machine
-*/
+
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "LEDDisplayService.h"
-
-// Added: access functions from the existing Display HAL.
 #include "DM_Display.h"
+
 
 /*----------------------------- Module Defines ----------------------------*/
 
-// Define the possible operating states of the display.
 typedef enum
 {
-  InitializingDisplay, // MAX7219 is being initialized
-  WaitingForMessage,   // Ready to receive a character
-  UpdatingDisplay      // Currently updating LED rows
+    InitializingDisplay,
+    WaitingForMessage,
+    UpdatingDisplay
+
 } DisplayState_t;
 
-/*---------------------------- Module Functions ---------------------------*/
-/* prototypes for private functions for this service.They should be functions
-   relevant to the behavior of this service
-*/
 
 /*---------------------------- Module Variables ---------------------------*/
+
 static DisplayState_t CurrentState;
+
 static uint8_t MyPriority;
 
-// Message currently being displayed
-static char *CurrentMessage;
-
-// Position of the next character to display
-static uint8_t MessageIndex;
-
-// Timer used to control scrolling speed
-#define SCROLL_INTERVAL 100  // 100 ms between scrolling steps
 
 /*------------------------------ Module Code ------------------------------*/
+
 /****************************************************************************
  Function
      InitLEDDisplayService
-
- Parameters
-     uint8_t : the priorty of this service
-
- Returns
-     bool, false if error in initialization, true otherwise
-
- Description
-     Saves away the priority, and does any
-     other required initialization for this service
- Notes
-
- Author
-     J. Edward Carryer, 01/16/12, 10:00
 ****************************************************************************/
+
 bool InitLEDDisplayService(uint8_t Priority)
 {
-  ES_Event_t ThisEvent;
+    ES_Event_t ThisEvent;
 
-  MyPriority = Priority;
+    MyPriority = Priority;
 
-  // Start in the display initialization state.
-  // The MAX7219 is not ready to receive characters yet.
-  CurrentState = InitializingDisplay;
+    CurrentState = InitializingDisplay;
 
-  // post the initial transition event
-  ThisEvent.EventType = ES_INIT;
-  if (ES_PostToService(MyPriority, ThisEvent) == true)
-  {
-    return true;
-  }
-  else
-  {
-    return false;
-  }
+    // Post initial initialization event.
+    ThisEvent.EventType = ES_INIT;
+    ThisEvent.EventParam = 0;
+
+    return ES_PostToService(MyPriority, ThisEvent);
 }
+
 
 /****************************************************************************
  Function
      PostLEDDisplayService
-
- Parameters
-     EF_Event_t ThisEvent ,the event to post to the queue
-
- Returns
-     bool false if the Enqueue operation failed, true otherwise
-
- Description
-     Posts an event to this state machine's queue
- Notes
-
- Author
-     J. Edward Carryer, 10/23/11, 19:25
 ****************************************************************************/
+
 bool PostLEDDisplayService(ES_Event_t ThisEvent)
 {
-  return ES_PostToService(MyPriority, ThisEvent);
+    return ES_PostToService(MyPriority, ThisEvent);
 }
+
 
 /****************************************************************************
  Function
-    RunLEDDisplayService
-
- Parameters
-   ES_Event_t : the event to process
-
- Returns
-   ES_Event, ES_NO_EVENT if no error ES_ERROR otherwise
-
- Description
-   add your description here
- Notes
-
- Author
-   J. Edward Carryer, 01/15/12, 15:23
+     RunLEDDisplayService
 ****************************************************************************/
+
 ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
 {
-  ES_Event_t ReturnEvent;
-  ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
+    ES_Event_t ReturnEvent;
 
-  ES_Event_t NewEvent;
+    ReturnEvent.EventType = ES_NO_EVENT;
+    ReturnEvent.EventParam = 0;
 
-  // Initialize the event parameter before posting internal events.
-  NewEvent.EventParam = 0;
+    ES_Event_t NewEvent;
 
-  // First check the current state of the LED service.
-  switch (CurrentState)
-  {
-    case InitializingDisplay:
+    NewEvent.EventParam = 0;
+
+
+    switch (CurrentState)
     {
-      // Respond to startup or another initialization-step event.
-      switch (ThisEvent.EventType)
-      {
-        case ES_INIT:
-        case ES_DISPLAY_INIT_STEP:
+
+        /********************************************************************
+         INITIALIZING DISPLAY
+
+         Initialize MAX7219 one step at a time.
+        ********************************************************************/
+
+        case InitializingDisplay:
         {
-          // Perform only one step of MAX7219 initialization.
-          // The HAL returns false if more steps are required.
-          if (DM_TakeInitDisplayStep() == false)
-          {
-            // Request another initialization step.
-            // The Framework will call RunLEDDisplayService again.
-            NewEvent.EventType = ES_DISPLAY_INIT_STEP;
-            PostLEDDisplayService(NewEvent);
-          }
-          else
-          {
-            // Initialization is finished.
-            // The LED service is ready to receive characters.
-            CurrentState = WaitingForMessage;
-          }
+            switch (ThisEvent.EventType)
+            {
+                case ES_INIT:
+                case ES_DISPLAY_INIT_STEP:
+                {
+                    // Perform one initialization step.
+                    if (DM_TakeInitDisplayStep() == false)
+                    {
+                        // More initialization steps remain.
+                        NewEvent.EventType = ES_DISPLAY_INIT_STEP;
+                        PostLEDDisplayService(NewEvent);
+                    }
+                    else
+                    {
+                        // Initialization complete.
+                        CurrentState = WaitingForMessage;
+                    }
+                }
+                break;
+
+
+                default:
+                {
+                    // Ignore unrelated events.
+                }
+                break;
+            }
         }
         break;
+
+
+        /********************************************************************
+         WAITING FOR MESSAGE
+
+         Receive display commands from CarrotScrollService.
+        ********************************************************************/
+
+        case WaitingForMessage:
+        {
+            switch (ThisEvent.EventType)
+            {
+
+                /************************************************************
+                 WELCOME MESSAGE
+
+                 Display stationary HELLO message across all four modules.
+                 No scrolling.
+                ************************************************************/
+
+                case ES_DISPLAY_WELCOME:
+                {
+                    DM_DisplayWelcome();
+
+                    // Start updating all eight rows.
+                    CurrentState = UpdatingDisplay;
+
+                    NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                    NewEvent.EventParam = 0;
+
+                    PostLEDDisplayService(NewEvent);
+                }
+                break;
+
+
+                /************************************************************
+                 CARROT INSERTION
+
+                 Insert a new carrot into the display buffer.
+                ************************************************************/
+
+                case ES_CARROT_INSERT:
+                {
+                    DM_AddCarrotToDisplayBuffer(); //insert carrot
+
+                    // Start updating all eight rows.
+                    CurrentState = UpdatingDisplay;
+
+                    NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                    NewEvent.EventParam = 0;
+
+                    PostLEDDisplayService(NewEvent);
+                }
+                break;
+
+
+                /************************************************************
+                 CARROT SCROLLING
+
+                 Scroll carrot by the requested number of columns.
+
+                 Static line and score are preserved by the HAL.
+                ************************************************************/
+
+                case ES_CARROT_SCROLL:
+                {
+                    DM_ScrollCarrotBuffer(ThisEvent.EventParam);
+
+                    // Start updating all eight rows.
+                    CurrentState = UpdatingDisplay;
+
+                    NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                    NewEvent.EventParam = 0;
+
+                    PostLEDDisplayService(NewEvent);
+                }
+                break;
+
+                case ES_UPDATE_SCORE:
+                {
+                    // Update score in module 4.
+                    DM_SetScore(ThisEvent.EventParam);
+
+                    // Start updating all eight rows.
+                    CurrentState = UpdatingDisplay;
+
+                    NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                    NewEvent.EventParam = 0;
+
+                    PostLEDDisplayService(NewEvent);
+                }
+                break;
+
+                case ES_CLEAR_GAME_DISPLAY:
+                {
+                    //clear display buffer for carrot and static line, preserve score
+                    DM_ClearGameDisplay();
+
+                    // Refresh all eight rows.
+                    CurrentState = UpdatingDisplay;
+
+                    NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                    NewEvent.EventParam = 0;
+
+                    PostLEDDisplayService(NewEvent);
+                }
+                break;
+
+                default:
+                {
+                    // Ignore unrelated events.
+                }
+                break;
+            }
+        }
+        break;
+
+
+        /********************************************************************
+         UPDATING DISPLAY
+
+         Lab 3 approach:
+
+         DM_TakeDisplayUpdateStep() sends one row per call.
+
+         false = More rows remain.
+         true  = All eight rows have been transmitted.
+
+         Only return to WaitingForMessage after all rows are updated.
+        ********************************************************************/
+
+        case UpdatingDisplay:
+        {
+            switch (ThisEvent.EventType)
+            {
+                case ES_DISPLAY_UPDATE_STEP:
+                {
+                    if (DM_TakeDisplayUpdateStep() == false)
+                    {
+                        // More rows remain.
+                        NewEvent.EventType = ES_DISPLAY_UPDATE_STEP;
+                        NewEvent.EventParam = 0;
+
+                        PostLEDDisplayService(NewEvent);
+                    }
+                    else
+                    {
+                        // All eight rows have been updated.
+                        CurrentState = WaitingForMessage;
+                    }
+                }
+                break;
+
+
+                default:
+                {
+                    // Ignore unrelated events during display update.
+                }
+                break;
+            }
+        }
+        break;
+
 
         default:
         {
-          // Ignore events not relevant during initialization.
+            // No valid state selected.
         }
         break;
-      }
     }
-    break;
 
-    case WaitingForMessage:
-    {
-      switch (ThisEvent.EventType)
-      {
-        case ES_DISPLAY_MESSAGE:
-        {
-          switch (ThisEvent.EventParam)
-          {
-            case DISPLAY_WELCOME:
-              CurrentMessage = "WELCOME";
-              break;
 
-            case DISPLAY_B_PRESSED:
-              CurrentMessage = "B";
-              break;
-
-            case DISPLAY_C_PRESSED:
-              CurrentMessage = "C";
-              break;
-
-            case DISPLAY_INACTIVITY:
-              CurrentMessage = "SWIPE";
-              break;
-
-            case DISPLAY_GAME_OVER:
-              CurrentMessage = "GAME";
-              break;
-            
-            case DISPLAY_GAME_NEXT:
-            CurrentMessage = "NEXT GAME";
-            break;
-
-          }
-
-          MessageIndex = 0;
-
-          // Clear the display buffer
-          // Prepare the first character
-
-          CurrentState = UpdatingDisplay;
-
-          // Start scrolling timer
-          ES_Timer_InitTimer(SCROLL_TIMER, SCROLL_INTERVAL);
-        }
-        break;
-      }
-    }
-    break;
-
-    case UpdatingDisplay:
-    {
-      switch (ThisEvent.EventType)
-      {
-        case ES_TIMEOUT:
-        {
-          if (ThisEvent.EventParam == SCROLL_TIMER)
-          {
-            if (CurrentMessage[MessageIndex] != '\0')
-            {
-              // Add next character to display buffer
-              DM_AddChar2DisplayBuffer(CurrentMessage[MessageIndex]);
-
-              // Scroll display buffer
-              DM_ScrollDisplayBuffer(4);
-
-              // Update LED matrix
-              DM_TakeDisplayUpdateStep();
-
-              // Advance to next character
-              MessageIndex++;
-
-              // Restart scrolling timer
-              ES_Timer_InitTimer(SCROLL_TIMER, SCROLL_INTERVAL);
-            }
-            else
-            {
-              // Message finished
-              CurrentState = WaitingForMessage;
-            }
-          }
-        }
-        break;
-      }
-    }
-    break;
-
-    default:
-    {
-      // No valid state selected; take no action.
-    }
-    break;
-  }
-
-  return ReturnEvent;
+    return ReturnEvent;
 }
 
-/***************************************************************************
- private functions
- ***************************************************************************/
 
-/*------------------------------- Footnotes -------------------------------*/
-/*------------------------------ End of file ------------------------------*/
+/*------------------------------ End of File ------------------------------*/

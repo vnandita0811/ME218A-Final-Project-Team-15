@@ -24,7 +24,7 @@ rule C_COMPILER__Framework4PIC32_2026_default_default_XC32_compile_unscanned_
 #############################################
 # Rule for linking C executable.
 
-rule C_EXECUTABLE_LINKER__Framework4PIC32_2026_default_image_V2Rs_Ibq_
+rule C_EXECUTABLE_LINKER__Framework4PIC32_2026_default_image_ha3tfNXc_
   command = cmd.exe /C "$PRE_LINK && "c:\Program Files\Microchip\xc32\v6.00\bin\xc32-gcc.exe" $FLAGS $LINK_FLAGS $in -o $TARGET_FILE $LINK_PATH $LINK_LIBRARIES && $POST_BUILD"
   description = Linking C executable $TARGET_FILE
   restat = $RESTAT
@@ -42,7 +42,7 @@ rule CUSTOM_COMMAND
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = "C:\Users\Maosheng Wu\.mplab\app-finder\apps\cmake\v4.4.3\cmake-4.4.3-windows-x86_64\bin\cmake.exe" --regenerate-during-build -S"D:\OneDrive\ME218 Lab\Project_Carrot_Chaos_V2\cmake\Framework4PIC32_2026\default.production" -B"D:\OneDrive\ME218 Lab\Project_Carrot_Chaos_V2\_build\Framework4PIC32_2026\default.production"
+  command = "C:\Users\Maosheng Wu\.mplab\app-finder\apps\cmake\v4.4.3\cmake-4.4.3-windows-x86_64\bin\cmake.exe" --regenerate-during-build -S"D:\OneDrive\ME218 Lab\Project_Carrot_Chaos_V3\cmake\Framework4PIC32_2026\default.production" -B"D:\OneDrive\ME218 Lab\Project_Carrot_Chaos_V3\_build\Framework4PIC32_2026\default.production"
   description = Re-running CMake...
   generator = 1
 
