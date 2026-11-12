@@ -19,6 +19,8 @@
 
 #include "PIC32_SPI_HAL.h"
 #include "DM_Display.h"
+#include <sys/attribs.h>
+#include <stdint.h>
 
 /*----------------------------- Module Defines ----------------------------*/
 // these times assume a 10.000mS/tick timing
@@ -49,6 +51,9 @@ static void StartTMR2(void);
 static uint8_t MyPriority;
 // add a deferral queue for up to 3 pending deferrals +1 to allow for overhead
 static ES_Event_t DeferralQueue[3 + 1];
+//Encoder variables
+static volatile int32_t encoderCount = 0;
+static uint8_t previousEncoderState = 0;
 
 /*------------------------------ Module Code ------------------------------*/
 bool InitRabbitMotorService ( uint8_t Priority )
@@ -68,7 +73,42 @@ bool InitRabbitMotorService ( uint8_t Priority )
         return false;
     }
 }
+static void UpdateEncoderPosition(void)
+{
+    uint8_t encoderA = PORTBbits.RB9;
+    uint8_t encoderB = PORTBbits.RB8;
+    uint8_t currentState = (encoderA << 1) | encoderB;
 
+    // Combine previous and current states
+    uint8_t transition = (previousEncoderState << 2) | currentState;
+
+    switch (transition)
+    {
+        // Direction 1
+        case 0b0010:  // 00 -> 10
+        case 0b1011:  // 10 -> 11
+        case 0b1101:  // 11 -> 01
+        case 0b0100:  // 01 -> 00
+            encoderCount++;
+            break;
+
+        // Direction 2
+        case 0b0001:  // 00 -> 01
+        case 0b0111:  // 01 -> 11
+        case 0b1110:  // 11 -> 10
+        case 0b1000:  // 10 -> 00
+            encoderCount--;
+            break;
+
+        default:
+            break;
+    }
+    previousEncoderState = currentState;
+}
+int32_t GetRabbitPosition(void)
+{
+    return encoderCount;
+}
 //********************************************************************** */
 bool PostRabbitMotorService( ES_Event_t ThisEvent )
 {
@@ -80,18 +120,36 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
     ES_Event_t ReturnEvent;
     ReturnEvent.EventType = ES_NO_EVENT;
     ReturnEvent.EventParam = 0;
+    static uint32_t joyMoveCount = 0;
 
     switch (ThisEvent.EventType)
     {
         case ES_INIT:
         {
             DB_printf("INIT");
-            TRISBbits.TRISB2 = 0;
-            TRISBbits.TRISB3 = 0;
-
+            //Rabbit Motor Initialization
             LATBCLR = (1 << 2) | (1 << 3);
             ANSELBCLR = (1 << 2) | (1 << 3);
             TRISBCLR = (1 << 2) | (1 << 3);
+
+            //Rabbit Motor Encoder Initialization
+            ANSELBCLR = (1 << 8) | (1 << 9); 
+            TRISBSET = (1 << 8) | (1 << 9);
+            IEC1CLR = _IEC1_CNBIE_MASK;
+            CNENBSET = (1 << 8) | (1 << 9);
+            CNCONBSET = (1 << 15);
+
+            uint32_t portState = PORTB;
+            uint8_t encoderA = (portState >> 9) & 1;
+            uint8_t encoderB = (portState >> 8) & 1;
+            previousEncoderState = (encoderA << 1) | encoderB;
+            encoderCount = 0;
+
+            //Encoder interrupt setup
+            IPC8bits.CNIP = 4;
+            IPC8bits.CNIS = 0;
+            IFS1CLR = _IFS1_CNBIF_MASK;
+            IEC1SET = _IEC1_CNBIE_MASK;
             break;
         }
 
@@ -112,6 +170,12 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
             {
                 LATBCLR = (1 << 2) | (1 << 3);
             }
+            joyMoveCount++;
+            if (joyMoveCount >= 10)
+            {
+                DB_printf("Encoder Count: %d\r\n", (int)GetRabbitPosition());
+                joyMoveCount = 0;
+            }
             break;
         }
 
@@ -120,4 +184,11 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
     }
 
     return ReturnEvent;
+}
+
+void __ISR(34, IPL4SOFT)
+RabbitEncoderISR(void)
+{
+    UpdateEncoderPosition();
+    IFS1CLR = _IFS1_CNBIF_MASK;
 }

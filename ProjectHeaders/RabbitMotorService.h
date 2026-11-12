@@ -11,7 +11,8 @@
 bool InitRabbitMotorService(uint8_t Priority);
 bool PostRabbitMotorService(ES_Event_t ThisEvent);
 ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent);
+int32_t GetRabbitPosition(void);
 
-#endif /* ServTemplate_H */
+#endif /* RabbitMotorService_H */
 
 

@@ -191,12 +191,12 @@ bool CheckJoyMove(void)
     uint16_t XValue = ADCResults[0];
     uint8_t Direction = 0;
     static uint32_t Counter = 0;
-    if (Counter ==100000)
+   /* if (Counter ==100000)
     {
       DB_printf("%d\n", XValue);
       Counter = 0;
     }
-    Counter++;
+    Counter++;*/
     
 
     if (XValue < JOYSTICK_LOW)
