@@ -55,10 +55,8 @@
                 },
                 "FrameworkHeaders/*",
                 "ProjectHeaders/*",
-                {
-                    "include": "",
-                    "exclude": "FrameworkSource/ES_ShortTimer.c"
-                }
+                "NewService.c",
+                "CharacterService.c"
             ]
         }
     ]

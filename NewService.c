@@ -83,6 +83,7 @@ bool PostNewService( ES_Event_t ThisEvent )
 
 ES_Event_t RunNewService( ES_Event_t ThisEvent )
 {
+    /*
     ES_Event_t ReturnEvent;
     ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
     ReturnEvent.EventParam = 0;
@@ -120,5 +121,11 @@ switch(ThisEvent.EventType)
 }
 
 return ReturnEvent;
+*/
+
+    ES_Event_t ReturnEvent = {ES_NO_EVENT, 0};
+
+    return ReturnEvent;
+
 }
 

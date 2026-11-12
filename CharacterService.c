@@ -78,6 +78,7 @@ bool PostCharacterService( ES_Event_t ThisEvent )
 
 ES_Event_t RunCharacterService( ES_Event_t ThisEvent )
 {
+    /*
     static bool CarrotDisplayed = false;
     static int CarrotShifts = 0;
     ES_Event_t ReturnEvent;
@@ -132,5 +133,10 @@ switch(ThisEvent.EventType)
         break;
     return ReturnEvent;
 }
+    */
+
+    ES_Event_t ReturnEvent = {ES_NO_EVENT, 0};
+
+    return ReturnEvent;
 
 }

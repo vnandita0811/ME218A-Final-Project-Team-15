@@ -19,6 +19,17 @@
 #include "DM_Display.h"
 #include "FontStuff.h"
 
+static const uint8_t carrot[8] = {
+        0b01001000,
+        0b00111000,
+        0b00010000,
+        0b00111000,
+        0b01111100,
+        0b00111000,
+        0b00010000,
+        0b00010000
+    };
+
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -148,17 +159,6 @@ void DM_AddChar2DisplayBuffer(unsigned char Char2Display)
 
     if (Char2Display == 'c')
     {
-        static const uint8_t carrot[8] = {
-            0b01001000,
-            0b00111000,
-            0b00010000,
-            0b00111000,
-            0b01111100,
-            0b00111000,
-            0b00010000,
-            0b00010000
-        };
-
         for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
         {
             DM_Display[WhichRow].ByBytes[0] |= carrot[WhichRow];
@@ -276,5 +276,28 @@ static void sendRow( uint8_t RowNum, DM_Row_t RowData )
                               BitReverseTable256[(RowData.ByBytes[index])]));
 }
 
+/****************************************************************************
+ Function
+ displayRandomCarrot
 
+ Description
+Displays a carrot at a specified column position on the LED matrix
+****************************************************************************/
 
+void displayRandomCarrot(uint8_t Column)
+{
+    for (uint8_t row = 0; row < NUM_ROWS; row++)
+    {
+        for (uint8_t bit = 0; bit < 8; bit++)
+        {
+            if (carrot[row] & (1 << bit))
+            {
+                uint8_t pos = Column + bit;
+                uint8_t module = pos / 8;
+                uint8_t offset = pos % 8;
+
+                DM_Display[row].ByBytes[module] |= (1 << offset);
+            }
+        }
+    }
+}

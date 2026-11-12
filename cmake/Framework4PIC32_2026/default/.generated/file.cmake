@@ -28,6 +28,7 @@ set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/circular_buffer_no_modulo_threadsafe.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/dbprintf.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/terminal.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../Game2LEDService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../NewService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/DM_Display_Starter.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/EventCheckers.c"
