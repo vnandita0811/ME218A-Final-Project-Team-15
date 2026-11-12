@@ -41,11 +41,11 @@
 // services are added in numeric sequence (1,2,3,...) with increasing
 // priorities
 // the header file with the public function prototypes
-#define SERV_0_HEADER "CharacterService.h"
+#define SERV_0_HEADER "LEDDisplayService.h"
 // the name of the Init function
-#define SERV_0_INIT InitCharacterService
+#define SERV_0_INIT InitLEDDisplayService
 // the name of the run function
-#define SERV_0_RUN RunCharacterService
+#define SERV_0_RUN RunLEDDisplayService
 // How big should this services Queue be?
 #define SERV_0_QUEUE_SIZE 12
 
@@ -57,13 +57,13 @@
 // These are the definitions for Service 1
 #if NUM_SERVICES > 1
 // the header file with the public function prototypes
-#define SERV_1_HEADER "NewService.h"
+#define SERV_1_HEADER "GameFSM.h"
 // the name of the Init function
-#define SERV_1_INIT InitNewService
+#define SERV_1_INIT InitGameFSM
 // the name of the run function
-#define SERV_1_RUN RunNewService
+#define SERV_1_RUN RunGameFSM
 // How big should this services Queue be?
-#define SERV_1_QUEUE_SIZE 5
+#define SERV_1_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/
@@ -96,11 +96,11 @@
 // These are the definitions for Service 4
 #if NUM_SERVICES > 4
 // the header file with the public function prototypes
-#define SERV_4_HEADER "TestHarnessService4.h"
+#define SERV_4_HEADER "TestHarnessService0.h"
 // the name of the Init function
-#define SERV_4_INIT InitTestHarnessService4
+#define SERV_4_INIT InitTestHarnessService0
 // the name of the run function
-#define SERV_4_RUN RunTestHarnessService4
+#define SERV_4_RUN RunTestHarnessService0
 // How big should this services Queue be?
 #define SERV_4_QUEUE_SIZE 3
 #endif
@@ -270,7 +270,10 @@ typedef enum
   ES_PLAY_TONE,
   ES_STOP_TONE,
   ES_LIMIT_SWITCH,
-  ES_JOY_MOVE
+  ES_JOY_MOVE,
+  ES_DISPLAY_MESSAGE,
+  ES_DISPLAY_INIT_STEP,
+  ES_DISPLAY_UPDATE_STEP,
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -314,9 +317,9 @@ typedef enum
 // Unlike services, any combination of timers may be used and there is no
 // priority in servicing them
 #define TIMER_UNUSED ((pPostFunc)0)
-#define TIMER0_RESP_FUNC PostNewService
-#define TIMER1_RESP_FUNC TIMER_UNUSED
-#define TIMER2_RESP_FUNC TIMER_UNUSED
+#define TIMER0_RESP_FUNC PostLEDDisplayService
+#define TIMER1_RESP_FUNC PostGameFSM
+#define TIMER2_RESP_FUNC PostGameFSM
 #define TIMER3_RESP_FUNC TIMER_UNUSED
 #define TIMER4_RESP_FUNC TIMER_UNUSED
 #define TIMER5_RESP_FUNC TIMER_UNUSED
@@ -338,8 +341,9 @@ typedef enum
 // the timer number matches where the timer event will be routed
 // These symbolic names should be changed to be relevant to your application
 
-#define SERVICE0_TIMER 15
-#define NEW_SERVICE_TIMER 0
+#define SCROLL_TIMER 0
+#define GAME_TIMER 1
+#define INACTIVITY_TIMER 2
 
 
 #endif /* ES_CONFIGURE_H */

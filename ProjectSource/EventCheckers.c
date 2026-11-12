@@ -160,7 +160,7 @@ bool CheckIRSensor(void)
 {
 
     bool ObjectDetected = !PORTAbits.RA4;
-
+    //DB_printf("IR sensor event: %d\n", ObjectDetected);
     //LATBbits.LATB4 = ObjectDetected;
 
     return false;

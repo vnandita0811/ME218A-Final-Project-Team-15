@@ -124,6 +124,7 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
 
         case ES_LIMIT_SWITCH:
         {
+            DB_printf("Limit switch event: %d\n", ThisEvent.EventParam);
             if (ThisEvent.EventParam == 1)
             {
                 OC2CONbits.ON = 1;  // Buzzer ON

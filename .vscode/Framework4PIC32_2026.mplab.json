@@ -7,7 +7,7 @@
             "device": "PIC32MX170F256B",
             "imagePath": "./out/Framework4PIC32_2026/default.elf",
             "toolProperties": "default-tool-base",
-            "tool": "Snap",
+            "tool": "Simulator",
             "packs": [
                 {
                     "name": "PIC32MX_DFP",
@@ -56,8 +56,10 @@
                 "FrameworkHeaders/*",
                 "ProjectHeaders/*",
                 {
-                    "include": "",
-                    "exclude": "FrameworkSource/ES_ShortTimer.c"
+                    "exclude": "CharacterService.c"
+                },
+                {
+                    "exclude": "NewService.c"
                 }
             ]
         }
