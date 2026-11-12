@@ -201,15 +201,19 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
               break;
 
             case DISPLAY_INACTIVITY:
-              CurrentMessage = "SWIPE";
+              CurrentMessage = "INACTIVE";
               break;
 
             case DISPLAY_GAME_OVER:
-              CurrentMessage = "GAME";
+              CurrentMessage = "GAMEOVER";
               break;
             
-            case DISPLAY_GAME_NEXT:
-            CurrentMessage = "NEXT GAME";
+            case DISPLAY_GAME_TWO:
+            CurrentMessage = "GAME TWO";
+            break;
+
+            case DISPLAY_GAME_ONE:
+            CurrentMessage = "GAME ONE";
             break;
 
           }

@@ -136,6 +136,22 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
             }
             break;
         }
+        case PLAY_TONE:
+        {
+            DB_printf("Play tone event: %d\n", ThisEvent.EventParam);
+            OC2CONbits.ON = 1;  // Buzzer ON
+            ES_Timer_InitTimer(BUZZER_TIMER, 1000); // Start the buzzer timer for 1 second
+        }
+        break;
+        case ES_TIMEOUT:
+        {
+            if (ThisEvent.EventParam == BUZZER_TIMER)
+            {
+                OC2CONbits.ON = 0;  // Buzzer OFF
+                LATBbits.LATB11 = 0;
+            }
+        }
+        break;
 
         default:
             break;

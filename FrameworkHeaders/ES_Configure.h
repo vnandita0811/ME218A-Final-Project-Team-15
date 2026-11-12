@@ -274,6 +274,8 @@ typedef enum
   ES_DISPLAY_MESSAGE,
   ES_DISPLAY_INIT_STEP,
   ES_DISPLAY_UPDATE_STEP,
+  ES_HAND_DETECTED,          //Reflection sensor proximity detection
+  PLAY_TONE
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -320,8 +322,8 @@ typedef enum
 #define TIMER0_RESP_FUNC PostLEDDisplayService
 #define TIMER1_RESP_FUNC PostGameFSM
 #define TIMER2_RESP_FUNC PostGameFSM
-#define TIMER3_RESP_FUNC TIMER_UNUSED
-#define TIMER4_RESP_FUNC TIMER_UNUSED
+#define TIMER3_RESP_FUNC PostGameFSM
+#define TIMER4_RESP_FUNC PostBuzzerService
 #define TIMER5_RESP_FUNC TIMER_UNUSED
 #define TIMER6_RESP_FUNC TIMER_UNUSED
 #define TIMER7_RESP_FUNC TIMER_UNUSED
@@ -344,6 +346,7 @@ typedef enum
 #define SCROLL_TIMER 0
 #define GAME_TIMER 1
 #define INACTIVITY_TIMER 2
-
+#define WELCOME_TIMER 3
+#define BUZZER_TIMER 4
 
 #endif /* ES_CONFIGURE_H */

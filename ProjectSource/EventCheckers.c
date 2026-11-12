@@ -141,7 +141,7 @@ bool CheckLimitSwitch(void)
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_LIMIT_SWITCH;
         ThisEvent.EventParam = SwitchPressed;
-        PostBuzzerService(ThisEvent);
+        PostGameFSM(ThisEvent);
     }
 
     LastState = SwitchPressed;
@@ -160,9 +160,13 @@ bool CheckIRSensor(void)
 {
 
     bool ObjectDetected = !PORTAbits.RA4;
-    //DB_printf("IR sensor event: %d\n", ObjectDetected);
-    //LATBbits.LATB4 = ObjectDetected;
-
+    if(ObjectDetected)
+    {
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_HAND_DETECTED;
+        ThisEvent.EventParam = ObjectDetected;
+        PostGameFSM(ThisEvent);
+    }
     return false;
 }
 

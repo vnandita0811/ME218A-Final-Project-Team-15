@@ -14,8 +14,9 @@ typedef enum
     DISPLAY_B_PRESSED,//1
     DISPLAY_C_PRESSED,//2
     DISPLAY_INACTIVITY,//3
-    DISPLAY_GAME_NEXT,//4
-    DISPLAY_GAME_OVER//5
+    DISPLAY_GAME_TWO,//4
+    DISPLAY_GAME_OVER,//5
+    DISPLAY_GAME_ONE
 } DisplayMessage_t; //these are defined event parameters enums, accessed by both GameFSM and this file
 
 

@@ -33,6 +33,7 @@ static uint8_t MyPriority;
 // Define the duration of each timer in milliseconds
 #define GAME_DURATION       30000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
+#define WELCOME_DURATION 3000 // 3s
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -56,11 +57,8 @@ static uint8_t MyPriority;
 bool InitGameFSM(uint8_t Priority)
 {
     ES_Event_t ThisEvent;          // Create an event variable
-
     MyPriority = Priority;         // Save the priority assigned by the framework
-
     CurrentState = Idle;           // Set the initial state to Idle
-
     ThisEvent.EventType = ES_INIT; // Generate an initialization event
 
     if (ES_PostToService(MyPriority, ThisEvent) == true) // Post ES_INIT to our own queue
@@ -127,36 +125,39 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
     {
       switch (ThisEvent.EventType)       // Check which event
       {
-
         case ES_INIT:                    // Initialization event is received
         {
           DB_printf("ES_INIT received in Idle State: Welcome to Carrot Chaos!\r\n"); // Print welcome message to Tera Term
         }
         break;                           // Exit switch statement
-
-        case ES_NEW_KEY:                 // A new keyboard character is received
+        case ES_HAND_DETECTED:
         {
-          if (ThisEvent.EventParam == 'a') // Check whether the pressed key is 'a', ignore everything else
-          {
-            DB_printf("ES_NEW_KEY a received in Idle State: Starting GameOne!\r\n"); // Print confirmation message
-
-            CurrentState = GameOne; // Transition to GameOne
-
+            DB_printf("ES_HAND_DETECTED received in Idle State: Starting GameOne in 3 seconds!\r\n"); // Print confirmation message
             // Generate welcome message event for LED display
             ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
             DisplayEvent.EventParam = DISPLAY_WELCOME;
             PostLEDDisplayService(DisplayEvent);
-
-            // Start both timers
-            ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
-            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
-          }
+            ES_Timer_InitTimer(WELCOME_TIMER, WELCOME_DURATION);
         }
-        break;                           // Exit switch statement
+        break;
+        case ES_TIMEOUT:
+        {
+            if (ThisEvent.EventParam == WELCOME_TIMER)
+            {
+                DB_printf("WELCOME_TIMER expired in Idle State: Starting GameOne!\r\n"); // Print confirmation message
+                CurrentState = GameOne; // Transition to GameOne
+                // Start both timers
+                ES_Event_t DisplayEvent;
+                DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+                DisplayEvent.EventParam = DISPLAY_GAME_ONE;
+                PostLEDDisplayService(DisplayEvent);
 
-        default:                         // If an irrelevant event is received
-          break;                         // Exit, nothing happened
+                ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
+                ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
+            }
+        }
+        break;
       }
     }
     break;                               // Exit the Idle state
@@ -166,27 +167,29 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
     case GameOne:                        // If the current state is GameOne
     {
-      switch (ThisEvent.EventType)       // Check which event
-      {
-
-        case ES_NEW_KEY:                 // If a new keyboard character is received
+      switch (ThisEvent.EventType)      
+      {                           
+        case ES_LIMIT_SWITCH:
         {
-          if (ThisEvent.EventParam == 'b') // Check whether the pressed key is 'b', ignore everything else
-          {
-            DB_printf("ES_NEW_KEY b received in GameOne State: Valid input!\r\n");   // Print confirmation message
-
+            DB_printf("ES_LIMIT_SWITCH received in GameOne State: Valid input!\r\n");   // Print confirmation message
+            //Here we will need to handle the checking timing of the limit switch event and whether it matches the display
+            
             // Generate valid B input event for LED display
-            ES_Event_t DisplayEvent;
+            /*ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
             DisplayEvent.EventParam = DISPLAY_B_PRESSED;
-            PostLEDDisplayService(DisplayEvent);
+            PostLEDDisplayService(DisplayEvent);*/
+
+            //Buzzer
+            ES_Event_t ThisEvent;
+            ThisEvent.EventType = PLAY_TONE;
+            ThisEvent.EventParam = 0; //0 = success, 1 = failure - TODO handle frequency changing based on state
+            PostBuzzerService(ThisEvent);
 
             // Restart inactivity timer
             ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
-          }
         }
-        break;                           // Exit switch statement
-
+        break;
         case ES_TIMEOUT:                 // If a timer timeout event is received
         {
           // Check whether the inactivity timer expired
@@ -214,7 +217,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
             ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_GAME_NEXT; // Display message for GameTwo
+            DisplayEvent.EventParam = DISPLAY_GAME_TWO; // Display message for GameTwo
             PostLEDDisplayService(DisplayEvent);
 
             ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Restart game timer for GameTwo
