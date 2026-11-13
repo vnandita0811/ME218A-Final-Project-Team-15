@@ -15,6 +15,7 @@
 #include "dbprintf.h"
 #include "LEDDisplayService.h"
 #include "CharacterService.h"
+#include "CandyMotorService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -297,8 +298,6 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           {
             DB_printf("Game timeout in GameTwo State: Game Over, Back to Idle!\r\n");   // Print game completion message
 
-            CurrentState = Idle;        // Transition back to Idle
-
             // Generate Game Over event for LED display
             ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
@@ -306,6 +305,21 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             PostLEDDisplayService(DisplayEvent);
 
             ES_Timer_StopTimer(INACTIVITY_TIMER); // Stop the inactivity timer
+
+            ES_Event_t Candy;
+            Candy.EventType = ES_JOY_MOVE;
+            Candy.EventParam = 1; // Start the motor
+            PostCandyMotorService(Candy);
+            ES_Timer_InitTimer(CandyDispensarTimer, 300);
+          }
+          else if(ThisEvent.EventParam == CandyDispensarTimer)
+          {
+            ES_Event_t Candy;
+            Candy.EventType = ES_JOY_MOVE;
+            Candy.EventParam = 0; // Stop the motor
+            PostCandyMotorService(Candy);
+
+            CurrentState = Idle;        // Transition back to Idle
           }
         }
         break;                           // Exit switch statement

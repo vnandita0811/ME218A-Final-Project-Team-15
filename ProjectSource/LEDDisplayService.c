@@ -205,7 +205,7 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
               break;
 
             case DISPLAY_GAME_OVER:
-              CurrentMessage = "GAMEOVER";
+              CurrentMessage = "DONE";
               break;
             
             case DISPLAY_GAME_TWO:
