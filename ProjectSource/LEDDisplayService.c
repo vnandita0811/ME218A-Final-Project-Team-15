@@ -138,7 +138,7 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
 
   ES_Event_t NewEvent;
-
+  
   // Initialize the event parameter before posting internal events.
   NewEvent.EventParam = 0;
 
@@ -232,6 +232,14 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
           PostLEDDisplayService(NewEvent);
         }
         break;
+      case ES_CARROT_UPDATE:
+      {
+        // Handle carrot update event
+          CurrentState = UpdatingDisplay;
+          NewEvent.EventType = ES_DISPLAY_INIT_STEP;
+          PostLEDDisplayService(NewEvent);
+      }
+      break;
       }
     }
     break;
@@ -255,6 +263,8 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
             }
         }
         break;
+        
+      break;
       }
     }
     break;

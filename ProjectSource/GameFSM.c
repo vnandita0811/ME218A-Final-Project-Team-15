@@ -14,6 +14,7 @@
 #include "GameFSM.h"
 #include "dbprintf.h"
 #include "LEDDisplayService.h"
+#include "CharacterService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -141,17 +142,21 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             ES_Timer_InitTimer(WELCOME_TIMER, WELCOME_DURATION);
         }
         break;
-        case ES_TIMEOUT:
+        case ES_TIMEOUT: //go to game one
         {
             if (ThisEvent.EventParam == WELCOME_TIMER)
             {
                 DB_printf("WELCOME_TIMER expired in Idle State: Starting GameOne!\r\n"); // Print confirmation message
                 CurrentState = GameOne; // Transition to GameOne
                 // Start both timers
-                ES_Event_t DisplayEvent;
+                /*ES_Event_t DisplayEvent;
                 DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
                 DisplayEvent.EventParam = DISPLAY_GAME_ONE;
-                PostLEDDisplayService(DisplayEvent);
+                PostLEDDisplayService(DisplayEvent);*/
+                ES_Event_t carrotInitEvent;
+                carrotInitEvent.EventType = START_GAME_ONE_SCROLL;
+                carrotInitEvent.EventParam = 0;
+                PostCharacterService(carrotInitEvent);
 
                 ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
                 ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
@@ -198,6 +203,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             DB_printf("Inactivity timeout in GameOne State: Swipe to Restart!\r\n"); // Print error message
 
             CurrentState = Idle;        // Transition back to Idle
+            //end carrot scroll
+            ES_Event_t carrotInitEvent;
+            carrotInitEvent.EventType = STOP_GAME_ONE_SCROLL;
+            carrotInitEvent.EventParam = 0;
+            PostCharacterService(carrotInitEvent);
 
             // Generate inactivity timeout event for LED display
             ES_Event_t DisplayEvent;
@@ -214,6 +224,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             DB_printf("Game timeout in GameOne State: Starting GameTwo!\r\n"); // Print GameOne completion message
 
             CurrentState = GameTwo;     // Transition to GameTwo
+            //no more carrots
+            ES_Event_t carrotInitEvent;
+            carrotInitEvent.EventType = STOP_GAME_ONE_SCROLL;
+            carrotInitEvent.EventParam = 0;
+            PostCharacterService(carrotInitEvent);
 
             ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;

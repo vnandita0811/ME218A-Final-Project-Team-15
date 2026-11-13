@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<project>                                  
+  <executable name="C:\Users\julia\MPLABProjects\ME218A-Final-Project-Team-15\out\Framework4PIC32_2026\default.elf">                 
+    <memory name="program">                 
+      <units>bytes</units>                 
+      <length>263312</length>                 
+      <used>50391</used>                     
+      <free>212921</free>                     
+    </memory>                              
+    <memory name="data">              
+      <units>bytes</units>                 
+      <length>65536</length>                 
+      <used>2624</used>                     
+      <free>62912</free>                     
+    </memory>                              
+  </executable>                            
+</project>                                 

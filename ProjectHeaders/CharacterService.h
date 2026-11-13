@@ -12,6 +12,4 @@ bool InitCharacterService(uint8_t Priority);
 bool PostCharacterService(ES_Event_t ThisEvent);
 ES_Event_t RunCharacterService(ES_Event_t ThisEvent);
 
-#endif /* ServTemplate_H */
-
-
+#endif /* CharacterService_H */

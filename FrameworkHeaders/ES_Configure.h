@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 4
+#define NUM_SERVICES 5
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -96,11 +96,11 @@
 // These are the definitions for Service 4
 #if NUM_SERVICES > 4
 // the header file with the public function prototypes
-#define SERV_4_HEADER "TestHarnessService0.h"
+#define SERV_4_HEADER "CharacterService.h"
 // the name of the Init function
-#define SERV_4_INIT InitTestHarnessService0
+#define SERV_4_INIT InitCharacterService
 // the name of the run function
-#define SERV_4_RUN RunTestHarnessService0
+#define SERV_4_RUN RunCharacterService
 // How big should this services Queue be?
 #define SERV_4_QUEUE_SIZE 3
 #endif
@@ -275,7 +275,10 @@ typedef enum
   ES_DISPLAY_INIT_STEP,
   ES_DISPLAY_UPDATE_STEP,
   ES_HAND_DETECTED,          //Reflection sensor proximity detection
-  PLAY_TONE
+  PLAY_TONE,
+  START_GAME_ONE_SCROLL,
+  STOP_GAME_ONE_SCROLL,
+  ES_CARROT_UPDATE
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -324,7 +327,7 @@ typedef enum
 #define TIMER2_RESP_FUNC PostGameFSM
 #define TIMER3_RESP_FUNC PostGameFSM
 #define TIMER4_RESP_FUNC PostBuzzerService
-#define TIMER5_RESP_FUNC TIMER_UNUSED
+#define TIMER5_RESP_FUNC PostCharacterService
 #define TIMER6_RESP_FUNC TIMER_UNUSED
 #define TIMER7_RESP_FUNC TIMER_UNUSED
 #define TIMER8_RESP_FUNC TIMER_UNUSED
@@ -348,5 +351,6 @@ typedef enum
 #define INACTIVITY_TIMER 2
 #define WELCOME_TIMER 3
 #define BUZZER_TIMER 4
+#define G1_CARROT_TIMER 5
 
 #endif /* ES_CONFIGURE_H */
