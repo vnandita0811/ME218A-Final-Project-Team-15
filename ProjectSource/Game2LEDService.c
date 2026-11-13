@@ -1,7 +1,7 @@
 
 /*----------------------------- Include Files -----------------------------*/
 // This module
-#include "../ProjectHeaders/CharacterService.h"
+#include "../ProjectHeaders/Game2LEDService.h"
 
 // debugging printf()
 
@@ -52,7 +52,7 @@ static ES_Event_t DeferralQueue[3 + 1];
 
 /*------------------------------ Module Code ------------------------------*/
 
-bool InitCharacterService ( uint8_t Priority )
+bool InitGame2LEDService ( uint8_t Priority )
 {
     ES_Event_t ThisEvent;
     MyPriority = Priority;
@@ -70,73 +70,66 @@ bool InitCharacterService ( uint8_t Priority )
 }
 
 //********************************************************************** */
-bool PostCharacterService( ES_Event_t ThisEvent )
+bool PostGame2LEDService( ES_Event_t ThisEvent )
 {
     return ES_PostToService( MyPriority, ThisEvent);
 }
 //******************************************************************* */
 
-ES_Event_t RunCharacterService( ES_Event_t ThisEvent )
+ES_Event_t RunGame2LEDService(ES_Event_t ThisEvent)
 {
-    /*
-    static bool CarrotDisplayed = false;
-    static int CarrotShifts = 0;
     ES_Event_t ReturnEvent;
-    ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
+    ReturnEvent.EventType = ES_NO_EVENT;
     ReturnEvent.EventParam = 0;
 
-switch(ThisEvent.EventType)
-{
-    case ES_INIT:
-        break;
+    static int previousRand = -1;
 
-    case ES_WAITING:
-{
-    if (ThisEvent.EventParam == 'c')
+    switch (ThisEvent.EventType)
     {
-        if (CarrotDisplayed == false)
-        {
-            // Insert the first carrot
-            DM_AddChar2DisplayBuffer('c');
-            CarrotDisplayed = true;
-        }
-        else
-        {
-            // Move existing carrot left by 1 columns
-            DM_ScrollDisplayBuffer(1);
-            CarrotShifts++;
+        case ES_INIT:
+            break;
 
-            if (CarrotShifts >= NumModules*8)
+        case ES_NEW_KEY:
+            if (ThisEvent.EventParam == 'c')
             {
-                CarrotDisplayed=false;
-                CarrotShifts =0;
+                // Clear previous carrot
+                DM_ClearDisplayBuffer();
+
+                // Generate random center column (4 to 28)
+                uint8_t RandomColumn = 4 + rand() % 25;
+
+                // Ensure new carrot is at a different location
+                while (RandomColumn == previousRand)
+                {
+                    RandomColumn = 4 + rand() % 25;
+                }
+
+                // Save current location for next event
+                previousRand = RandomColumn;
+
+                // Display carrot at random location
+                displayRandomCarrot(RandomColumn);
+
+                // Trigger display update
+                ES_Event_t UpdateEvent;
+                UpdateEvent.EventType = ES_UPDATING;
+                UpdateEvent.EventParam = 0;
+
+                PostGame2LEDService(UpdateEvent);
             }
-        }
+            break;
 
-        ES_Event_t UpdateEvent;
-        UpdateEvent.EventType = ES_UPDATING;
-        UpdateEvent.EventParam = 0;
-
-        PostCharacterService(UpdateEvent);
-    }
-    break;
-}
-
-    case ES_UPDATING:
-        if (DM_TakeDisplayUpdateStep()==false)
+        case ES_UPDATING:
+            if (DM_TakeDisplayUpdateStep() == false)
             {
                 ES_Event_t UpdateEvent;
                 UpdateEvent.EventType = ES_UPDATING;
                 UpdateEvent.EventParam = 0;
-                PostCharacterService(UpdateEvent);
+
+                PostGame2LEDService(UpdateEvent);
             }
-        break;
-    return ReturnEvent;
-}
-    */
-
-    ES_Event_t ReturnEvent = {ES_NO_EVENT, 0};
+            break;
+    }
 
     return ReturnEvent;
-
 }

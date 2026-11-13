@@ -292,11 +292,16 @@ void displayRandomCarrot(uint8_t Column)
         {
             if (carrot[row] & (1 << bit))
             {
-                uint8_t pos = Column + bit;
-                uint8_t module = pos / 8;
-                uint8_t offset = pos % 8;
+                int pos = (int)Column - 4 + bit;
 
-                DM_Display[row].ByBytes[module] |= (1 << offset);
+                // Draw within 4 modules CHANGE WHEN WE EXPAND THE DISPLAY
+                if (pos >= 0 && pos < 32)
+                {
+                    uint8_t module = pos / 8;
+                    uint8_t offset = pos % 8;
+
+                    DM_Display[row].ByBytes[module] |= (1 << offset);
+                }
             }
         }
     }
