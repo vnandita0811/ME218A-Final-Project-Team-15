@@ -269,7 +269,8 @@ typedef enum
   ES_UPDATING,
   ES_PLAY_TONE,
   ES_STOP_TONE,
-  ES_LIMIT_SWITCH
+  ES_LIMIT_SWITCH,
+  ES_JOY_PRESS
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -304,7 +305,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch
+#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch, CheckJoyPress
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the
@@ -313,7 +314,7 @@ typedef enum
 // Unlike services, any combination of timers may be used and there is no
 // priority in servicing them
 #define TIMER_UNUSED ((pPostFunc)0)
-#define TIMER0_RESP_FUNC TIMER_UNUSED
+#define TIMER0_RESP_FUNC PostBuzzerService
 #define TIMER1_RESP_FUNC TIMER_UNUSED
 #define TIMER2_RESP_FUNC TIMER_UNUSED
 #define TIMER3_RESP_FUNC TIMER_UNUSED

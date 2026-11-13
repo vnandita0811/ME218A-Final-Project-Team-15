@@ -38,6 +38,10 @@ void main(void)
     LATBbits.LATB11 = 0;
     TRISBbits.TRISB11 = 0;
 
+    //Joystick Button Input
+    TRISBbits.TRISB13 = 1;
+    ANSELBbits.ANSB13 = 0;
+
     while (SPI1STATbits.SPIRBF)
     {
         volatile unsigned int dummy = SPI1BUF;

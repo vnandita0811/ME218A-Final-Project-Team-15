@@ -23,6 +23,7 @@
 // to post in response to detecting events
 #include <xc.h>
 #include <stdbool.h>
+#include "dbprintf.h"
 #include "ES_Configure.h"
 // This gets us the prototype for ES_PostAll
 #include "ES_Framework.h"
@@ -142,6 +143,20 @@ bool CheckLimitSwitch(void)
         ThisEvent.EventType = ES_LIMIT_SWITCH;
         ThisEvent.EventParam = SwitchPressed;
         PostBuzzerService(ThisEvent);
+    }
+
+    LastState = SwitchPressed;
+    return false;
+}
+
+bool CheckJoyPress(void)
+{
+    static bool LastState = true;
+    bool SwitchPressed = PORTBbits.RB13;
+
+    if (SwitchPressed != LastState)
+    {
+        ES_Timer_InitTimer(0, 30);
     }
 
     LastState = SwitchPressed;

@@ -136,6 +136,35 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
             break;
         }
 
+        case ES_JOY_PRESS:
+        {
+            if (ThisEvent.EventParam == 1)
+            {
+                OC2CONbits.ON = 1;  // Buzzer ON
+            }
+            else
+            {
+                OC2CONbits.ON = 0;  // Buzzer OFF
+                LATBbits.LATB11 = 0;
+            }
+            break;
+        }
+
+        case ES_TIMEOUT:
+        {
+            if (ThisEvent.EventParam == 0)
+            {
+                ES_Event_t NewEvent;
+                NewEvent.EventType = ES_JOY_PRESS;
+                NewEvent.EventParam = !PORTBbits.RB13;
+
+                DB_printf("Joystick Pressed: %d\r\n", NewEvent.EventParam);
+
+                PostBuzzerService(NewEvent);
+            }
+            break;
+        }
+
         default:
             break;
     }
