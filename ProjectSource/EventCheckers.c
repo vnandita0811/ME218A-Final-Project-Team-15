@@ -232,3 +232,17 @@ bool CheckJoyMove(void)
 
     return false;
 }
+
+bool CheckJoyPress(void)
+{
+    static bool LastState = true;
+    bool SwitchPressed = PORTBbits.RB13;
+
+    if (SwitchPressed != LastState)
+    {
+        ES_Timer_InitTimer(7, 30);
+    }
+
+    LastState = SwitchPressed;
+    return false;
+}

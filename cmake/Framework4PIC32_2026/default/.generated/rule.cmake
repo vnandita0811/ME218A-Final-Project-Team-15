@@ -1,6 +1,6 @@
 # The following functions contains all the flags passed to the different build stages.
 
-set(PACK_REPO_PATH "C:/Users/julia/.mchp_packs" CACHE PATH "Path to the root of a pack repository.")
+set(PACK_REPO_PATH "C:/Users/vnand/.mchp_packs" CACHE PATH "Path to the root of a pack repository.")
 
 function(Framework4PIC32_2026_default_default_XC32_assemble_rule target)
     set(options
@@ -8,17 +8,17 @@ function(Framework4PIC32_2026_default_default_XC32_assemble_rule target)
         "${ASSEMBLER_PRE}"
         "-mprocessor=32MX170F256B"
         "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1"
-        "-g,--defsym=__MPLAB_DEBUGGER_SIMULATOR=1,-Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkHeaders"
+        "-g,--defsym=__MPLAB_DEBUGGER_SNAP=1,-Ic:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders"
         "-mdfp=${PACK_REPO_PATH}/Microchip/PIC32MX_DFP/1.7.380")
     list(REMOVE_ITEM options "")
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
         PRIVATE "__DEBUG=1"
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1")
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1")
     target_include_directories(${target}
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkSource"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectHeaders"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource")
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_default_XC32_assembleWithPreprocess_rule target)
     set(options
@@ -28,12 +28,12 @@ function(Framework4PIC32_2026_default_default_XC32_assembleWithPreprocess_rule t
         "${MP_EXTRA_AS_PRE}"
         "-mdfp=${PACK_REPO_PATH}/Microchip/PIC32MX_DFP/1.7.380"
         "-mprocessor=32MX170F256B"
-        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1,--defsym=__MPLAB_DEBUGGER_SIMULATOR=1")
+        "-Wa,--defsym=__MPLAB_BUILD=1${MP_EXTRA_AS_POST},--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1,--defsym=__MPLAB_DEBUGGER_SNAP=1")
     list(REMOVE_ITEM options "")
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
         PRIVATE "__DEBUG"
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1"
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
 endfunction()
 function(Framework4PIC32_2026_default_default_XC32_compile_rule target)
@@ -49,13 +49,13 @@ function(Framework4PIC32_2026_default_default_XC32_compile_rule target)
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
         PRIVATE "__DEBUG"
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1"
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
     target_include_directories(${target}
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkHeaders"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkSource"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectHeaders"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource")
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_default_XC32_compile_cpp_rule target)
     set(options
@@ -72,13 +72,13 @@ function(Framework4PIC32_2026_default_default_XC32_compile_cpp_rule target)
     target_compile_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
         PRIVATE "__DEBUG"
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1"
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
     target_include_directories(${target}
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkHeaders"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkSource"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectHeaders"
-        PRIVATE "c:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource")
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkHeaders"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/FrameworkSource"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectHeaders"
+        PRIVATE "c:/Users/vnand/MPLABProjects/ME218A_Final_Project/ProjectSource")
 endfunction()
 function(Framework4PIC32_2026_default_dependentObject_rule target)
     set(options
@@ -93,11 +93,13 @@ function(Framework4PIC32_2026_default_link_rule target)
         "${MP_EXTRA_LD_PRE}"
         "-mdebugger"
         "-mprocessor=32MX170F256B"
+        "-mreserve=data@0x0:0x1fc"
+        "-mreserve=boot@0x1fc00490:0x1fc00bf0"
         "-Wl,--defsym=__MPLAB_BUILD=1${MP_EXTRA_LD_POST},--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1,--no-code-in-dinit,--no-dinit-in-serial-mem,-Map=mem.map,--report-mem,--memorysummary,memoryfile.xml"
         "-mdfp=${PACK_REPO_PATH}/Microchip/PIC32MX_DFP/1.7.380")
     list(REMOVE_ITEM options "")
     target_link_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target}
-        PRIVATE "__MPLAB_DEBUGGER_SIMULATOR=1"
+        PRIVATE "__MPLAB_DEBUGGER_SNAP=1"
         PRIVATE "XPRJ_default=default")
 endfunction()

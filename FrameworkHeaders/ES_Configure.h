@@ -278,7 +278,7 @@ typedef enum
   PLAY_TONE,
   START_GAME_ONE_SCROLL,
   STOP_GAME_ONE_SCROLL,
-  ES_CARROT_UPDATE
+  ES_CARROT_UPDATE,
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -313,7 +313,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch, CheckIRSensor, CheckJoyMove
+#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch, CheckIRSensor, CheckJoyMove, CheckJoyPress
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the
@@ -329,7 +329,7 @@ typedef enum
 #define TIMER4_RESP_FUNC PostBuzzerService
 #define TIMER5_RESP_FUNC PostCharacterService
 #define TIMER6_RESP_FUNC PostGameFSM
-#define TIMER7_RESP_FUNC TIMER_UNUSED
+#define TIMER7_RESP_FUNC PostBuzzerService
 #define TIMER8_RESP_FUNC TIMER_UNUSED
 #define TIMER9_RESP_FUNC TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED
@@ -353,5 +353,6 @@ typedef enum
 #define BUZZER_TIMER 4
 #define G1_CARROT_TIMER 5
 #define CandyDispensarTimer 6
+#define JoyPressTimer 7
 
 #endif /* ES_CONFIGURE_H */

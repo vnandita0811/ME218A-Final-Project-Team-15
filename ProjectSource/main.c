@@ -55,6 +55,10 @@ void main(void)
     TRISBbits.TRISB4 = 0;
     TRISBbits.TRISB5 = 0;
 
+    //Joystick Button Input
+    TRISBbits.TRISB13 = 1;
+    ANSELBbits.ANSB13 = 0;
+
     LATBCLR = (1 << 4) | (1 << 5);
 
 

@@ -1,6 +1,6 @@
 # ninja log v7
-532	1007	8162453289543119	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.elf	e727fb0e582e70f4
-1007	1067	8162453294307520	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.hex	d8ebdb38d1f038af
+267	509	8163089901650570	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.elf	62132f1fbc3f643b
+509	1232	8163089904071337	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.hex	d8ebdb38d1f038af
 5	20	8163089898429629	clean	353ed37be0c7e8d7
 5	162	8163089899030676	CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_CheckEvents.c.o	78e13d761a6db324
 15	163	8163089899130674	CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_DeferRecall.c.o	c6d29b9f287028ff
@@ -26,7 +26,5 @@
 143	261	8163089900420650	CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource/main.c.o	ab76077fff2568d6
 137	262	8163089900360616	CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/PIC32_SPI_HAL_Starter.c.o	ae940ff4c4c2e3dd
 155	267	8163089900540606	CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o	2dc4808125eac7b8
-267	509	8163089901650570	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.elf	62132f1fbc3f643b
 509	1232	8163089904071337	CMakeFiles/Framework4PIC32_2026_default_Bin2Hex	d8ebdb38d1f038af
-509	1232	8163089904071337	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/out/Framework4PIC32_2026/default.hex	d8ebdb38d1f038af
 509	1232	8163089904071337	C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_Bin2Hex	d8ebdb38d1f038af

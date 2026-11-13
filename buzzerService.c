@@ -150,6 +150,17 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
                 OC2CONbits.ON = 0;  // Buzzer OFF
                 LATBbits.LATB11 = 0;
             }
+
+            else if (ThisEvent.EventParam == JoyPressTimer)
+            {
+                ES_Event_t NewEvent;
+                NewEvent.EventType = PLAY_TONE;
+                NewEvent.EventParam = !PORTBbits.RB13;
+
+                DB_printf("Joystick Pressed: %d\r\n", NewEvent.EventParam);
+
+                PostBuzzerService(NewEvent);
+            }
         }
         break;
 
