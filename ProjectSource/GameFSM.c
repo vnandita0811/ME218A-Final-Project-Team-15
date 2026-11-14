@@ -16,6 +16,8 @@
 #include "LEDDisplayService.h"
 #include "CharacterService.h"
 #include "CandyMotorService.h"
+#include "buzzerService.h"
+#include "Game2LEDService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -179,12 +181,6 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
             DB_printf("ES_LIMIT_SWITCH received in GameOne State: Valid input!\r\n");   // Print confirmation message
             //Here we will need to handle the checking timing of the limit switch event and whether it matches the display
-            
-            // Generate valid B input event for LED display
-            /*ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_B_PRESSED;
-            PostLEDDisplayService(DisplayEvent);*/
 
             //Buzzer
             ES_Event_t ThisEvent;
@@ -237,6 +233,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             PostLEDDisplayService(DisplayEvent);
 
             ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Restart game timer for GameTwo
+
+            ES_Event_t Game2Event;
+            Game2Event.EventType = START_GAME_TWO;
+            Game2Event.EventParam = 0;
+            PostGame2LEDService(Game2Event);
           }
         }
         break;                           // Exit switch statement
@@ -254,26 +255,15 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
     {
       switch (ThisEvent.EventType)       // Check which event
       {
-
-        case ES_NEW_KEY:                 // If a new keyboard character is received
+        case ES_JOY_PRESS:
         {
-          if (ThisEvent.EventParam == 'c') // Check whether the pressed key is 'c'
-          {
-            DB_printf("ES_NEW_KEY c received in GameTwo State: Valid input!\r\n");   // Print confirmation message
-          
-            // Generate valid C input event for LED display
-            ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_C_PRESSED;
-            PostLEDDisplayService(DisplayEvent);
+            DB_printf("ES_JOY_PRESS received in GameOne State: Valid input!\r\n");   // Print confirmation message
+            //Here we will need to handle the position checking event and whether it matches the display
 
-            // Restart inactivity timer after valid input
-            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION); // Restart inactivity countdown
-          
-          
-          }
+            // Restart inactivity timer
+            ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
         }
-        break;                           // Exit switch statement
+        break;
 
         case ES_TIMEOUT:                 // If a timer timeout event is received
         {
@@ -283,6 +273,12 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             DB_printf("Inactivity timeout in GameTwo State: Swipe to Restart!\r\n"); // Print error message
 
             CurrentState = Idle;        // Transition back to Idle
+
+             // Stop GameTwo carrot generation
+            ES_Event_t Game2Event;
+            Game2Event.EventType = STOP_GAME_TWO;
+            Game2Event.EventParam = 0;
+            PostGame2LEDService(Game2Event);
 
             // Generate inactivity timeout event for LED display
             ES_Event_t DisplayEvent;
@@ -297,6 +293,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           else if (ThisEvent.EventParam == GAME_TIMER)
           {
             DB_printf("Game timeout in GameTwo State: Game Over, Back to Idle!\r\n");   // Print game completion message
+
+            ES_Event_t Game2Event;
+            Game2Event.EventType = STOP_GAME_TWO;
+            Game2Event.EventParam = 0;
+            PostGame2LEDService(Game2Event);
 
             // Generate Game Over event for LED display
             ES_Event_t DisplayEvent;

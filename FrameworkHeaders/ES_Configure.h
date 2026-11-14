@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 6
+#define NUM_SERVICES 7
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -122,11 +122,11 @@
 // These are the definitions for Service 6
 #if NUM_SERVICES > 6
 // the header file with the public function prototypes
-#define SERV_6_HEADER "TestHarnessService6.h"
+#define SERV_6_HEADER "Game2LEDService.h"
 // the name of the Init function
-#define SERV_6_INIT InitTestHarnessService6
+#define SERV_6_INIT InitGame2LEDService
 // the name of the run function
-#define SERV_6_RUN RunTestHarnessService6
+#define SERV_6_RUN RunGame2LEDService
 // How big should this services Queue be?
 #define SERV_6_QUEUE_SIZE 3
 #endif
@@ -279,6 +279,9 @@ typedef enum
   START_GAME_ONE_SCROLL,
   STOP_GAME_ONE_SCROLL,
   ES_CARROT_UPDATE,
+  START_GAME_TWO,
+  STOP_GAME_TWO,
+  ES_JOY_PRESS
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -330,7 +333,7 @@ typedef enum
 #define TIMER5_RESP_FUNC PostCharacterService
 #define TIMER6_RESP_FUNC PostGameFSM
 #define TIMER7_RESP_FUNC PostBuzzerService
-#define TIMER8_RESP_FUNC TIMER_UNUSED
+#define TIMER8_RESP_FUNC PostGame2LEDService
 #define TIMER9_RESP_FUNC TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
@@ -354,5 +357,6 @@ typedef enum
 #define G1_CARROT_TIMER 5
 #define CandyDispensarTimer 6
 #define JoyPressTimer 7
+#define Game2LEDTimer 8
 
 #endif /* ES_CONFIGURE_H */

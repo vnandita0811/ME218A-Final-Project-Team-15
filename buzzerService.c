@@ -122,20 +122,6 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
             break;
         }
 
-        case ES_LIMIT_SWITCH:
-        {
-            DB_printf("Limit switch event: %d\n", ThisEvent.EventParam);
-            if (ThisEvent.EventParam == 1)
-            {
-                OC2CONbits.ON = 1;  // Buzzer ON
-            }
-            else
-            {
-                OC2CONbits.ON = 0;  // Buzzer OFF
-                LATBbits.LATB11 = 0;
-            }
-            break;
-        }
         case PLAY_TONE:
         {
             DB_printf("Play tone event: %d\n", ThisEvent.EventParam);
@@ -156,8 +142,6 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
                 ES_Event_t NewEvent;
                 NewEvent.EventType = PLAY_TONE;
                 NewEvent.EventParam = !PORTBbits.RB13;
-
-                DB_printf("Joystick Pressed: %d\r\n", NewEvent.EventParam);
 
                 PostBuzzerService(NewEvent);
             }

@@ -16,6 +16,7 @@ foreach(source_file ${Framework4PIC32_2026_default_default_XC32_FILE_TYPE_assemb
 endforeach()
 
 set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../CharacterService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/ES_CheckEvents.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/ES_DeferRecall.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/ES_Framework.c"
@@ -30,10 +31,10 @@ set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/dbprintf.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../FrameworkSource/terminal.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/CandyMotorService.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/CharacterService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/DM_Display_Starter.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/EventCheckers.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/FontStuff.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/Game2LEDService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/GameFSM.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/LEDDisplayService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/PIC32_SPI_HAL_Starter.c"

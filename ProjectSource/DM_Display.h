@@ -218,5 +218,7 @@ Example
 ****************************************************************************/
 bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue);
 
+void displayRandomCarrot(uint8_t Column);
+
 #endif	/* DM_DISPLAY_H */
 

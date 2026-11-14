@@ -134,8 +134,6 @@ bool CheckLimitSwitch(void)
     static bool LastState = false;
     bool SwitchPressed = !PORTAbits.RA3;
 
-    //LATBbits.LATB4 = SwitchPressed;  // Control LED
-
     if (SwitchPressed != LastState)
     {
         ES_Event_t ThisEvent;
@@ -236,13 +234,17 @@ bool CheckJoyMove(void)
 bool CheckJoyPress(void)
 {
     static bool LastState = true;
-    bool SwitchPressed = PORTBbits.RB13;
+    bool ButtonPressed = PORTBbits.RB13;
 
-    if (SwitchPressed != LastState)
+    if (ButtonPressed != LastState)
     {
         ES_Timer_InitTimer(7, 30);
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_JOY_PRESS;
+        ThisEvent.EventParam = ButtonPressed;
+        PostGameFSM(ThisEvent);
     }
 
-    LastState = SwitchPressed;
+    LastState = ButtonPressed;
     return false;
 }
