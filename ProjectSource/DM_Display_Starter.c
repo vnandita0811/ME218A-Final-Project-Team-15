@@ -36,7 +36,7 @@ static const uint8_t carrot[8] = {
   DM_TakeInitDisplayStep
 
   Description
-  Initializes the MAX7219 4-module display performing 1 step for each call:
+  Initializes the MAX7219 8-module display performing 1 step for each call:
     First, bring put it in shutdown to disable all displays, return false
     Next fill the display RAM with Zeros to insure blanked, return false
     Then Disable Code B decoding for all digits, return false
@@ -45,57 +45,66 @@ static const uint8_t carrot[8] = {
     Copy our display buffer to the display, return false
     Finally, bring it out of shutdown and return true
 ****************************************************************************/
-bool DM_TakeInitDisplayStep( void )
+bool DM_TakeInitDisplayStep(void)
 {
+    static uint8_t rowIndex = 0;
     bool ReturnVal = false;
-    
+
     switch (CurrentInitStep)
     {
-    case DM_StepStartShutdown:
-      sendCmd(DM_START_SHUTDOWN);
-      CurrentInitStep = DM_StepFillBufferZeros;
-      break;
-      
-    case DM_StepFillBufferZeros:
-      DM_ClearDisplayBuffer();
-          
-      CurrentInitStep = DM_StepDisableCodeB;
-      break;
-      
-    case DM_StepDisableCodeB:
-      sendCmd(DM_DISABLE_CODEB);
-      CurrentInitStep = DM_StepEnableScanAll;
-      break;
+        case DM_StepStartShutdown:
+            sendCmd(DM_START_SHUTDOWN);
+            CurrentInitStep = DM_StepFillBufferZeros;
+            break;
 
-    case DM_StepEnableScanAll:
-      sendCmd(DM_ENABLE_SCAN);
-      CurrentInitStep = DM_StepSetBrightness;
-      break;
+        case DM_StepFillBufferZeros:
+        {
+            uint16_t zero = (uint16_t)(rowIndex + 1) << 8;
+            sendCmd(zero);
 
-    case DM_StepSetBrightness:
-      sendCmd(DM_SET_BRIGHT);
-      CurrentInitStep = DM_StepCopyBuffer2Display;
-      break;
+            rowIndex++;
 
-    case DM_StepCopyBuffer2Display: // copy our display buffer to the display
-      if (true == DM_TakeDisplayUpdateStep())
-      {
-        CurrentInitStep++; // move on to next step
-      }
-      else
-      {}
-      break;
-      
-    case DM_StepEndShutdown:  
-      sendCmd(DM_END_SHUTDOWN);
-      CurrentInitStep = DM_StepStartShutdown;
-      ReturnVal = true;
-      break;
-      
-    default:
-      break;
+            if (rowIndex >= NUM_ROWS)
+            {
+                rowIndex = 0;
+                DM_ClearDisplayBuffer();
+                CurrentInitStep = DM_StepDisableCodeB;
+            }
+            break;
+        }
+
+        case DM_StepDisableCodeB:
+            sendCmd(DM_DISABLE_CODEB);
+            CurrentInitStep = DM_StepEnableScanAll;
+            break;
+
+        case DM_StepEnableScanAll:
+            sendCmd(DM_ENABLE_SCAN);
+            CurrentInitStep = DM_StepSetBrightness;
+            break;
+
+        case DM_StepSetBrightness:
+            sendCmd(DM_SET_BRIGHT);
+            CurrentInitStep = DM_StepCopyBuffer2Display;
+            break;
+
+        case DM_StepCopyBuffer2Display:
+            if (DM_TakeDisplayUpdateStep())
+            {
+                CurrentInitStep = DM_StepEndShutdown;
+            }
+            break;
+
+        case DM_StepEndShutdown:
+            sendCmd(DM_END_SHUTDOWN);
+            CurrentInitStep = DM_StepStartShutdown;
+            ReturnVal = true;
+            break;
+
+        default:
+            break;
     }
-    
+
     return ReturnVal;
 }
 
@@ -133,7 +142,7 @@ bool DM_TakeDisplayUpdateStep( void )
 void DM_ScrollDisplayBuffer(uint8_t NumCols2Scroll)
 {
     uint8_t WhichRow;
-    if (NumCols2Scroll<32)
+    if (NumCols2Scroll<64)
     {
       for(WhichRow=0; WhichRow<8; WhichRow++){
         DM_Display[WhichRow].FullRow <<= NumCols2Scroll;
@@ -187,7 +196,7 @@ void DM_ClearDisplayBuffer( void )
   uint8_t rowIndex;
   for (rowIndex =0; rowIndex<8; rowIndex++) 
   {
-    DM_Display[rowIndex].FullRow = 0x00000000;
+    DM_Display[rowIndex].FullRow = 0ULL;
   }
 }
 
@@ -199,7 +208,7 @@ void DM_ClearDisplayBuffer( void )
   Copies the raw data from the Data2Insert parameter into the specified row 
   of the frame buffer 
 ****************************************************************************/
-bool DM_PutDataIntoBufferRow( uint32_t Data2Insert, uint8_t WhichRow)
+bool DM_PutDataIntoBufferRow( uint64_t Data2Insert, uint8_t WhichRow)
 {
   bool ReturnVal = false;
   if(WhichRow < NUM_ROWS)
@@ -218,7 +227,7 @@ bool DM_PutDataIntoBufferRow( uint32_t Data2Insert, uint8_t WhichRow)
   copies the contents of the specified row of the frame buffer into the
  location pointed to by pReturnValue
 ****************************************************************************/
-bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue)
+bool DM_QueryRowData( uint8_t RowToQuery, uint64_t * pReturnValue)
 {
   bool ReturnVal = false;
   if(RowToQuery <8 && pReturnValue != NULL)
@@ -239,7 +248,7 @@ bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue)
  sendCmd
 
  Description
-  Send a single command to all 4 modules and waits for the SS to rise to
+  Send a single command to all 8 modules and waits for the SS to rise to
   indicate completion.
 ****************************************************************************/
 static void sendCmd( uint16_t Cmd2Send )
@@ -257,7 +266,7 @@ static void sendCmd( uint16_t Cmd2Send )
  sendRow
 
  Description
-  Sends a row of data to the 4-module cluster. Translates from the logical
+  Sends a row of data to the 8-module cluster. Translates from the logical
  row number to the MAX7219 row numbers (mirrors)
 ****************************************************************************/
 static void sendRow( uint8_t RowNum, DM_Row_t RowData )
@@ -295,8 +304,8 @@ void displayRandomCarrot(uint8_t Column)
             {
                 int pos = (int)Column - 4 + bit;
 
-                // Draw within 4 modules CHANGE WHEN WE EXPAND THE DISPLAY
-                if (pos >= 0 && pos < 32)
+                // Draw within 8 modules 
+                if (pos >= 0 && pos < 64)
                 {
                     uint8_t module = pos / 8;
                     uint8_t offset = pos % 8;

@@ -108,13 +108,13 @@ ES_Event_t RunGame2LEDService(ES_Event_t ThisEvent)
                 // Clear previous carrot
                 DM_ClearDisplayBuffer();
 
-                // Generate random center column (4 to 28)
-                uint8_t RandomColumn = 4 + rand() % 25;
+                // Generate random center column (4 to 60)
+                uint8_t RandomColumn = 4 + rand() % 57;
 
                 // Ensure new carrot is at a different location
                 while (RandomColumn == previousRand)
                 {
-                    RandomColumn = 4 + rand() % 25;
+                    RandomColumn = 4 + rand() % 57;
                 }
 
                 // Save current carrot position

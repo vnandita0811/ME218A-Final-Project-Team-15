@@ -32,7 +32,6 @@
 // Define the possible operating states of the display.
 typedef enum
 {
-  InitializingDisplay, // MAX7219 is being initialized
   WaitingForMessage,   // Ready to receive a character
   UpdatingDisplay      // Currently updating LED rows
 } DisplayState_t;
@@ -77,10 +76,9 @@ bool InitLEDDisplayService(uint8_t Priority)
 
   MyPriority = Priority;
 
-  // Start in the display initialization state.
-  // The MAX7219 is not ready to receive characters yet.
-  CurrentState = InitializingDisplay;
-
+  CurrentState = WaitingForMessage;
+  CurrentMessage = NULL;
+  MessageIndex = 0;
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
@@ -145,41 +143,6 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
   // First check the current state of the LED service.
   switch (CurrentState)
   {
-    case InitializingDisplay:
-    {
-      // Respond to startup or another initialization-step event.
-      switch (ThisEvent.EventType)
-      {
-        case ES_INIT:
-        case ES_DISPLAY_INIT_STEP:
-        {
-          // Perform only one step of MAX7219 initialization.
-          // The HAL returns false if more steps are required.
-          if (DM_TakeInitDisplayStep() == false)
-          {
-            // Request another initialization step.
-            // The Framework will call RunLEDDisplayService again.
-            NewEvent.EventType = ES_DISPLAY_INIT_STEP;
-            PostLEDDisplayService(NewEvent);
-          }
-          else
-          {
-            // Initialization is finished.
-            // The LED service is ready to receive characters.
-            CurrentState = WaitingForMessage;
-          }
-        }
-        break;
-
-        default:
-        {
-          // Ignore events not relevant during initialization.
-        }
-        break;
-      }
-    }
-    break;
-
     case WaitingForMessage:
     {
       switch (ThisEvent.EventType)
@@ -216,6 +179,9 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
             CurrentMessage = "GAME ONE";
             break;
 
+            default:
+              return ReturnEvent;
+            break;
           }
 
           MessageIndex = 0;

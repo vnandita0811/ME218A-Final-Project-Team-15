@@ -525,6 +525,10 @@ void SPIOperate_SPI1_Send8(uint8_t TheData)
 ****************************************************************************/
 void SPIOperate_SPI1_Send16( uint16_t TheData)
 {
+  while (SPI1STATbits.SPITBF)
+    {
+        // Wait until transmit FIFO has space
+    }
     SPI1BUF = TheData;       
 }
 /****************************************************************************
@@ -575,6 +579,10 @@ void SPIOperate_SPI1_Send8Wait(uint8_t TheData)
 ****************************************************************************/
 void SPIOperate_SPI1_Send16Wait( uint16_t TheData)
 {
+  while (SPI1STATbits.SPITBF)
+    {
+        // Wait until transmit FIFO has space
+    }
   SPI1BUF = TheData;
   while (!SPIOperate_HasSS1_Risen()) {
   }

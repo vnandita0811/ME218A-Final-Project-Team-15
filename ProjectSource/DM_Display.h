@@ -10,7 +10,7 @@
 #define	DM_DISPLAY_H
 
 /*----------------------------- Module Defines ----------------------------*/
-#define NumModules 4
+#define NumModules 8
 #define NUM_ROWS   8
 #define NUM_ROWS_IN_FONT 5
 #define DM_START_SHUTDOWN 0x0C00
@@ -20,12 +20,12 @@
 #define DM_SET_BRIGHT     0x0A00
 
 /*------------------------------ Module Types -----------------------------*/
-// this union definition assumes that the display is made up of 4 modules
-// 4 modules x 8 bits/module = 32 bits total
-// this union allows us to easily scroll the whole buffer, using the uint32_t
+// this union definition assumes that the display is made up of 8 modules
+// 8 modules x 8 bits/module = 64 bits total
+// this union allows us to easily scroll the whole buffer, using the uint64_t
 // while picking out the individual bytes to send them to the controllers
 typedef union{
-    uint32_t FullRow;
+    uint64_t FullRow;
     uint8_t ByBytes[NumModules];
 }DM_Row_t;
 
@@ -183,7 +183,7 @@ void DM_AddChar2DisplayBuffer( unsigned char Char2Display);
   DM_PutDataIntoBufferRow
 
  Parameter
-  uint32_t: The new row data to be stored in the display buffer
+  uint64_t: The new row data to be stored in the display buffer
   uint8_t:  The row (0->7) into which the data will be stored.
   
  Returns
@@ -196,7 +196,7 @@ void DM_AddChar2DisplayBuffer( unsigned char Char2Display);
 Example
    DM_PutDataInBufferRow(0x00000001, 0);
 ****************************************************************************/
-bool DM_PutDataIntoBufferRow( uint32_t Data2Insert, uint8_t WhichRow);
+bool DM_PutDataIntoBufferRow( uint64_t Data2Insert, uint8_t WhichRow);
 
 /****************************************************************************
  Function
@@ -204,7 +204,7 @@ bool DM_PutDataIntoBufferRow( uint32_t Data2Insert, uint8_t WhichRow);
 
  Parameter
   uint8_t: The row of the display buffer to be queried
-  uint32_t *: pointer to variable to hold the data from the buffer 
+  uint64_t *: pointer to variable to hold the data from the buffer 
   
  Returns
   bool: true for a legal row number; false otherwise
@@ -216,7 +216,7 @@ bool DM_PutDataIntoBufferRow( uint32_t Data2Insert, uint8_t WhichRow);
 Example
    DM_QueryRowData(0,&ReturnedValue);
 ****************************************************************************/
-bool DM_QueryRowData( uint8_t RowToQuery, uint32_t * pReturnValue);
+bool DM_QueryRowData( uint8_t RowToQuery, uint64_t * pReturnValue);
 
 void displayRandomCarrot(uint8_t Column);
 
