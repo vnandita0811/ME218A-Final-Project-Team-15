@@ -80,7 +80,8 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
     ES_Event_t ReturnEvent;
     ReturnEvent.EventType = ES_NO_EVENT;
     ReturnEvent.EventParam = 0;
-
+    static int state = 0;
+    
     switch (ThisEvent.EventType)
     {
         case ES_INIT:
@@ -122,11 +123,41 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
             break;
         }
 
-        case PLAY_TONE:
+        case PLAY_TONE_1K:
         {
+            OC2CONbits.ON = 0;
+            PR2 = 19999;  // PBCLK = 20 MHz
+            OC2R = 10000;
+            OC2RS = 10000;
+            TMR2 = 0;
+
             DB_printf("Play tone event: %d\n", ThisEvent.EventParam);
             OC2CONbits.ON = 1;  // Buzzer ON
-            ES_Timer_InitTimer(BUZZER_TIMER, 1000); // Start the buzzer timer for 1 second
+            ES_Timer_InitTimer(BUZZER_TIMER, 250); // Start the buzzer timer for 0.25 second
+        }
+        break;
+        case PLAY_TONE_2K:
+        {
+            OC2CONbits.ON = 0;
+            PR2 = 9999;  // PBCLK = 20 MHz
+            TMR2 = 0;
+            OC2R = 5000;
+            OC2RS = 5000;
+            DB_printf("Play tone high event: %d\n", ThisEvent.EventParam);
+            OC2CONbits.ON = 1;  // Buzzer ON
+            ES_Timer_InitTimer(BUZZER_TIMER, 250); // Start the buzzer timer for 0.25 second
+        }
+        break;
+        case PLAY_TONE_4K:
+        {
+            OC2CONbits.ON = 0;
+            PR2 = 4999;  // PBCLK = 20 MHz
+            TMR2 = 0;
+            OC2R = 2500;
+            OC2RS = 2500;
+            DB_printf("Play tone 4 kHz event: %d\n", ThisEvent.EventParam);
+            OC2CONbits.ON = 1;  // Buzzer ON
+            ES_Timer_InitTimer(BUZZER_TIMER, 250); // Start the buzzer timer for 0.25 second
         }
         break;
         case ES_TIMEOUT:
@@ -140,13 +171,14 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
             else if (ThisEvent.EventParam == JoyPressTimer)
             {
                 ES_Event_t NewEvent;
-                NewEvent.EventType = PLAY_TONE;
+                NewEvent.EventType = PLAY_TONE_1K;
                 NewEvent.EventParam = !PORTBbits.RB13;
 
                 PostBuzzerService(NewEvent);
             }
         }
         break;
+
 
         default:
             break;

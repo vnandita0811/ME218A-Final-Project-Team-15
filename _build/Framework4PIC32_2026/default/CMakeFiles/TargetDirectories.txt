@@ -1,5 +1,5 @@
-C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir
-C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_image_cNXz3abc.dir
-C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_Bin2Hex.dir
-C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default/CMakeFiles/edit_cache.dir
-C:/Users/vnand/MPLABProjects/ME218A_Final_Project/_build/Framework4PIC32_2026/default/CMakeFiles/rebuild_cache.dir
+C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir
+C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_image_V_SnXGSV.dir
+C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/Framework4PIC32_2026_default_Bin2Hex.dir
+C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/edit_cache.dir
+C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default/CMakeFiles/rebuild_cache.dir

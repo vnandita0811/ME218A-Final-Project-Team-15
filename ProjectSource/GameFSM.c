@@ -35,7 +35,7 @@ static GameState_t CurrentState;
 static uint8_t MyPriority;
 
 // Define the duration of each timer in milliseconds
-#define GAME_DURATION       30000 // 30s
+#define GAME_DURATION       10000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
 #define WELCOME_DURATION 3000 // 3s
 
@@ -143,6 +143,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             DisplayEvent.EventParam = DISPLAY_WELCOME;
             PostLEDDisplayService(DisplayEvent);
             ES_Timer_InitTimer(WELCOME_TIMER, WELCOME_DURATION);
+
+            ES_Event_t playstart;
+            playstart.EventType = PLAY_TONE_2K;
+            playstart.EventParam = 0;
+            PostBuzzerService(playstart);
         }
         break;
         case ES_TIMEOUT: //go to game one
@@ -163,6 +168,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
                 ES_Timer_InitTimer(GAME_TIMER, GAME_DURATION); // Start the game timer
                 ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);// Start inactivity timer
+
+                ES_Event_t playstart;
+                playstart.EventType = PLAY_TONE_4K;
+                playstart.EventParam = 0;
+                PostBuzzerService(playstart);
             }
         }
         break;
@@ -184,7 +194,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
             //Buzzer
             ES_Event_t ThisEvent;
-            ThisEvent.EventType = PLAY_TONE;
+            ThisEvent.EventType = PLAY_TONE_1K;
             ThisEvent.EventParam = 0; //0 = success, 1 = failure - TODO handle frequency changing based on state
             PostBuzzerService(ThisEvent);
 
@@ -238,6 +248,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             Game2Event.EventType = START_GAME_TWO;
             Game2Event.EventParam = 0;
             PostGame2LEDService(Game2Event);
+
+            ES_Event_t playstart;
+            playstart.EventType = PLAY_TONE_4K;
+            playstart.EventParam = 0;
+            PostBuzzerService(playstart);
           }
         }
         break;                           // Exit switch statement
