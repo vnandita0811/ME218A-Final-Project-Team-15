@@ -26,5 +26,7 @@ bool InitGameFSM(uint8_t Priority);
 bool PostGameFSM(ES_Event_t ThisEvent);
 ES_Event_t RunGameFSM(ES_Event_t ThisEvent);
 GameState_t QueryGameFSM(void);
+void IncrementGameScore(void);
+uint16_t GetGameScore(void);
 
 #endif /* GameFSM_H */

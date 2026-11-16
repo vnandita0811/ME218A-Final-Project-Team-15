@@ -134,11 +134,13 @@ bool CheckLimitSwitch(void)
     static bool LastState = false;
     bool SwitchPressed = !PORTAbits.RA3;
 
-    if (SwitchPressed != LastState)
+    // Only generate event on press, not release
+    if (SwitchPressed && !LastState)
     {
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_LIMIT_SWITCH;
-        ThisEvent.EventParam = SwitchPressed;
+        ThisEvent.EventParam = 1;
+
         PostGameFSM(ThisEvent);
     }
 

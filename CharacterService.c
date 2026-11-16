@@ -3,6 +3,7 @@
 // This module
 #include "../ProjectHeaders/CharacterService.h"
 #include "../ProjectHeaders/LEDDisplayService.h"
+#include "Game1Scoring.h"
 // debugging printf()
 
 // Hardware
@@ -132,6 +133,16 @@ switch(ThisEvent.EventType)
             {
                 DM_ScrollDisplayBuffer(1);
                 CarrotShifts++;
+                if (CarrotShifts == 22)
+                {
+                    Game1Scoring_CarrotCrossed(ES_Timer_GetTime());
+                }
+
+                // Close scoring window
+                if (CarrotShifts == 36)
+                {
+                    Game1Scoring_CloseWindow();
+                }
 
                 if (CarrotShifts >= NumModules*8)
                 {

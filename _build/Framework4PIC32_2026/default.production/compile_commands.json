@@ -109,6 +109,12 @@
 },
 {
   "directory": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default.production",
+  "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkHeaders -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkSource -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectHeaders -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/julia/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\72946dd2c02f89107d9bc9c700d7424f\\ProjectSource\\Game1Scoring.c.o -c C:\\Users\\julia\\MPLABProjects\\ME218A-Final-Project-Team-15\\ProjectSource\\Game1Scoring.c",
+  "file": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource/Game1Scoring.c",
+  "output": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/Game1Scoring.c.o"
+},
+{
+  "directory": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default.production",
   "command": "\"c:\\Program Files\\Microchip\\xc32\\v6.00\\bin\\xc32-gcc.exe\" -DXPRJ_default=default -D__MPLAB_DEBUGGER_SNAP=1 -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkHeaders -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/FrameworkSource -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectHeaders -Ic:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource -x c -fdiagnostics-color=always -g -x c -c -mprocessor=32MX170F256B -mdfp=C:/Users/julia/.mchp_packs/Microchip/PIC32MX_DFP/1.7.380 -o CMakeFiles\\Framework4PIC32_2026_default_default_XC32_compile.dir\\72946dd2c02f89107d9bc9c700d7424f\\ProjectSource\\Game2LEDService.c.o -c C:\\Users\\julia\\MPLABProjects\\ME218A-Final-Project-Team-15\\ProjectSource\\Game2LEDService.c",
   "file": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/ProjectSource/Game2LEDService.c",
   "output": "C:/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/_build/Framework4PIC32_2026/default.production/CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/Game2LEDService.c.o"
