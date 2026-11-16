@@ -30,6 +30,7 @@
 // everybody needs a state variable, you may need others as well.
 // type of state variable should match htat of enum in header file
 static GameState_t CurrentState;
+static uint16_t TotalScore = 0;
 
 // with the introduction of Gen2, we need a module level Priority var as well
 static uint8_t MyPriority;
@@ -137,6 +138,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         case ES_HAND_DETECTED:
         {
             DB_printf("ES_HAND_DETECTED received in Idle State: Starting GameOne in 3 seconds!\r\n"); // Print confirmation message
+
+            TotalScore = 0;
+            ES_Event_t ScoreEvent;
+            ScoreEvent.EventType = ES_UPDATE_SCORE;
+            ScoreEvent.EventParam = TotalScore;
+            PostLEDDisplayService(ScoreEvent);
+
             // Generate welcome message event for LED display
             ES_Event_t DisplayEvent;
             DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
@@ -191,6 +199,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
             DB_printf("ES_LIMIT_SWITCH received in GameOne State: Valid input!\r\n");   // Print confirmation message
             //Here we will need to handle the checking timing of the limit switch event and whether it matches the display
+
+            TotalScore++;
+
+            ES_Event_t ScoreEvent;
+            ScoreEvent.EventType = ES_UPDATE_SCORE;
+            ScoreEvent.EventParam = TotalScore;
+            PostLEDDisplayService(ScoreEvent);
 
             //Buzzer
             ES_Event_t ThisEvent;
@@ -274,6 +289,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
             DB_printf("ES_JOY_PRESS received in GameOne State: Valid input!\r\n");   // Print confirmation message
             //Here we will need to handle the position checking event and whether it matches the display
+
+            TotalScore++;
+
+            ES_Event_t ScoreEvent;
+            ScoreEvent.EventType = ES_UPDATE_SCORE;
+            ScoreEvent.EventParam = TotalScore;
+            PostLEDDisplayService(ScoreEvent);
 
             // Restart inactivity timer
             ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);

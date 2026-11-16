@@ -1,253 +1,253 @@
+
 /****************************************************************************
  Module
    LEDDisplayService.c
 
- Revision
-   1.0.1
-
  Description
-   This is a template file for implementing a simple service under the
-   Gen2 Events and Services Framework.
+   Handles text messages, score updates, and display refreshes.
 
- Notes
+   Modules 0-6: Text messages or game graphics
+   Module 7: Score
 
- History
- When           Who     What/Why
- -------------- ---     --------
- 01/16/12 09:58 jec      began conversion from TemplateFSM.c
+   Carrot insertion and scrolling are handled by CharacterService.
+   MAX7219 initialization is handled in main.
 ****************************************************************************/
+
 /*----------------------------- Include Files -----------------------------*/
-/* include header files for this state machine as well as any machines at the
-   next lower level in the hierarchy that are sub-machines to this machine
-*/
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "LEDDisplayService.h"
-
-// Added: access functions from the existing Display HAL.
 #include "DM_Display.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
-// Define the possible operating states of the display.
 typedef enum
 {
-  WaitingForMessage,   // Ready to receive a character
-  UpdatingDisplay      // Currently updating LED rows
+    WaitingForMessage,
+    UpdatingDisplay
 } DisplayState_t;
 
-/*---------------------------- Module Functions ---------------------------*/
-/* prototypes for private functions for this service.They should be functions
-   relevant to the behavior of this service
-*/
-
 /*---------------------------- Module Variables ---------------------------*/
+
 static DisplayState_t CurrentState;
 static uint8_t MyPriority;
 
-// Message currently being displayed
-static char *CurrentMessage;
-
-// Position of the next character to display
+static const char *CurrentMessage;
 static uint8_t MessageIndex;
 
+// Tracks whether another refresh is needed.
+static bool RefreshPending;
+
+/*---------------------------- Private Functions --------------------------*/
+
+static void StartDisplayUpdate(void);
+
 /*------------------------------ Module Code ------------------------------*/
+
 /****************************************************************************
  Function
-     InitLEDDisplayService
-
- Parameters
-     uint8_t : the priorty of this service
-
- Returns
-     bool, false if error in initialization, true otherwise
-
- Description
-     Saves away the priority, and does any
-     other required initialization for this service
- Notes
-
- Author
-     J. Edward Carryer, 01/16/12, 10:00
+   InitLEDDisplayService
 ****************************************************************************/
+
 bool InitLEDDisplayService(uint8_t Priority)
 {
-  ES_Event_t ThisEvent;
+    ES_Event_t ThisEvent;
 
-  MyPriority = Priority;
+    MyPriority = Priority;
 
-  CurrentState = WaitingForMessage;
-  CurrentMessage = NULL;
-  MessageIndex = 0;
-  // post the initial transition event
-  ThisEvent.EventType = ES_INIT;
-  if (ES_PostToService(MyPriority, ThisEvent) == true)
-  {
-    return true;
-  }
-  else
-  {
-    return false;
-  }
+    CurrentState = WaitingForMessage;
+    CurrentMessage = NULL;
+    MessageIndex = 0;
+    RefreshPending = false;
+
+    ThisEvent.EventType = ES_INIT;
+    ThisEvent.EventParam = 0;
+
+    return ES_PostToService(MyPriority, ThisEvent);
 }
 
 /****************************************************************************
  Function
-     PostLEDDisplayService
-
- Parameters
-     EF_Event_t ThisEvent ,the event to post to the queue
-
- Returns
-     bool false if the Enqueue operation failed, true otherwise
-
- Description
-     Posts an event to this state machine's queue
- Notes
-
- Author
-     J. Edward Carryer, 10/23/11, 19:25
+   PostLEDDisplayService
 ****************************************************************************/
+
 bool PostLEDDisplayService(ES_Event_t ThisEvent)
 {
-  return ES_PostToService(MyPriority, ThisEvent);
+    return ES_PostToService(MyPriority, ThisEvent);
 }
 
 /****************************************************************************
  Function
-    RunLEDDisplayService
-
- Parameters
-   ES_Event_t : the event to process
-
- Returns
-   ES_Event, ES_NO_EVENT if no error ES_ERROR otherwise
-
- Description
-   add your description here
- Notes
-
- Author
-   J. Edward Carryer, 01/15/12, 15:23
+   RunLEDDisplayService
 ****************************************************************************/
+
 ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
 {
-  ES_Event_t ReturnEvent;
-  ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
+    ES_Event_t ReturnEvent;
+    ES_Event_t NewEvent;
 
-  ES_Event_t NewEvent;
-  
-  // Initialize the event parameter before posting internal events.
-  NewEvent.EventParam = 0;
+    ReturnEvent.EventType = ES_NO_EVENT;
+    ReturnEvent.EventParam = 0;
 
-  // First check the current state of the LED service.
-  switch (CurrentState)
-  {
-    case WaitingForMessage:
+    NewEvent.EventParam = 0;
+
+    switch (ThisEvent.EventType)
     {
-      switch (ThisEvent.EventType)
-      {
+        /********************************************************************
+         DISPLAY TEXT MESSAGE
+        ********************************************************************/
+
         case ES_DISPLAY_MESSAGE:
         {
-          switch (ThisEvent.EventParam)
-          {
-            case DISPLAY_WELCOME:
-              CurrentMessage = "WELCOME";
-              break;
+            switch (ThisEvent.EventParam)
+            {
+                case DISPLAY_WELCOME:
+                    CurrentMessage = "WELCOME";
+                    break;
 
-            case DISPLAY_B_PRESSED:
-              CurrentMessage = "B";
-              break;
+                case DISPLAY_B_PRESSED:
+                    CurrentMessage = "B";
+                    break;
 
-            case DISPLAY_C_PRESSED:
-              CurrentMessage = "C";
-              break;
+                case DISPLAY_C_PRESSED:
+                    CurrentMessage = "C";
+                    break;
 
-            case DISPLAY_INACTIVITY:
-              CurrentMessage = "INACTIVE";
-              break;
+                case DISPLAY_INACTIVITY:
+                    CurrentMessage = "INACTIVE";
+                    break;
 
-            case DISPLAY_GAME_OVER:
-              CurrentMessage = "DONE";
-              break;
-            
-            case DISPLAY_GAME_TWO:
-            CurrentMessage = "GAME TWO";
-            break;
+                case DISPLAY_GAME_OVER:
+                    CurrentMessage = "DONE";
+                    break;
 
-            case DISPLAY_GAME_ONE:
-            CurrentMessage = "GAME ONE";
-            break;
+                case DISPLAY_GAME_TWO:
+                    CurrentMessage = "GAME TWO";
+                    break;
 
-            default:
-              return ReturnEvent;
-            break;
-          }
+                case DISPLAY_GAME_ONE:
+                    CurrentMessage = "GAME ONE";
+                    break;
 
-          MessageIndex = 0;
-          DM_ClearDisplayBuffer();
-          while (CurrentMessage[MessageIndex] != '\0')
-        {
-            DM_ScrollDisplayBuffer(4);
-            DM_AddChar2DisplayBuffer(CurrentMessage[MessageIndex]);
-            MessageIndex++;
-        }
-          
-          CurrentState = UpdatingDisplay;
-          NewEvent.EventType = ES_DISPLAY_INIT_STEP;
-          PostLEDDisplayService(NewEvent);
+                default:
+                    return ReturnEvent;
+            }
+
+            MessageIndex = 0;
+
+            // Clear game graphics but preserve the score.
+            DM_ClearGameDisplay();
+
+            // Build text message.
+            while (CurrentMessage[MessageIndex] != '\0')
+            {
+                DM_ScrollDisplayBuffer(4);
+
+                DM_AddChar2DisplayBuffer(
+                    CurrentMessage[MessageIndex]);
+
+                MessageIndex++;
+            }
+
+            StartDisplayUpdate();
         }
         break;
-      case ES_CARROT_UPDATE:
-      {
-        // Handle carrot update event
-          CurrentState = UpdatingDisplay;
-          NewEvent.EventType = ES_DISPLAY_INIT_STEP;
-          PostLEDDisplayService(NewEvent);
-      }
-      break;
-      }
-    }
-    break;
 
-    case UpdatingDisplay:
-    {
-      switch (ThisEvent.EventType)
-      {
+        /********************************************************************
+         UPDATE SCORE
+
+         DM_SetScore modifies only module 7.
+        ********************************************************************/
+
+        case ES_UPDATE_SCORE:
+        {
+            DM_SetScore(ThisEvent.EventParam);
+
+            StartDisplayUpdate();
+        }
+        break;
+
+        /********************************************************************
+         CARROT DISPLAY UPDATE
+
+         CharacterService handles all carrot logic.
+         This event only refreshes the physical display.
+        ********************************************************************/
+
+        case ES_CARROT_UPDATE:
+        {
+            StartDisplayUpdate();
+        }
+        break;
+
+        /********************************************************************
+         DISPLAY REFRESH
+
+         Send one row per event until all 8 rows are updated.
+        ********************************************************************/
+
         case ES_DISPLAY_INIT_STEP:
         {
-            if (DM_TakeDisplayUpdateStep() == false)
+            if (CurrentState == UpdatingDisplay)
             {
-                // More rows need updating
-                NewEvent.EventType = ES_DISPLAY_INIT_STEP;
-                PostLEDDisplayService(NewEvent);
-            }
-            else
-            {
-                // All 8 rows updated
-                CurrentState = WaitingForMessage;
+                if (DM_TakeDisplayUpdateStep() == false)
+                {
+                    NewEvent.EventType = ES_DISPLAY_INIT_STEP;
+                    PostLEDDisplayService(NewEvent);
+                }
+                else
+                {
+                    CurrentState = WaitingForMessage;
+
+                    // Perform another refresh if buffer changed.
+                    if (RefreshPending)
+                    {
+                        RefreshPending = false;
+                        StartDisplayUpdate();
+                    }
+                }
             }
         }
         break;
-        
-      break;
-      }
-    }
-    break;
 
-    default:
-    {
-      // No valid state selected; take no action.
+        default:
+            break;
     }
-    break;
-  }
 
-  return ReturnEvent;
+    return ReturnEvent;
 }
 
-/***************************************************************************
- private functions
- ***************************************************************************/
+/****************************************************************************
+ Function
+   StartDisplayUpdate
 
-/*------------------------------- Footnotes -------------------------------*/
-/*------------------------------ End of file ------------------------------*/
+ Description
+   Starts a display refresh if idle.
+
+   If the display is already refreshing, requests another refresh.
+****************************************************************************/
+
+static void StartDisplayUpdate(void)
+{
+    ES_Event_t NewEvent;
+
+    if (CurrentState == UpdatingDisplay)
+    {
+        RefreshPending = true;
+        return;
+    }
+
+    CurrentState = UpdatingDisplay;
+
+    NewEvent.EventType = ES_DISPLAY_INIT_STEP;
+    NewEvent.EventParam = 0;
+
+    PostLEDDisplayService(NewEvent);
+}
+
+/*------------------------------ End of File ------------------------------*/

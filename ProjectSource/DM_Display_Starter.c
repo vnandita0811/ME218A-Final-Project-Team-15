@@ -19,6 +19,23 @@
 #include "DM_Display.h"
 #include "FontStuff.h"
 
+/*----------------------------- Module Variables -----------------------------*/
+// Modules 0-6 are the 56-column game region; module 7 is the score.
+#define SCORE_MASK 0xFF00000000000000ULL
+#define CARROT_MASK 0x00FFFFFFFFFFFFFFULL
+#define CARROT_WIDTH 56
+#define SCORE_MODULE 7
+
+// bit position of the carrot's vertical centerline.
+#define CARROT_CENTER_BIT 4 //starting bit position when carrot is first inserted
+
+// continuous tracking of vertical centerline position
+static int8_t CarrotCenterColumn = -1; // -1 indicates that no centerline is currently being tracked.
+
+static uint64_t CarrotBuffer[NUM_ROWS]; //for carrot control
+static uint64_t StaticLineBuffer[NUM_ROWS]; //for cut line control
+static DM_Row_t DM_Display[NUM_ROWS]; //combines carrot & cut line + score update into the final bit pattern sent to display
+
 static const uint8_t carrot[8] = {
         0b01001000,
         0b00111000,
@@ -29,6 +46,11 @@ static const uint8_t carrot[8] = {
         0b00010000,
         0b00010000
     };
+/*------------------------------ Module Functions ------------------------------*/
+
+static void sendCmd( uint16_t Cmd2Send );
+static void sendRow( uint8_t RowNum, DM_Row_t RowData );
+static void DM_CombineBuffers(uint8_t WhichRow); // added this combine buffer function
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -139,18 +161,34 @@ bool DM_TakeDisplayUpdateStep( void )
   Scrolls the contents of the display buffer by the indicated number of 
   columns. Makes use of the FullRow member to scroll all modules at once
 ****************************************************************************/
+
 void DM_ScrollDisplayBuffer(uint8_t NumCols2Scroll)
 {
     uint8_t WhichRow;
-    if (NumCols2Scroll<64)
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
     {
-      for(WhichRow=0; WhichRow<8; WhichRow++){
-        DM_Display[WhichRow].FullRow <<= NumCols2Scroll;
-      }
-    }
-    else
-    {
-      DM_ClearDisplayBuffer();
+        // Preserve module 7 (score).
+        uint64_t ScoreRegion =
+            DM_Display[WhichRow].FullRow & SCORE_MASK;
+
+        // Scroll only modules 0-6.
+        uint64_t GameRegion =
+            DM_Display[WhichRow].FullRow & CARROT_MASK;
+
+        if (NumCols2Scroll < CARROT_WIDTH)
+        {
+            GameRegion =
+                (GameRegion << NumCols2Scroll) & CARROT_MASK;
+        }
+        else
+        {
+            GameRegion = 0;
+        }
+
+        // Restore score without shifting it.
+        DM_Display[WhichRow].FullRow =
+            ScoreRegion | GameRegion;
     }
 }
 
@@ -186,6 +224,176 @@ void DM_AddChar2DisplayBuffer(unsigned char Char2Display)
 
 /****************************************************************************
  Function
+  DM_AddCarrotToDisplayBuffer
+
+ Description
+  Inserts an 8x8 carrot bitmap into module 0.
+  Does not modify modules 1,2,3,4,5,6,7
+****************************************************************************/
+
+void DM_AddCarrotToDisplayBuffer(void)
+{
+  uint8_t WhichRow;
+  // Insert one row of the carrot into each display row.
+  for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+  {
+    // Store the new carrot in its own buffer.
+    CarrotBuffer[WhichRow] = carrot[WhichRow];
+
+    // Combine carrot, static line, and score.
+    DM_CombineBuffers(WhichRow);
+  }
+
+  // Set the horizontal bit position of the vertical centerline.
+  CarrotCenterColumn = CARROT_CENTER_BIT;
+}
+
+/****************************************************************************
+ Function
+  DM_ScrollCarrotBuffer
+
+ Description
+  Scrolls the carrot region (modules 0-6) only.
+  Preserves module 7, which contains the score.
+****************************************************************************/
+
+//ensures teh carrot scrolls independently of the static line and score
+void DM_ScrollCarrotBuffer(uint8_t NumCols2Scroll)
+{
+    uint8_t WhichRow;
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        if (NumCols2Scroll >= CARROT_WIDTH) // beyond the screen
+        {
+            CarrotBuffer[WhichRow] = 0; //do nothing
+        }
+        else
+        {
+            CarrotBuffer[WhichRow] <<= NumCols2Scroll; // Scroll only the carrot buffer.
+
+            // Remove pixels that move beyond module 6.
+            CarrotBuffer[WhichRow] &= CARROT_MASK;
+        }
+
+        // Recombine the carrot, static line, and score.
+        DM_CombineBuffers(WhichRow);
+    }
+
+    // Update the carrot centerline position.
+    if (CarrotCenterColumn >= 0) //check if a carrot is inserted (=-1 if not)
+    {
+        int16_t NewPosition =
+            CarrotCenterColumn + NumCols2Scroll; //update position
+
+        if (NewPosition < CARROT_WIDTH) //check if the new position is within the display
+        {
+            CarrotCenterColumn = (int8_t)NewPosition; //formally set center column position
+        }
+        else
+        {
+            // Centerline has moved beyond bit 55.
+            CarrotCenterColumn = -1; //indicate no carrot is on screen
+        }
+    }
+}
+
+/****************************************************************************
+ Function
+  DM_AddStaticLine
+
+ Description
+  Add vertical line at specified column location
+****************************************************************************/
+void DM_AddStaticLine(uint8_t Column) //column input is where to add this vertical line
+{
+    uint8_t WhichRow;
+    uint64_t LineMask;
+
+    if (Column >= CARROT_WIDTH) // Check if the column is outside the display width
+    {
+        return;
+    }
+
+    LineMask = ((uint64_t)1 << Column); // create a mask that start with all 32 bit = 0
+    // shift 1 by # of column, so every bit but that column = 0
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++) //loop through all rows to add the vertical line
+    {
+        StaticLineBuffer[WhichRow] = LineMask;
+
+        DM_CombineBuffers(WhichRow);
+    }
+}
+
+/****************************************************************************
+ Function
+ DM_GetCarrotCenterColumn(
+
+ Description
+  Return CarrotCenterColumn, which is the bit position of the carrot's vertical centerline.
+****************************************************************************/
+int8_t DM_GetCarrotCenterColumn(void)
+{
+    return CarrotCenterColumn;
+}
+
+/****************************************************************************
+ Function
+  DM_SetScore
+
+ Description
+  Displays the score (0-9) in module 7.
+  Uses the existing FontStuff character library.
+  Modules 0-6 are not modified.
+****************************************************************************/
+
+void DM_SetScore(uint16_t Score)
+{
+    uint8_t WhichRow;
+
+    // Only one digit can be displayed using the existing font.
+    Score = Score % 10;
+
+    // Update the 8 rows of module 7 only.
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        if (WhichRow < NUM_ROWS_IN_FONT)
+        {
+            // Convert numerical score to ASCII character.
+            DM_Display[WhichRow].ByBytes[SCORE_MODULE] =
+                getFontLine('0' + Score, WhichRow);
+        }
+        else
+        {
+            // Clear the unused rows in module 7.
+            DM_Display[WhichRow].ByBytes[SCORE_MODULE] = 0;
+        }
+    }
+}
+
+//function for clearing carrot and static line while preserving score
+void DM_ClearGameDisplay(void)
+{
+    uint8_t WhichRow;
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        // Clear carrot buffer.
+        CarrotBuffer[WhichRow] = 0;
+
+        // Clear static vertical line buffer.
+        StaticLineBuffer[WhichRow] = 0;
+
+        // Recombine buffers.
+        // Score must be preserved by DM_CombineBuffers().
+        DM_CombineBuffers(WhichRow);
+    }
+    CarrotCenterColumn = -1;
+}
+
+/****************************************************************************
+ Function
   DM_ClearDisplayBuffer
 
  Description
@@ -197,7 +405,10 @@ void DM_ClearDisplayBuffer( void )
   for (rowIndex =0; rowIndex<8; rowIndex++) 
   {
     DM_Display[rowIndex].FullRow = 0ULL;
+    CarrotBuffer[rowIndex] = 0ULL;
+    StaticLineBuffer[rowIndex] = 0ULL;
   }
+  CarrotCenterColumn = -1;
 }
 
 /****************************************************************************
@@ -296,24 +507,38 @@ Displays a carrot at a specified column position on the LED matrix
 
 void displayRandomCarrot(uint8_t Column)
 {
-    for (uint8_t row = 0; row < NUM_ROWS; row++)
+    uint8_t WhichRow;
+
+    // Carrot occupies 8 columns, with its center at offset 4.
+    // Valid center positions: 4 through 52.
+    if ((Column < 4) || (Column > 52))
     {
-        for (uint8_t bit = 0; bit < 8; bit++)
-        {
-            if (carrot[row] & (1 << bit))
-            {
-                int pos = (int)Column - 4 + bit;
-
-                // Draw within 8 modules 
-                if (pos >= 0 && pos < 64)
-                {
-                    uint8_t module = pos / 8;
-                    uint8_t offset = pos % 8;
-
-                    DM_Display[row].ByBytes[module] |= (1 << offset);
-                }
-            }
-        }
+        return;
     }
+
+    // Calculate the starting column of the carrot.
+    uint8_t StartColumn = Column - 4;
+
+    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    {
+        // Place the carrot bitmap at the requested position.
+        CarrotBuffer[WhichRow] =
+            ((uint64_t)carrot[WhichRow] << StartColumn) &
+            0x00FFFFFFFFFFFFFFULL;
+
+        // Combine carrot and score without overwriting module 7.
+        DM_CombineBuffers(WhichRow);
+    }
+
+    // Update carrot center position for game logic.
+    CarrotCenterColumn = Column;
 }
 
+static void DM_CombineBuffers(uint8_t WhichRow)
+{
+    uint64_t ScoreRegion = DM_Display[WhichRow].FullRow & SCORE_MASK;
+    DM_Display[WhichRow].FullRow =
+        (CarrotBuffer[WhichRow] & CARROT_MASK) |
+        (StaticLineBuffer[WhichRow] & CARROT_MASK) |
+        ScoreRegion;
+}

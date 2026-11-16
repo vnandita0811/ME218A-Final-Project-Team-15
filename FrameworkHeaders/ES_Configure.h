@@ -284,7 +284,12 @@ typedef enum
   ES_CARROT_UPDATE,
   START_GAME_TWO,
   STOP_GAME_TWO,
-  ES_JOY_PRESS
+  ES_JOY_PRESS,
+  ES_CARROT_INSERT,
+  ES_CARROT_SCROLL,
+  ES_ADD_STATIC_LINE,
+  ES_UPDATE_SCORE,
+  ES_CLEAR_GAME_DISPLAY,
 } ES_EventType_t;
 
 /****************************************************************************/
