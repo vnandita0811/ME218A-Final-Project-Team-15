@@ -10,6 +10,7 @@
    next lower level in the hierarchy that are sub-machines to this machine
 */
 #include "ES_Configure.h"
+#include "Game1Scoring.h"
 #include "ES_Framework.h"
 #include "GameFSM.h"
 #include "dbprintf.h"
@@ -18,7 +19,6 @@
 #include "CandyMotorService.h"
 #include "buzzerService.h"
 #include "Game2LEDService.h"
-
 /*----------------------------- Module Defines ----------------------------*/
 
 /*---------------------------- Module Functions ---------------------------*/
@@ -36,7 +36,7 @@ static uint16_t TotalScore = 0;
 static uint8_t MyPriority;
 
 // Define the duration of each timer in milliseconds
-#define GAME_DURATION       10000 // 30s
+#define GAME_DURATION       30000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
 #define WELCOME_DURATION 3000 // 3s
 
@@ -181,6 +181,9 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
                 playstart.EventType = PLAY_TONE_4K;
                 playstart.EventParam = 0;
                 PostBuzzerService(playstart);
+
+                TotalScore = 0;
+                Game1Scoring_Init();
             }
         }
         break;
@@ -200,18 +203,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             DB_printf("ES_LIMIT_SWITCH received in GameOne State: Valid input!\r\n");   // Print confirmation message
             //Here we will need to handle the checking timing of the limit switch event and whether it matches the display
 
-            TotalScore++;
+            Game1Scoring_LimitPressed(ES_Timer_GetTime());
+            DB_printf("Score = %u\r\n", (unsigned int)TotalScore);
 
             ES_Event_t ScoreEvent;
             ScoreEvent.EventType = ES_UPDATE_SCORE;
             ScoreEvent.EventParam = TotalScore;
             PostLEDDisplayService(ScoreEvent);
-
-            //Buzzer
-            ES_Event_t ThisEvent;
-            ThisEvent.EventType = PLAY_TONE_1K;
-            ThisEvent.EventParam = 0; //0 = success, 1 = failure - TODO handle frequency changing based on state
-            PostBuzzerService(ThisEvent);
 
             // Restart inactivity timer
             ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
@@ -401,3 +399,13 @@ GameState_t QueryGameFSM(void)
 /***************************************************************************
  private functions
  ***************************************************************************/
+
+ void IncrementGameScore(void)
+ {
+    TotalScore++;
+ }
+
+ uint16_t GetGameScore(void)
+ {
+    return TotalScore;
+ }

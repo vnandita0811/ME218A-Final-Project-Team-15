@@ -31,7 +31,7 @@
 
 #include "PIC32_SPI_HAL.h"
 #include "DM_Display.h"
-
+#include "Game1Scoring.h"
 /*----------------------------- Module Defines ----------------------------*/
 
 #define ONE_SEC 1000
@@ -174,6 +174,16 @@ ES_Event_t RunCharacterService(ES_Event_t ThisEvent)
                     DM_ScrollCarrotBuffer(1);
 
                     CarrotShifts++;
+
+                    if (CarrotShifts == 20)
+                    {
+                        Game1Scoring_CarrotCrossed(ES_Timer_GetTime());
+                    }
+
+                    if (CarrotShifts == 28)
+                    {
+                        Game1Scoring_CloseWindow();
+                    }
 
                     // Seven modules = 56 columns.
                     if (CarrotShifts >= GAME_DISPLAY_WIDTH)

@@ -134,7 +134,7 @@ bool CheckLimitSwitch(void)
     static bool LastState = false;
     bool SwitchPressed = !PORTAbits.RA3;
 
-    if (SwitchPressed != LastState)
+    if (SwitchPressed && !LastState)
     {
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_LIMIT_SWITCH;

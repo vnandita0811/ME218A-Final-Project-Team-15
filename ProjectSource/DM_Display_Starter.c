@@ -348,29 +348,48 @@ int8_t DM_GetCarrotCenterColumn(void)
   Modules 0-6 are not modified.
 ****************************************************************************/
 
+
 void DM_SetScore(uint16_t Score)
 {
-    uint8_t WhichRow;
+    // Display the last two digits (00-99).
+    Score = Score % 100;
 
-    // Only one digit can be displayed using the existing font.
-    Score = Score % 10;
+    uint8_t Tens = Score / 10;
+    uint8_t Ones = Score % 10;
 
-    // Update the 8 rows of module 7 only.
-    for (WhichRow = 0; WhichRow < NUM_ROWS; WhichRow++)
+    // Compact 3x5 font, one byte per row.
+    // Only the lower 3 bits are used.
+    static const uint8_t SmallDigits[10][5] = {
+        {7, 5, 5, 5, 7}, // 0
+        {2, 6, 2, 2, 7}, // 1
+        {7, 1, 7, 4, 7}, // 2
+        {7, 1, 7, 1, 7}, // 3
+        {5, 5, 7, 1, 1}, // 4
+        {7, 4, 7, 1, 7}, // 5
+        {7, 4, 7, 5, 7}, // 6
+        {7, 1, 1, 1, 1}, // 7
+        {7, 5, 7, 5, 7}, // 8
+        {7, 5, 7, 1, 7}  // 9
+    };
+
+    for (uint8_t Row = 0; Row < NUM_ROWS; Row++)
     {
-        if (WhichRow < NUM_ROWS_IN_FONT)
+        uint8_t ScoreRow = 0;
+
+        if (Row < 5)
         {
-            // Convert numerical score to ASCII character.
-            DM_Display[WhichRow].ByBytes[SCORE_MODULE] =
-                getFontLine('0' + Score, WhichRow);
+            // Tens digit: bits 4-6
+            // Ones digit: bits 0-2
+            ScoreRow =
+                (SmallDigits[Tens][Row] << 4) |
+                 SmallDigits[Ones][Row];
         }
-        else
-        {
-            // Clear the unused rows in module 7.
-            DM_Display[WhichRow].ByBytes[SCORE_MODULE] = 0;
-        }
+
+        // Modify only module 7.
+        DM_Display[Row].ByBytes[SCORE_MODULE] = ScoreRow;
     }
 }
+
 
 //function for clearing carrot and static line while preserving score
 void DM_ClearGameDisplay(void)
