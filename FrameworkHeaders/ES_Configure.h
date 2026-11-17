@@ -345,7 +345,7 @@ typedef enum
 #define TIMER4_RESP_FUNC PostBuzzerService
 #define TIMER5_RESP_FUNC PostCharacterService
 #define TIMER6_RESP_FUNC PostGameFSM
-#define TIMER7_RESP_FUNC PostBuzzerService
+#define TIMER7_RESP_FUNC PostGameFSM
 #define TIMER8_RESP_FUNC PostGame2LEDService
 #define TIMER9_RESP_FUNC TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED

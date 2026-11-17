@@ -36,6 +36,7 @@ set(Framework4PIC32_2026_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/FontStuff.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/Game1Scoring.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/Game2LEDService.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/Game2Scoring.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/GameFSM.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/LEDDisplayService.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ProjectSource/PIC32_SPI_HAL_Starter.c"

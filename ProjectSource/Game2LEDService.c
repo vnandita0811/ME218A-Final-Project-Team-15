@@ -32,11 +32,12 @@
 
 #include "PIC32_SPI_HAL.h"
 #include "DM_Display.h"
+#include "Game2Scoring.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
-#define INITIAL_CARROT_INTERVAL 2000
-#define MIN_CARROT_INTERVAL      500
+#define INITIAL_CARROT_INTERVAL 3000
+#define MIN_CARROT_INTERVAL      1000
 #define CARROT_INTERVAL_STEP     100
 
 // Seven modules reserved for game graphics.
@@ -164,6 +165,7 @@ ES_Event_t RunGame2LEDService(ES_Event_t ThisEvent)
             {
                 // Clear previous carrot but preserve score.
                 DM_ClearGameDisplay();
+                Game2Scoring_CloseWindow();
 
                 // Generate random center column within modules 0-6.
                 uint8_t RandomColumn =
@@ -182,6 +184,10 @@ ES_Event_t RunGame2LEDService(ES_Event_t ThisEvent)
 
                 // Save current carrot position.
                 previousRand = RandomColumn;
+
+                //Game2 functions
+                Game2_CarrotUpdate(RandomColumn);
+                Game2Scoring_OpenWindow(ES_Timer_GetTime());
 
                 // Display carrot at random location.
                 displayRandomCarrot(RandomColumn);

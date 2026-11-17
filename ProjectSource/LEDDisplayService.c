@@ -119,11 +119,11 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
                     break;
 
                 case DISPLAY_INACTIVITY:
-                    CurrentMessage = "INACTIVE";
+                    CurrentMessage = "ERR: INACTIVE";
                     break;
 
                 case DISPLAY_GAME_OVER:
-                    CurrentMessage = "DONE";
+                    CurrentMessage = "GAME OVER!";
                     break;
 
                 case DISPLAY_GAME_TWO:

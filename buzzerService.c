@@ -168,14 +168,6 @@ ES_Event_t RunBuzzerService(ES_Event_t ThisEvent)
                 LATBbits.LATB11 = 0;
             }
 
-            else if (ThisEvent.EventParam == JoyPressTimer)
-            {
-                ES_Event_t NewEvent;
-                NewEvent.EventType = PLAY_TONE_1K;
-                NewEvent.EventParam = !PORTBbits.RB13;
-
-                PostBuzzerService(NewEvent);
-            }
         }
         break;
 

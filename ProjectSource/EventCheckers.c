@@ -292,7 +292,7 @@ bool CheckJoyPress(void)
     static bool LastState = true;
     bool ButtonPressed = PORTBbits.RB13;
 
-    if (ButtonPressed != LastState)
+    if (ButtonPressed &&  !LastState)
     {
         ES_Timer_InitTimer(7, 30);
         ES_Event_t ThisEvent;

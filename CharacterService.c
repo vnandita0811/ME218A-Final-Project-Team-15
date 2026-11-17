@@ -175,12 +175,12 @@ ES_Event_t RunCharacterService(ES_Event_t ThisEvent)
 
                     CarrotShifts++;
 
-                    if (CarrotShifts == 20)
+                    if (CarrotShifts == 22)
                     {
                         Game1Scoring_CarrotCrossed(ES_Timer_GetTime());
                     }
 
-                    if (CarrotShifts == 28)
+                    if (CarrotShifts == 26)
                     {
                         Game1Scoring_CloseWindow();
                     }

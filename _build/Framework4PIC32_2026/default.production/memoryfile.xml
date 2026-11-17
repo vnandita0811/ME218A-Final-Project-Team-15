@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <project>                                  
-  <executable name="C:\Users\vnand\MPLABProjects\ME218A_Final_Project\out\Framework4PIC32_2026\production\default-production.elf">                 
+  <executable name="C:\Users\julia\MPLABProjects\ME218A-Final-Project-Team-15\out\Framework4PIC32_2026\production\default-production.elf">                 
     <memory name="program">                 
       <units>bytes</units>                 
       <length>263312</length>                 
-      <used>57793</used>                     
-      <free>205519</free>                     
+      <used>58705</used>                     
+      <free>204607</free>                     
     </memory>                              
     <memory name="data">              
       <units>bytes</units>                 
       <length>65536</length>                 
-      <used>2216</used>                     
-      <free>63320</free>                     
+      <used>2220</used>                     
+      <free>63316</free>                     
     </memory>                              
   </executable>                            
 </project>                                 

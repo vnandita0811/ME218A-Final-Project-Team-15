@@ -19,6 +19,8 @@
 #include "CandyMotorService.h"
 #include "buzzerService.h"
 #include "Game2LEDService.h"
+#include "Game2Scoring.h"
+#include "RabbitMotorService.h"
 /*----------------------------- Module Defines ----------------------------*/
 
 /*---------------------------- Module Functions ---------------------------*/
@@ -120,7 +122,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 {
   ES_Event_t ReturnEvent;                // Create an event variable to return to the framework
   ReturnEvent.EventType = ES_NO_EVENT;   // Assume no outgoing event needs to be generated
-
+  static bool Game2PressedRecent = false;
   switch (CurrentState)                  // Check the current state of the FSM
   {
 
@@ -273,6 +275,8 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             playstart.EventType = PLAY_TONE_4K;
             playstart.EventParam = 0;
             PostBuzzerService(playstart);
+
+            Game2Scoring_Init();
           }
         }
         break;                           // Exit switch statement
@@ -294,16 +298,22 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
             DB_printf("ES_JOY_PRESS received in GameOne State: Valid input!\r\n");   // Print confirmation message
             //Here we will need to handle the position checking event and whether it matches the display
-
-            TotalScore++;
+            if(!Game2PressedRecent)
+            {
+            Game2Scoring_ButtonPressed(GetRabbitPosition());
+            DB_printf("Score = %u\r\n", (unsigned int)TotalScore);
 
             ES_Event_t ScoreEvent;
             ScoreEvent.EventType = ES_UPDATE_SCORE;
             ScoreEvent.EventParam = TotalScore;
             PostLEDDisplayService(ScoreEvent);
-
+            
             // Restart inactivity timer
             ES_Timer_InitTimer(INACTIVITY_TIMER, INACTIVITY_DURATION);
+            Game2PressedRecent = true;
+            ES_Timer_InitTimer(JoyPressTimer, 50);
+            }
+            
         }
         break;
 
@@ -364,6 +374,12 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
             CurrentState = Idle;        // Transition back to Idle
           }
+
+          else if(ThisEvent.EventParam == JoyPressTimer)
+          {
+            Game2PressedRecent = false;
+          }
+          break;
         }
         break;                           // Exit switch statement
 
