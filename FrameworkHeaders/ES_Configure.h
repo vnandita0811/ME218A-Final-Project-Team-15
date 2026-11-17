@@ -290,6 +290,11 @@ typedef enum
   ES_ADD_STATIC_LINE,
   ES_UPDATE_SCORE,
   ES_CLEAR_GAME_DISPLAY,
+  ES_LIMIT_LEFT,
+  ES_LIMIT_RIGHT,
+  ES_LIMIT_LEFT_OFF,
+  ES_LIMIT_RIGHT_OFF,
+  ES_START_HOMING
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -324,7 +329,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch, CheckIRSensor, CheckJoyMove, CheckJoyPress
+#define EVENT_CHECK_LIST Check4Keystroke, CheckLimitSwitch, CheckLeft, CheckRight, CheckIRSensor, CheckJoyMove, CheckJoyPress
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the

@@ -29,7 +29,11 @@ void main(void)
   // Initialize display and SPI
     SPI1CON = 0;
     SPI1CON2 = 0;
-    TRISAbits.TRISA3 = 1; // Configure RA3 as input
+
+    // Limit Switches
+    TRISAbits.TRISA3 = 1; 
+    TRISBbits.TRISB10 = 1;
+    TRISAbits.TRISA2 = 1;
     
     // LED output
     LATBbits.LATB4 = 0;    // Initially OFF

@@ -23,6 +23,8 @@
 
 bool Check4Keystroke(void);
 bool CheckLimitSwitch(void);
+bool CheckLeft(void);
+bool CheckRight(void);
 bool CheckIRSensor(void);
 bool CheckJoyMove(void);
 bool CheckJoyPress(void);

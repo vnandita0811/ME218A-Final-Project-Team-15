@@ -23,6 +23,7 @@
 // to post in response to detecting events
 #include <xc.h>
 #include <stdbool.h>
+#include "dbprintf.h"
 #include "ES_Configure.h"
 // This gets us the prototype for ES_PostAll
 #include "ES_Framework.h"
@@ -41,6 +42,7 @@
 // include our own prototypes to insure consistency between header &
 // actual functionsdefinition
 #include "EventCheckers.h"
+#include "RabbitMotorService.h"
 
 // This is the event checking function sample. It is not intended to be
 // included in the module. It is only here as a sample to guide you in writing
@@ -146,6 +148,61 @@ bool CheckLimitSwitch(void)
     return false;
 }
 
+bool CheckLeft(void)
+{
+
+    static bool LastState = false;
+    bool SwitchPressed = !PORTBbits.RB10;
+
+    if (SwitchPressed && !LastState)
+    {
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_LIMIT_LEFT;
+        ThisEvent.EventParam = SwitchPressed;
+        PostRabbitMotorService(ThisEvent);
+        DB_printf("LEFT \r\n");
+        
+    }
+    
+    else if (!SwitchPressed && LastState)
+    {
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_LIMIT_LEFT_OFF;
+        ThisEvent.EventParam = SwitchPressed;
+        PostRabbitMotorService(ThisEvent);
+    }
+
+    LastState = SwitchPressed;
+    return false;
+}
+
+bool CheckRight(void)
+{
+    static bool LastState = false;
+    bool SwitchPressed = !PORTAbits.RA2;
+
+    if (SwitchPressed && !LastState)
+    {
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_LIMIT_RIGHT;
+        ThisEvent.EventParam = SwitchPressed;
+        PostRabbitMotorService(ThisEvent);
+        DB_printf("Right Limit \r\n");
+        
+    }
+    
+    else if (!SwitchPressed && LastState)
+    {
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_LIMIT_RIGHT_OFF;
+        ThisEvent.EventParam = SwitchPressed;
+        PostRabbitMotorService(ThisEvent);
+    }
+
+    LastState = SwitchPressed;
+    return false;
+}
+
 /****************************************************************************
  Function
    CheckLimitSwitch
@@ -192,31 +249,30 @@ bool CheckJoyMove(void)
 
     uint16_t XValue = ADCResults[0];
     uint8_t Direction = 0;
-    static uint32_t Counter = 0;
-   /* if (Counter ==100000)
-    {
-      DB_printf("%d\n", XValue);
-      Counter = 0;
-    }
-    Counter++;*/
-    
 
-    if (XValue < JOYSTICK_LOW)
+    // Read limit switches (active-low)
+    bool LeftEdge = !PORTBbits.RB10;
+    bool RightEdge = !PORTAbits.RA2;
+
+    // Determine allowed motor direction
+    if (XValue < JOYSTICK_LOW && !LeftEdge)
     {
-        Direction = 1;  // Left
+        Direction = 1;  // Move left
     }
-    else if (XValue > JOYSTICK_HIGH)
+    else if (XValue > JOYSTICK_HIGH && !RightEdge)
     {
-        Direction = 2;  // Right
+        Direction = 2;  // Move right
     }
     else
     {
-        Direction = 0; //stop
+        Direction = 0;  // Stop
     }
 
+    // Post event when allowed direction changes
     if (Direction != LastDirection)
     {
-      DB_printf("Changing! New Direction: %d\n", Direction);
+        DB_printf("Changing! New Direction: %d\r\n", Direction);
+
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_JOY_MOVE;
         ThisEvent.EventParam = Direction;

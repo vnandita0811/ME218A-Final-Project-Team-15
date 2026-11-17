@@ -21,6 +21,7 @@
 #include "DM_Display.h"
 #include <sys/attribs.h>
 #include <stdint.h>
+#include "GameFSM.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // these times assume a 10.000mS/tick timing
@@ -54,6 +55,7 @@ static ES_Event_t DeferralQueue[3 + 1];
 //Encoder variables
 static volatile int32_t encoderCount = 0;
 static uint8_t previousEncoderState = 0;
+static bool IsHoming = false;
 
 /*------------------------------ Module Code ------------------------------*/
 bool InitRabbitMotorService ( uint8_t Priority )
@@ -121,6 +123,8 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
     ReturnEvent.EventType = ES_NO_EVENT;
     ReturnEvent.EventParam = 0;
     static uint32_t joyMoveCount = 0;
+    static bool LeftEdge = 0;
+    static bool RightEdge = 0;
 
     switch (ThisEvent.EventType)
     {
@@ -153,15 +157,65 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
             break;
         }
 
+        case ES_LIMIT_LEFT:
+        {
+            LeftEdge = true;
+
+            // Stop motor if moving left
+            if (LATBbits.LATB2 == 1)
+            {
+                LATBCLR = (1 << 2) | (1 << 3);
+            }
+
+            // Reset encoder
+            IEC1CLR = _IEC1_CNBIE_MASK;
+            encoderCount = 0;
+            IEC1SET = _IEC1_CNBIE_MASK;
+
+            IsHoming = false;
+
+            DB_printf("Left limit pressed. Encoder reset.\r\n");
+
+            break;
+        }
+
+        case ES_LIMIT_LEFT_OFF:
+        {
+            LeftEdge = 0;
+        }break;
+
+        case ES_LIMIT_RIGHT:
+        {
+            RightEdge = 1;
+            // Stop motor if currently moving right
+            if (LATBbits.LATB3 == 1)
+            {
+                LATBCLR = (1 << 2) | (1 << 3);
+            }
+
+            DB_printf("Right limit pressed.\r\n");
+            break;
+        }
+
+        case ES_LIMIT_RIGHT_OFF:
+        {
+            RightEdge = 0;
+        }
+        break;
+
         case ES_JOY_MOVE:
         {
-            if (ThisEvent.EventParam == 1) // motor direction 1
+            if (IsHoming)
+            {
+                break;
+            }
+            if (ThisEvent.EventParam == 1 && !LeftEdge) // motor direction 1
             {
                 // LATBbits.LATB15 = 1;
                 LATBCLR = (1 << 3);
                 LATBSET = (1 << 2);
             }
-            else if (ThisEvent.EventParam == 2) // Motor direction 2
+            else if (ThisEvent.EventParam == 2 && !RightEdge) // Motor direction 2
             {
                 LATBCLR = (1 << 2);
                 LATBSET = (1 << 3);
@@ -176,6 +230,40 @@ ES_Event_t RunRabbitMotorService(ES_Event_t ThisEvent)
                 DB_printf("Encoder Count: %d\r\n", (int)GetRabbitPosition());
                 joyMoveCount = 0;
             }
+            break;
+        }
+
+        case ES_START_HOMING:
+        {
+            // Stop motor before starting homing
+            LATBCLR = (1 << 2) | (1 << 3);
+
+            IsHoming = true;
+
+            // Check whether the left limit switch is already pressed
+            if (PORTBbits.RB10 == 0)
+            {
+                // Already at home: reset encoder safely
+                IEC1CLR = _IEC1_CNBIE_MASK;
+                encoderCount = 0;
+                IEC1SET = _IEC1_CNBIE_MASK;
+
+                LeftEdge = true;
+                IsHoming = false;
+
+                DB_printf("Rabbit already at home\r\n");
+            }
+            else
+            {
+                // Move motor left toward the home switch
+                LeftEdge = false;
+
+                LATBCLR = (1 << 3);
+                LATBSET = (1 << 2);
+
+                DB_printf("Rabbit homing started\r\n");
+            }
+
             break;
         }
 

@@ -134,6 +134,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
         {
           DB_printf("ES_INIT received in Idle State: Welcome to Carrot Chaos!\r\n"); // Print welcome message to Tera Term
         }
+      
         break;                           // Exit switch statement
         case ES_HAND_DETECTED:
         {
@@ -156,6 +157,12 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             playstart.EventType = PLAY_TONE_2K;
             playstart.EventParam = 0;
             PostBuzzerService(playstart);
+
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_START_HOMING;
+            NewEvent.EventParam = 0;
+
+            PostRabbitMotorService(NewEvent);
         }
         break;
         case ES_TIMEOUT: //go to game one
