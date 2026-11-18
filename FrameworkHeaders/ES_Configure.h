@@ -47,7 +47,7 @@
 // the name of the run function
 #define SERV_0_RUN RunLEDDisplayService
 // How big should this services Queue be?
-#define SERV_0_QUEUE_SIZE 12
+#define SERV_0_QUEUE_SIZE 20
 
 /****************************************************************************/
 // The following sections are used to define the parameters for each of the
@@ -63,7 +63,7 @@
 // the name of the run function
 #define SERV_1_RUN RunGameFSM
 // How big should this services Queue be?
-#define SERV_1_QUEUE_SIZE 12
+#define SERV_1_QUEUE_SIZE 20
 #endif
 
 /****************************************************************************/
@@ -76,7 +76,7 @@
 // the name of the run function
 #define SERV_2_RUN RunBuzzerService
 // How big should this services Queue be?
-#define SERV_2_QUEUE_SIZE 3
+#define SERV_2_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/
@@ -89,7 +89,7 @@
 // the name of the run function
 #define SERV_3_RUN RunRabbitMotorService
 // How big should this services Queue be?
-#define SERV_3_QUEUE_SIZE 3
+#define SERV_3_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/
@@ -102,7 +102,7 @@
 // the name of the run function
 #define SERV_4_RUN RunCharacterService
 // How big should this services Queue be?
-#define SERV_4_QUEUE_SIZE 3
+#define SERV_4_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/
@@ -115,7 +115,7 @@
 // the name of the run function
 #define SERV_5_RUN RunCandyMotorService
 // How big should this services Queue be?
-#define SERV_5_QUEUE_SIZE 3
+#define SERV_5_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/
@@ -128,7 +128,7 @@
 // the name of the run function
 #define SERV_6_RUN RunGame2LEDService
 // How big should this services Queue be?
-#define SERV_6_QUEUE_SIZE 3
+#define SERV_6_QUEUE_SIZE 12
 #endif
 
 /****************************************************************************/

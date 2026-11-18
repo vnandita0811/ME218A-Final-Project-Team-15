@@ -38,7 +38,7 @@ static uint16_t TotalScore = 0;
 static uint8_t MyPriority;
 
 // Define the duration of each timer in milliseconds
-#define GAME_DURATION       30000 // 30s
+#define GAME_DURATION       10000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
 #define WELCOME_DURATION 3000 // 3s
 
@@ -363,7 +363,7 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
             Candy.EventType = ES_JOY_MOVE;
             Candy.EventParam = 1; // Start the motor
             PostCandyMotorService(Candy);
-            ES_Timer_InitTimer(CandyDispensarTimer, 300);
+            ES_Timer_InitTimer(CandyDispensarTimer, 500);
           }
           else if(ThisEvent.EventParam == CandyDispensarTimer)
           {

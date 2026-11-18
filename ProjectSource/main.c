@@ -74,7 +74,7 @@ void main(void)
 
     SPISetup_BasicConfig(SPI_SPI1);
     SPISetup_SetLeader(SPI_SPI1, SPI_SMP_MID); // Set to 0
-    SPISetup_SetBitTime(SPI_SPI1, 10000);
+    SPISetup_SetBitTime(SPI_SPI1, 100000);
     SPISetup_MapSSOutput(SPI_SPI1, SPI_RPA0);
     SPISetup_MapSDOutput(SPI_SPI1, SPI_RPA1);
     SPISetup_SetClockIdleState(SPI_SPI1, SPI_CLK_HI); // Set to 1

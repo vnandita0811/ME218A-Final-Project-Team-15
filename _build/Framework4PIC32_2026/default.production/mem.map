@@ -3,103 +3,103 @@ Archive member included to satisfy reference by file (symbol)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
                               CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/PIC32_SPI_HAL_Starter.c.o (__floatunsidf)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libdinit.a(pic32_data_init_core.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (__pic32_data_init)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (__pic32_data_init)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (_bootstrap_exception_handler)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (_bootstrap_exception_handler)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (_on_reset)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (_on_reset)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (_on_bootstrap)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (_on_bootstrap)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-nmi-handler.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (_nmi_handler)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (_nmi_handler)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(xc32_uart.o)
                               CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/terminal.c.o (__XC_UART)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(general-exception.o)
-                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o (_general_exception_context)
+                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o (_general_exception_context)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector1.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_1)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_1)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector2.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_2)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_2)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector3.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_3)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_3)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector4.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_4)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_4)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector5.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_5)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_5)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector6.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_6)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_6)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector7.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_7)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_7)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector8.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_8)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_8)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector9.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_9)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_9)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector10.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_10)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_10)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector11.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_11)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_11)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector12.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_12)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_12)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector13.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_13)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_13)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector14.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_14)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_14)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector15.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_15)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_15)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector16.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_16)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_16)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector17.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_17)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_17)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_18)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_18)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_19)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_19)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_20)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_20)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_21)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_21)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_22)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_22)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_23)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_23)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_24)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_24)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_25)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_25)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_26)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_26)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_27)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_27)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_28)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_28)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_29)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_29)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_30)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_30)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector31.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_31)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_31)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector32.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_32)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_32)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_33)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_33)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_35)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_35)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_36)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_36)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_37)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_37)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_38)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_38)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_39)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_39)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_40)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_40)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_41)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_41)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_42)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_42)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
-                              C:\Users\julia\AppData\Local\Temp\ccyxJJir.o (__vector_dispatch_43)
+                              C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o (__vector_dispatch_43)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-general-exception-handler.o)
                               c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(general-exception.o) (_general_exception_handler)
 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
@@ -453,32 +453,32 @@ section                    address  length [bytes]      (dec)  Description
 .sdata                  0xa0000000           0x10          16  Small init data 
 .sbss                   0xa0000010           0xd4         212  Small uninit data 
 .bss                    0xa00000e4          0x400        1024  Uninitialized data 
-.bss                    0xa00004e4          0x170         368  Uninitialized data 
-.bss                    0xa0000654            0x4           4  Uninitialized data 
-.bss                    0xa0000658           0xc0         192  Uninitialized data 
-.data                   0xa0000718           0x68         104  Initialized data 
-.data                   0xa0000780           0x68         104  Initialized data 
-.bss                    0xa00007e8           0x20          32  Uninitialized data 
-.bss                    0xa0000808           0x20          32  Uninitialized data 
-.bss                    0xa0000828           0x20          32  Uninitialized data 
-.bss                    0xa0000848           0x20          32  Uninitialized data 
-.bss                    0xa0000868           0x20          32  Uninitialized data 
-.data                   0xa0000888           0x14          20  Initialized data 
-.bss                    0xa000089c            0x4           4  Uninitialized data 
-.data._stderr           0xa00008a0            0x4           4   
-.data._stdout           0xa00008a4            0x4           4   
-.bss.errno              0xa00008a8            0x4           4   
-         Total kseg0/kseg1 data_mem used  :       0x8ac        2220  3.4% of 0x10000
+.bss                    0xa00004e4          0x358         856  Uninitialized data 
+.bss                    0xa000083c            0x4           4  Uninitialized data 
+.bss                    0xa0000840           0xc0         192  Uninitialized data 
+.data                   0xa0000900           0x68         104  Initialized data 
+.data                   0xa0000968           0x68         104  Initialized data 
+.bss                    0xa00009d0           0x20          32  Uninitialized data 
+.bss                    0xa00009f0           0x20          32  Uninitialized data 
+.bss                    0xa0000a10           0x20          32  Uninitialized data 
+.bss                    0xa0000a30           0x20          32  Uninitialized data 
+.bss                    0xa0000a50           0x20          32  Uninitialized data 
+.data                   0xa0000a70           0x14          20  Initialized data 
+.bss                    0xa0000a84            0x4           4  Uninitialized data 
+.data._stderr           0xa0000a88            0x4           4   
+.data._stdout           0xa0000a8c            0x4           4   
+.bss.errno              0xa0000a90            0x4           4   
+         Total kseg0/kseg1 data_mem used  :       0xa94        2708  4.1% of 0x10000
         --------------------------------------------------------------------------
-            Total Data Memory used  :       0x8ac        2220  3.4% of 0x10000
+            Total Data Memory used  :       0xa94        2708  4.1% of 0x10000
         --------------------------------------------------------------------------
 
 
 Dynamic Data-Memory Reservation
 section                    address  length [bytes]      (dec)  Description
 -------                 ----------  -------------------------  -----------
-heap                    0xa00008b0           0x10          16  Reserved for heap 
-stack                   0xa00008d8         0xf720       63264  Reserved for stack 
+heap                    0xa0000a98           0x10          16  Reserved for heap 
+stack                   0xa0000ac0         0xf538       62776  Reserved for stack 
 
         --------------------------------------------------------------------------
 
@@ -491,12 +491,12 @@ Microchip PIC32 Memory-Usage Report By Module
         2532          21           9        2562         a02    PWM_PIC32.c.o                           CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/PWM_PIC32.c.o
         2474           0           8        2482         9b2    GameFSM.c.o                             CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/GameFSM.c.o
         2372           0          52        2424         978    RabbitMotorService.c.o                  CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
+        1324           0         868        2192         890    ES_Framework.c.o                        CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Framework.c.o
         2172           0           0        2172         87c    __fmt_fp.o                              libc-musl.a
         2124           0           0        2124         84c    fma.o                                   libm-musl.a
         2092           0           0        2092         82c    __fmt_a.o                               libc-musl.a
         1994           0           0        1994         7ca    __printf_core.o                         libc-musl.a
          939           0        1028        1967         7af    terminal.c.o                            CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/terminal.c.o
-        1324           0         380        1704         6a8    ES_Framework.c.o                        CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Framework.c.o
         1471           0          44        1515         5eb    buzzerService.c.o                       CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
         1425           0           4        1429         595    main.c.o                                CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
         1394           1           4        1399         577    EventCheckers.c.o                       CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/EventCheckers.c.o
@@ -519,7 +519,7 @@ Microchip PIC32 Memory-Usage Report By Module
          664           0           1         665         299    PIC32_AD_Lib.c.o                        CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/PIC32_AD_Lib.c.o
          640           0           0         640         280    FontStuff.c.o                           CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/FontStuff.c.o
          516           0           0         516         204    __fmt_x.o                               libc-musl.a
-         448           0           0         448         1c0    cc0hWLWn.o                              C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+         448           0           0         448         1c0    cckiuKbU.o                              C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
          436           0           2         438         1b6    Game1Scoring.c.o                        CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/Game1Scoring.c.o
          392           0           0         392         188    __pop_int.o                             libc-musl.a
          376           0           0         376         178    __stdio_close.o                         libc-musl.a
@@ -629,7 +629,7 @@ Microchip PIC32 Memory-Usage Report By Module
            0           0           4           4           4    errno.o                                 libpic32.a
            0           0           0          16          10    padding                                 padding
 --------------------------------------------------------------------------------
-       58765         249        1955       60985        ee39    C:\Users\julia\MPLABProjects\ME218A-Final-Project-Team-15\out\Framework4PIC32_2026\production\default-production.elf
+       58765         249        2443       61473        f021    C:\Users\julia\MPLABProjects\ME218A-Final-Project-Team-15\out\Framework4PIC32_2026\production\default-production.elf
 
 
 Discarded input sections
@@ -739,19 +739,19 @@ Discarded input sections
  .MIPS.abiflags
                 0x00000000       0x18 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
  .pdr           0x00000000       0x60 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .MIPS.abiflags
-                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
- .pdr           0x00000000       0xa0 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
- .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
+                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
+ .pdr           0x00000000       0xa0 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
+ .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
  .MIPS.abiflags
-                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
- .pdr           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
- .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
+ .pdr           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
+ .reginfo       0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
  .MIPS.abiflags
-                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
- .pdr           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
- .discard       0x00000000       0xb0 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+                0x00000000       0x18 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
+ .pdr           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
+ .discard       0x00000000       0xb0 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
  .reginfo       0x00000000       0x18 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
  .MIPS.abiflags
                 0x00000000       0x18 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
@@ -1764,9 +1764,9 @@ LOAD CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c0
 LOAD CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
 LOAD CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
 LOAD CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
-LOAD C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
-LOAD C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
-LOAD C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+LOAD C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
+LOAD C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
+LOAD C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
 LOAD c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
 LOAD c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
 LOAD c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a
@@ -1829,16 +1829,16 @@ END GROUP
 
 .reset          0xbfc00000      0x14c
  *(.reset)
- .reset         0xbfc00000        0x8 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .reset         0xbfc00000        0x8 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
                 0xbfc00000                _reset
  *(.reset.startup)
  .reset.startup
-                0xbfc00008      0x144 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+                0xbfc00008      0x144 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
                 0xbfc00008                _startup
 
 .bev_excpt      0xbfc00380       0x10
  *(.bev_handler)
- .bev_handler   0xbfc00380       0x10 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .bev_handler   0xbfc00380       0x10 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
 
 .dbg_excpt      0xbfc00480        0x0
                 0xbfc00480                        . = (. + DEFINED (_DEBUGGER)?0x8:0x0)
@@ -1848,7 +1848,7 @@ END GROUP
 
 .app_excpt      0x9d03f180       0x10
  *(.gen_handler)
- .gen_handler   0x9d03f180       0x10 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .gen_handler   0x9d03f180       0x10 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
 
 .vector_0       0x9d03f200        0x8
  *(.vector_0)
@@ -2672,7 +2672,7 @@ END GROUP
  .debug_aranges
                 0x00000338       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
  .debug_aranges
-                0x00000358       0x40 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+                0x00000358       0x40 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_aranges
                 0x00000398       0x20 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
  .debug_aranges
@@ -2820,7 +2820,7 @@ END GROUP
  .debug_info    0x00008d19      0xb96 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
  .debug_info    0x000098af      0x99f CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
  .debug_info    0x0000a24e      0xa99 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .debug_info    0x0000ace7       0x69 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .debug_info    0x0000ace7       0x69 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_info    0x0000ad50       0xe4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
  .debug_info    0x0000ae34       0x72 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
  .debug_info    0x0000aea6       0x40 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
@@ -2908,7 +2908,7 @@ END GROUP
  .debug_abbrev  0x000023b3      0x1d9 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
  .debug_abbrev  0x0000258c      0x21e CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
  .debug_abbrev  0x000027aa      0x257 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .debug_abbrev  0x00002a01       0x1f C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .debug_abbrev  0x00002a01       0x1f C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_abbrev  0x00002a20       0x98 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
  .debug_abbrev  0x00002ab8       0x7d c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
  .debug_abbrev  0x00002b35       0x30 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
@@ -2996,7 +2996,7 @@ END GROUP
  .debug_line    0x00003f89      0x2ac CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
  .debug_line    0x00004235      0x39a CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
  .debug_line    0x000045cf      0x2fb CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .debug_line    0x000048ca      0x127 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .debug_line    0x000048ca      0x127 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_line    0x000049f1       0xaa c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
  .debug_line    0x00004a9b       0xe2 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
  .debug_line    0x00004b7d       0xa5 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
@@ -3169,7 +3169,7 @@ END GROUP
  .debug_str     0x00005c93      0x9f7 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
  .debug_str     0x00005c93      0x935 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
  .debug_str     0x00005c93      0x96e CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .debug_str     0x00005c93       0xfe C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .debug_str     0x00005c93       0xfe C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_str     0x00005c93      0x26c c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
  .debug_str     0x00005c93      0x318 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
  .debug_str     0x00005c93      0x2b7 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
@@ -3329,7 +3329,7 @@ END GROUP
  *.elf(.debug_ranges)
  *(.debug_ranges)
  .debug_ranges  0x00000000       0x30 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/DM_Display_Starter.c.o
- .debug_ranges  0x00000030       0x38 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .debug_ranges  0x00000030       0x38 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .debug_ranges  0x00000068       0x10 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-bootstrap-exception-handler.o)
  .debug_ranges  0x00000078       0x10 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
  .debug_ranges  0x00000088       0x10 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
@@ -3442,11 +3442,11 @@ END GROUP
  .gnu.attributes
                 0x000001a0       0x10 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
  .gnu.attributes
-                0x000001b0       0x10 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+                0x000001b0       0x10 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
  .gnu.attributes
-                0x000001c0       0x10 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
+                0x000001c0       0x10 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
  .gnu.attributes
-                0x000001d0       0x10 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+                0x000001d0       0x10 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
  .gnu.attributes
                 0x000001e0       0x10 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
  .gnu.attributes
@@ -3719,9 +3719,9 @@ LOAD data_init
  .note          0x00000300       0x18 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/main.c.o
  .note          0x00000318       0x18 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
  .note          0x00000330       0x18 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
- .note          0x00000348       0x18 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
- .note          0x00000360       0x18 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
- .note          0x00000378       0x18 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+ .note          0x00000348       0x18 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
+ .note          0x00000360       0x18 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
+ .note          0x00000378       0x18 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
  .note          0x00000390       0x48 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
  .note          0x000003d8       0x18 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
  .note          0x000003f0       0x18 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a(floatunsidf.o)
@@ -4072,6 +4072,9 @@ LOAD data_init
                 0x9d0098d0                __muldf3
                 0x9d0098d0                dpmul
 
+.bss            0xa00004e4      0x358
+ .bss           0xa00004e4      0x358 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Framework.c.o
+
 .text           0x9d009c34      0x318
  .text          0x9d009c34      0x318 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/CharacterService.c.o
                 0x9d009c34                InitCharacterService
@@ -4127,9 +4130,6 @@ LOAD data_init
                 0x9d00b4b8      0x188 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(__pop_int.o)
                 0x9d00b4b8                __pop_int_needed
                 0x9d00b4b8                __pop_int
-
-.bss            0xa00004e4      0x170
- .bss           0xa00004e4      0x170 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Framework.c.o
 
 .text           0x9d00b640      0x170
  .text          0x9d00b640      0x170 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/Game1Scoring.c.o
@@ -4233,8 +4233,8 @@ LOAD data_init
  .text          0x9d00cdcc       0xc4 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_LookupTables.c.o
                 0x9d00cdcc                ES_GetMSBitSet
 
-.bss            0xa0000658       0xc0
- .bss           0xa0000658       0xc0 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/DM_Display_Starter.c.o
+.bss            0xa0000840       0xc0
+ .bss           0xa0000840       0xc0 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/DM_Display_Starter.c.o
 
 .rodata         0x9d00ce90       0xc0
  .rodata        0x9d00ce90       0xc0 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/FontStuff.c.o
@@ -4324,13 +4324,13 @@ LOAD data_init
  .text.a_clz_64
                 0x9d00d910       0x6c c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libm-musl.a(fma.o)
 
-.data           0xa0000718       0x68
- .data          0xa0000718       0x68 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stderr.o)
-                0xa0000718                __stderr_used
+.data           0xa0000900       0x68
+ .data          0xa0000900       0x68 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stderr.o)
+                0xa0000900                __stderr_used
 
-.data           0xa0000780       0x68
- .data          0xa0000780       0x68 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stdout.o)
-                0xa0000780                __stdout_used
+.data           0xa0000968       0x68
+ .data          0xa0000968       0x68 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stdout.o)
+                0xa0000968                __stdout_used
 
 .text.__putc_unbuffered
                 0x9d00d97c       0x64
@@ -4360,7 +4360,7 @@ LOAD data_init
 .text.main_entry
                 0x9d00daf0       0x54
  .text.main_entry
-                0x9d00daf0       0x54 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+                0x9d00daf0       0x54 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
                 0x9d00db24                __crt0_exit
 
 .text.fflush    0x9d00db44       0x54
@@ -4478,21 +4478,21 @@ LOAD data_init
                 0x9d00e068                __init_stdio_needed
                 0x9d00e068                __init_stdio
 
-.bss            0xa00007e8       0x20
- .bss           0xa00007e8       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Timers.c.o
+.bss            0xa00009d0       0x20
+ .bss           0xa00009d0       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/ES_Timers.c.o
 
-.bss            0xa0000808       0x20
- .bss           0xa0000808       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/45303961bbc6b0f08dd4bf3dffe8f898/circular_buffer_no_modulo_threadsafe.c.o
-                0xa0000808                frameworkCircularBuffers
+.bss            0xa00009f0       0x20
+ .bss           0xa00009f0       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/45303961bbc6b0f08dd4bf3dffe8f898/circular_buffer_no_modulo_threadsafe.c.o
+                0xa00009f0                frameworkCircularBuffers
 
-.bss            0xa0000828       0x20
- .bss           0xa0000828       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/CandyMotorService.c.o
+.bss            0xa0000a10       0x20
+ .bss           0xa0000a10       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/ProjectSource/CandyMotorService.c.o
 
-.bss            0xa0000848       0x20
- .bss           0xa0000848       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
+.bss            0xa0000a30       0x20
+ .bss           0xa0000a30       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/RabbitMotorService.c.o
 
-.bss            0xa0000868       0x20
- .bss           0xa0000868       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
+.bss            0xa0000a50       0x20
+ .bss           0xa0000a50       0x20 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o
 
 .text.__init_stdout
                 0x9d00e08c       0x20
@@ -4540,8 +4540,8 @@ LOAD data_init
 .rodata         0x9d00e1a8       0x16
  .rodata        0x9d00e1a8       0x16 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(__printf_core.o)
 
-.data           0xa0000888       0x14
- .data          0xa0000888       0x14 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/PWM_PIC32.c.o
+.data           0xa0000a70       0x14
+ .data          0xa0000a70       0x14 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/72946dd2c02f89107d9bc9c700d7424f/FrameworkSource/PWM_PIC32.c.o
 
 .rodata         0x9d00e1c0       0x14
  .rodata        0x9d00e1c0       0x14 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libdinit.a(pic32_data_init_core.o)
@@ -4658,23 +4658,23 @@ LOAD data_init
  .text.close    0x9d00e2a0        0x8 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(close.o)
                 0x9d00e2a0                close
 
-.bss            0xa0000654        0x4
- .bss           0xa0000654        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(rand.o)
+.bss            0xa000083c        0x4
+ .bss           0xa000083c        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(rand.o)
 
-.bss            0xa000089c        0x4
- .bss           0xa000089c        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(fflush.o)
+.bss            0xa0000a84        0x4
+ .bss           0xa0000a84        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(fflush.o)
 
-.data._stderr   0xa00008a0        0x4
- .data._stderr  0xa00008a0        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stderr.o)
-                0xa00008a0                _stderr
+.data._stderr   0xa0000a88        0x4
+ .data._stderr  0xa0000a88        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stderr.o)
+                0xa0000a88                _stderr
 
-.data._stdout   0xa00008a4        0x4
- .data._stdout  0xa00008a4        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stdout.o)
-                0xa00008a4                _stdout
+.data._stdout   0xa0000a8c        0x4
+ .data._stdout  0xa0000a8c        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libc-musl.a(stdout.o)
+                0xa0000a8c                _stdout
 
-.bss.errno      0xa00008a8        0x4
- .bss.errno     0xa00008a8        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(errno.o)
-                0xa00008a8                errno
+.bss.errno      0xa0000a90        0x4
+ .bss.errno     0xa0000a90        0x4 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(errno.o)
+                0xa0000a90                errno
 
 .bss%z1         0x00000000        0x0
  .bss           0x00000000        0x0 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libdinit.a(pic32_data_init_copy.o)
@@ -5673,31 +5673,31 @@ LOAD data_init
  .text          0x00000000        0x0 c:/Program Files/Microchip/xc32/v6.00/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\debug-exception-return.o
 
 .bss%z333       0x00000000        0x0
- .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+ .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
 
 .data%z334      0x00000000        0x0
- .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+ .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
 
 .text%z335      0x00000000        0x0
- .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccyxJJir.o
+ .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccCA5j3U.o
 
 .bss%z336       0x00000000        0x0
- .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
+ .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
 
 .data%z337      0x00000000        0x0
- .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
+ .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
 
 .text%z338      0x00000000        0x0
- .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccaT0lXo.o
+ .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\ccrlZuPR.o
 
 .bss%z339       0x00000000        0x0
- .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .bss           0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
 
 .data%z340      0x00000000        0x0
- .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .data          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
 
 .text%z341      0x00000000        0x0
- .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cc0hWLWn.o
+ .text          0x00000000        0x0 C:\Users\julia\AppData\Local\Temp\cckiuKbU.o
 
 .data%z342      0x00000000        0x0
  .data          0x00000000        0x0 CMakeFiles/Framework4PIC32_2026_default_default_XC32_compile.dir/C_/Users/julia/MPLABProjects/ME218A-Final-Project-Team-15/buzzerService.c.o

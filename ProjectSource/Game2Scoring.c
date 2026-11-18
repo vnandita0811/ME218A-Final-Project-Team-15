@@ -47,7 +47,7 @@ void Game2Scoring_ButtonPressed(int32_t EncoderCount)
     return;
     }
 
-    int32_t physical_column = 56 - (EncoderCount / 264); //14785 -- 56 columns
+    int32_t physical_column = 3 - (EncoderCount / 264); //14785 -- 56 columns
     ES_Event_t ToneEvent;
     ToneEvent.EventParam = 0;
     //print encoderCount
