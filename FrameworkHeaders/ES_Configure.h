@@ -347,7 +347,7 @@ typedef enum
 #define TIMER6_RESP_FUNC PostGameFSM
 #define TIMER7_RESP_FUNC PostGameFSM
 #define TIMER8_RESP_FUNC PostGame2LEDService
-#define TIMER9_RESP_FUNC TIMER_UNUSED
+#define TIMER9_RESP_FUNC END_MESSAGE_TIMER
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
 #define TIMER12_RESP_FUNC TIMER_UNUSED
@@ -371,5 +371,6 @@ typedef enum
 #define CandyDispensarTimer 6
 #define JoyPressTimer 7
 #define Game2LEDTimer 8
+#define END_MESSAGE_TIMER 9
 
 #endif /* ES_CONFIGURE_H */

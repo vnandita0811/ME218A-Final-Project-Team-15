@@ -106,6 +106,10 @@ ES_Event_t RunLEDDisplayService(ES_Event_t ThisEvent)
         {
             switch (ThisEvent.EventParam)
             {
+                case DISPLAY_IDLE:
+                CurrentMessage = "SWIPE TO START";
+                break;
+
                 case DISPLAY_WELCOME:
                     CurrentMessage = "WELCOME";
                     break;

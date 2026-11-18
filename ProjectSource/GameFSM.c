@@ -21,6 +21,7 @@
 #include "Game2LEDService.h"
 #include "Game2Scoring.h"
 #include "RabbitMotorService.h"
+#include <stdlib.h>
 /*----------------------------- Module Defines ----------------------------*/
 
 /*---------------------------- Module Functions ---------------------------*/
@@ -36,11 +37,13 @@ static uint16_t TotalScore = 0;
 
 // with the introduction of Gen2, we need a module level Priority var as well
 static uint8_t MyPriority;
+static bool EndedFromInactivity = false;
 
 // Define the duration of each timer in milliseconds
-#define GAME_DURATION       10000 // 30s
+#define GAME_DURATION       30000 // 30s
 #define INACTIVITY_DURATION 20000 // 20s
 #define WELCOME_DURATION 3000 // 3s
+#define END_MESSAGE_DURATION 3000
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -123,6 +126,8 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
   ES_Event_t ReturnEvent;                // Create an event variable to return to the framework
   ReturnEvent.EventType = ES_NO_EVENT;   // Assume no outgoing event needs to be generated
   static bool Game2PressedRecent = false;
+  static bool SwipeStarted = false;
+
   switch (CurrentState)                  // Check the current state of the FSM
   {
 
@@ -132,16 +137,29 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
     {
       switch (ThisEvent.EventType)       // Check which event
       {
-        case ES_INIT:                    // Initialization event is received
+        case ES_INIT:
         {
-          DB_printf("ES_INIT received in Idle State: Welcome to Carrot Chaos!\r\n"); // Print welcome message to Tera Term
+            DB_printf("ES_INIT received in Idle State: Welcome to Carrot Chaos!\r\n");
+
+            ES_Event_t DisplayEvent;
+            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+            DisplayEvent.EventParam = DISPLAY_IDLE;
+            PostLEDDisplayService(DisplayEvent);
         }
+        break;
       
         break;                           // Exit switch statement
         case ES_HAND_DETECTED:
         {
-            DB_printf("ES_HAND_DETECTED received in Idle State: Starting GameOne in 3 seconds!\r\n"); // Print confirmation message
+            if (SwipeStarted)
+            {
+                break;
+            }
 
+            SwipeStarted = true;
+
+            DB_printf("ES_HAND_DETECTED received in Idle State: Starting GameOne in 3 seconds!\r\n"); // Print confirmation message
+            srand((unsigned int)ES_Timer_GetTime());
             TotalScore = 0;
             ES_Event_t ScoreEvent;
             ScoreEvent.EventType = ES_UPDATE_SCORE;
@@ -229,22 +247,23 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           // Check whether the inactivity timer expired
           if (ThisEvent.EventParam == INACTIVITY_TIMER)
           {
-            DB_printf("Inactivity timeout in GameOne State: Swipe to Restart!\r\n"); // Print error message
+              DB_printf("Inactivity timeout in GameOne!\r\n");
 
-            CurrentState = Idle;        // Transition back to Idle
-            //end carrot scroll
-            ES_Event_t carrotInitEvent;
-            carrotInitEvent.EventType = STOP_GAME_ONE_SCROLL;
-            carrotInitEvent.EventParam = 0;
-            PostCharacterService(carrotInitEvent);
+              CurrentState = EndMessage;
+              EndedFromInactivity = true;
 
-            // Generate inactivity timeout event for LED display
-            ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_INACTIVITY;
-            PostLEDDisplayService(DisplayEvent);
+              ES_Event_t carrotInitEvent;
+              carrotInitEvent.EventType = STOP_GAME_ONE_SCROLL;
+              carrotInitEvent.EventParam = 0;
+              PostCharacterService(carrotInitEvent);
 
-            ES_Timer_StopTimer(GAME_TIMER); // Stop the game timer, so it doesn't expire and get added to queue
+              ES_Event_t DisplayEvent;
+              DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+              DisplayEvent.EventParam = DISPLAY_INACTIVITY;
+              PostLEDDisplayService(DisplayEvent);
+
+              ES_Timer_StopTimer(GAME_TIMER);
+              ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);
           }
 
           // Check whether the game timer expired
@@ -322,57 +341,59 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           // Check whether the inactivity timer expired
           if (ThisEvent.EventParam == INACTIVITY_TIMER)
           {
-            DB_printf("Inactivity timeout in GameTwo State: Swipe to Restart!\r\n"); // Print error message
+              DB_printf("Inactivity timeout in GameTwo!\r\n");
 
-            CurrentState = Idle;        // Transition back to Idle
+              CurrentState = EndMessage;
+              EndedFromInactivity = true;
 
-             // Stop GameTwo carrot generation
-            ES_Event_t Game2Event;
-            Game2Event.EventType = STOP_GAME_TWO;
-            Game2Event.EventParam = 0;
-            PostGame2LEDService(Game2Event);
+              ES_Event_t Game2Event;
+              Game2Event.EventType = STOP_GAME_TWO;
+              Game2Event.EventParam = 0;
+              PostGame2LEDService(Game2Event);
 
-            // Generate inactivity timeout event for LED display
-            ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_INACTIVITY;
-            PostLEDDisplayService(DisplayEvent);
+              ES_Event_t DisplayEvent;
+              DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+              DisplayEvent.EventParam = DISPLAY_INACTIVITY;
+              PostLEDDisplayService(DisplayEvent);
 
-            ES_Timer_StopTimer(GAME_TIMER); // Stop the game timer
+              ES_Timer_StopTimer(GAME_TIMER);
+              ES_Timer_StopTimer(JoyPressTimer);
+              Game2PressedRecent = false;
+
+              ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);
           }
 
           // Check whether the game timer expired
           else if (ThisEvent.EventParam == GAME_TIMER)
           {
-            DB_printf("Game timeout in GameTwo State: Game Over, Back to Idle!\r\n");   // Print game completion message
+              DB_printf("GameTwo complete: Game Over!\r\n");
 
-            ES_Event_t Game2Event;
-            Game2Event.EventType = STOP_GAME_TWO;
-            Game2Event.EventParam = 0;
-            PostGame2LEDService(Game2Event);
+              CurrentState = EndMessage;
+              EndedFromInactivity = false;
 
-            // Generate Game Over event for LED display
-            ES_Event_t DisplayEvent;
-            DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
-            DisplayEvent.EventParam = DISPLAY_GAME_OVER;
-            PostLEDDisplayService(DisplayEvent);
+              ES_Event_t Game2Event;
+              Game2Event.EventType = STOP_GAME_TWO;
+              Game2Event.EventParam = 0;
+              PostGame2LEDService(Game2Event);
 
-            ES_Timer_StopTimer(INACTIVITY_TIMER); // Stop the inactivity timer
+              ES_Event_t DisplayEvent;
+              DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+              DisplayEvent.EventParam = DISPLAY_GAME_OVER;
+              PostLEDDisplayService(DisplayEvent);
 
-            ES_Event_t Candy;
-            Candy.EventType = ES_JOY_MOVE;
-            Candy.EventParam = 1; // Start the motor
-            PostCandyMotorService(Candy);
-            ES_Timer_InitTimer(CandyDispensarTimer, 500);
-          }
-          else if(ThisEvent.EventParam == CandyDispensarTimer)
-          {
-            ES_Event_t Candy;
-            Candy.EventType = ES_JOY_MOVE;
-            Candy.EventParam = 0; // Stop the motor
-            PostCandyMotorService(Candy);
+              ES_Timer_StopTimer(INACTIVITY_TIMER);
+              ES_Timer_StopTimer(JoyPressTimer);
+              Game2PressedRecent = false;
 
-            CurrentState = Idle;        // Transition back to Idle
+              // Dispense candy for 500 ms
+              ES_Event_t Candy;
+              Candy.EventType = ES_JOY_MOVE;
+              Candy.EventParam = 1;
+              PostCandyMotorService(Candy);
+              ES_Timer_InitTimer(CandyDispensarTimer,220);
+
+              // Keep GAME OVER displayed for 3 seconds
+              ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);
           }
 
           else if(ThisEvent.EventParam == JoyPressTimer)
@@ -381,14 +402,49 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
           }
           break;
         }
-        break;                           // Exit switch statement
+        break;        // Exit switch statement
 
-        default:                         // If an irrelevant event is received
-          break;                         // Exit, nothing happened
+        default:    // If an irrelevant event is received
+          break;      
       }
     }
-    break;                               // Exit the GameTwo state
+    break;                        
 
+    case EndMessage:
+    {
+        switch (ThisEvent.EventType)
+        {
+            case ES_TIMEOUT:
+            {
+                if (ThisEvent.EventParam == CandyDispensarTimer)
+                {
+                    // Stop candy motor after 500 ms
+                    ES_Event_t Candy;
+                    Candy.EventType = ES_JOY_MOVE;
+                    Candy.EventParam = 0;
+                    PostCandyMotorService(Candy);
+                }
+                else if (ThisEvent.EventParam == END_MESSAGE_TIMER)
+                {
+                    DB_printf("End message complete: Returning to Idle!\r\n");
+
+                    CurrentState = Idle;
+                    SwipeStarted = false;
+
+                    // Display welcome screen
+                    ES_Event_t DisplayEvent;
+                    DisplayEvent.EventType = ES_DISPLAY_MESSAGE;
+                    DisplayEvent.EventParam = DISPLAY_IDLE;
+                    PostLEDDisplayService(DisplayEvent);
+                }
+            }
+            break;
+
+            default:
+                break;
+        }
+    }
+    break;
 
     default:                             // If CurrentState does not match any defined state
       break;                             // Do nothing

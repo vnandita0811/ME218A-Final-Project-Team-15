@@ -17,7 +17,7 @@
 // State definitions for use with the query function
 typedef enum
 {
-  Idle, GameOne, GameTwo
+  Idle, GameOne, GameTwo, EndMessage
 }GameState_t;
 
 // Public Function Prototypes

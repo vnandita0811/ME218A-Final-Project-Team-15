@@ -16,7 +16,8 @@ typedef enum
     DISPLAY_INACTIVITY,//3
     DISPLAY_GAME_TWO,//4
     DISPLAY_GAME_OVER,//5
-    DISPLAY_GAME_ONE
+    DISPLAY_GAME_ONE,
+    DISPLAY_IDLE
 } DisplayMessage_t; //these are defined event parameters enums, accessed by both GameFSM and this file
 
 
