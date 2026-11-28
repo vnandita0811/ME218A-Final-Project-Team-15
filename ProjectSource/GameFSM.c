@@ -22,6 +22,7 @@
 #include "Game2Scoring.h"
 #include "RabbitMotorService.h"
 #include <stdlib.h>
+#include "CountdownLEDService.h"
 /*----------------------------- Module Defines ----------------------------*/
 
 /*---------------------------- Module Functions ---------------------------*/
@@ -70,6 +71,10 @@ bool InitGameFSM(uint8_t Priority)
     MyPriority = Priority;         // Save the priority assigned by the framework
     CurrentState = Idle;           // Set the initial state to Idle
     ThisEvent.EventType = ES_INIT; // Generate an initialization event
+
+    TRISBbits.TRISB15 = 0;  
+    LATBbits.LATB15 = 1; 
+    LATBbits.LATB15 = 0;
 
     if (ES_PostToService(MyPriority, ThisEvent) == true) // Post ES_INIT to our own queue
     {
@@ -211,6 +216,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
                 TotalScore = 0;
                 Game1Scoring_Init();
+
+                CurrentState = GameOne;
+
+                ES_Event_t LEDStart;
+                LEDStart.EventType = LED_START;
+                LEDStart.EventParam = 0;
+                PostCountdownLEDService(LEDStart);
             }
         }
         break;
@@ -264,7 +276,13 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
 
               ES_Timer_StopTimer(GAME_TIMER);
               ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);
-          }
+            
+              ES_Event_t LEDStop;
+                LEDStop.EventType = LED_STOP;
+                LEDStop.EventParam = 0;
+                PostCountdownLEDService(LEDStop);
+          
+            }
 
           // Check whether the game timer expired
           else if (ThisEvent.EventParam == GAME_TIMER)
@@ -361,6 +379,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
               Game2PressedRecent = false;
 
               ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);
+
+                ES_Event_t LEDStop;
+                LEDStop.EventType = LED_STOP;
+                LEDStop.EventParam = 0;
+                PostCountdownLEDService(LEDStop);
           }
 
           // Check whether the game timer expired
@@ -391,6 +414,11 @@ ES_Event_t RunGameFSM(ES_Event_t ThisEvent)
               Candy.EventParam = 1;
               PostCandyMotorService(Candy);
               ES_Timer_InitTimer(CandyDispensarTimer,220);
+
+              ES_Event_t LEDStop;
+                LEDStop.EventType = LED_STOP;
+                LEDStop.EventParam = 0;
+                PostCountdownLEDService(LEDStop);
 
               // Keep GAME OVER displayed for 3 seconds
               ES_Timer_InitTimer(END_MESSAGE_TIMER, END_MESSAGE_DURATION);

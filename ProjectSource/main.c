@@ -65,6 +65,10 @@ void main(void)
 
     LATBCLR = (1 << 4) | (1 << 5);
 
+    //LED RB15
+    TRISBbits.TRISB15 = 0;  
+    LATBbits.LATB15 = 0;
+
 
     while (SPI1STATbits.SPIRBF)
     {

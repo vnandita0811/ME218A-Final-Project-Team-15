@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 7
+#define NUM_SERVICES 8
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -135,13 +135,13 @@
 // These are the definitions for Service 7
 #if NUM_SERVICES > 7
 // the header file with the public function prototypes
-#define SERV_7_HEADER "TestHarnessService7.h"
+#define SERV_7_HEADER "CountdownLEDService.h"
 // the name of the Init function
-#define SERV_7_INIT InitTestHarnessService7
+#define SERV_7_INIT InitCountdownLEDService
 // the name of the run function
-#define SERV_7_RUN RunTestHarnessService7
+#define SERV_7_RUN RunCountdownLEDService
 // How big should this services Queue be?
-#define SERV_7_QUEUE_SIZE 3
+#define SERV_7_QUEUE_SIZE 5
 #endif
 
 /****************************************************************************/
@@ -294,7 +294,10 @@ typedef enum
   ES_LIMIT_RIGHT,
   ES_LIMIT_LEFT_OFF,
   ES_LIMIT_RIGHT_OFF,
-  ES_START_HOMING
+  ES_START_HOMING,
+  LED_INIT,
+  LED_START,
+  LED_STOP
 } ES_EventType_t;
 
 /****************************************************************************/
@@ -348,8 +351,8 @@ typedef enum
 #define TIMER7_RESP_FUNC PostGameFSM
 #define TIMER8_RESP_FUNC PostGame2LEDService
 #define TIMER9_RESP_FUNC END_MESSAGE_TIMER
-#define TIMER10_RESP_FUNC TIMER_UNUSED
-#define TIMER11_RESP_FUNC TIMER_UNUSED
+#define TIMER10_RESP_FUNC PostCountdownLEDService
+#define TIMER11_RESP_FUNC PostCountdownLEDService
 #define TIMER12_RESP_FUNC TIMER_UNUSED
 #define TIMER13_RESP_FUNC TIMER_UNUSED
 #define TIMER14_RESP_FUNC TIMER_UNUSED
@@ -372,5 +375,7 @@ typedef enum
 #define JoyPressTimer 7
 #define Game2LEDTimer 8
 #define END_MESSAGE_TIMER 9
+#define CountdownLEDTimer 10
+#define LEDFlashTimer 11
 
 #endif /* ES_CONFIGURE_H */
